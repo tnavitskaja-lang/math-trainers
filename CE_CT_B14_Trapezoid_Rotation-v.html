@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D-разбор и тренажёр: Задание В14 • ЦЭ / ЦТ Математика</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0ea5e9;
+    --success: #16a34a;
+    --warning: #ea580c;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .task-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .task-text {
+    font-size: 16px;
+    color: var(--text);
+  }
+  .viewer-box {
+    margin-top: 14px;
+    background: #0f172a;
+    border-radius: 14px;
+    padding: 12px;
+    color: #f8fafc;
+    position: relative;
+  }
+  canvas {
+    width: 100%;
+    height: 330px;
+    display: block;
+    border-radius: 10px;
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .v-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .v-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .v-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 210px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: #38bdf8;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 8px;
+    justify-content: center;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .trap-box {
+    background: #fff7ed;
+    border-left: 4px solid var(--warning);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .trap-box strong {
+    color: #c2410c;
+  }
+  .step-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .step-header {
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    padding: 15px 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .step-header:hover {
+    background: #f8fafc;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: #dbeafe;
+    color: var(--primary-dark);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .step-title-wrap {
+    display: flex;
+    align-items: center;
+  }
+  .chevron {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .step-card.open .chevron {
+    transform: rotate(180deg);
+  }
+  .step-body {
+    display: none;
+    padding: 0 18px 16px 18px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 15px;
+    color: #334155;
+  }
+  .step-card.open .step-body {
+    display: block;
+    padding-top: 14px;
+  }
+  .formula {
+    background: #f1f5f9;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 16px;
+    margin: 8px 0;
+    text-align: center;
+    color: #0f172a;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .btn-outline {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--primary);
+    background: #ffffff;
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    background: #eff6ff;
+  }
+  .answer-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .practice-box {
+    background: #ffffff;
+    border: 2px solid #93c5fd;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 18px;
+  }
+  .practice-badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+  .answer-input-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  input[type="number"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+  input[type="number"]:focus {
+    border-color: var(--primary);
+  }
+  .btn-check {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-check:hover {
+    background: var(--primary-dark);
+  }
+  .btn-hint {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .hint-content {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+    padding-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">3D-СТЕРЕОМЕТРИЯ • ТЕЛА ВРАЩЕНИЯ</div>
+    <h1>Задание В14: Вращение трапеции вокруг боковой стороны</h1>
+    <p>Интерактивная 3D-модель + пошаговый разбор + тренировка • ЦЭ / ЦТ</p>
+  </div>
+
+  <div class="card">
+    <div class="task-title">Задача №1 (Разбор)</div>
+    <div class="task-text">
+      Равнобедренная трапеция с основаниями длиной <strong>7</strong> и <strong>3</strong> и острым углом <strong>60°</strong> вращается вокруг прямой, содержащей её боковую сторону. Найдите объём тела вращения <em>V</em> и в ответ запишите значение выражения <strong>V / π</strong>.
+    </div>
+
+    <div class="viewer-box">
+      <canvas id="canvas3d"></canvas>
+      <div class="viewer-controls">
+        <button class="v-btn active" id="btnAuto" onclick="toggleAutoSpin()">⏸ Пауза вращения</button>
+        <button class="v-btn" id="btnDecompose" onclick="toggleDecompose()">🧩 Показать части (цилиндр и конусы)</button>
+        <div class="slider-wrap">
+          <span>Угол развёртки:</span>
+          <input type="range" id="sweepSlider" min="0" max="360" value="360" oninput="onSweepChange(this.value)">
+          <span id="sweepVal">360°</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#facc15;"></i>Исходная трапеция ABCD</span>
+        <span><i class="dot" style="background:#38bdf8;"></i>Цилиндр и верхний конус (BN)</span>
+        <span><i class="dot" style="background:#fb923c;"></i>Вырезанный нижний конус (AM)</span>
+        <span><i class="dot" style="background:#f87171;"></i>Ось вращения AB</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trap-box">
+    <strong>⚠️ Антиловушка РИКЗ:</strong> Покрутите 3D-фигуру пальцем или мышкой! Когда трапеция вращается вокруг <strong>боковой стороны</strong>, получается не усечённый конус, а <strong>цилиндр с вырезанным снизу конусом и приклеенным сверху конусом</strong>.
+  </div>
+
+  <div class="controls">
+    <button class="btn-outline" onclick="toggleAll(true)">Открыть все шаги</button>
+    <button class="btn-outline" onclick="toggleAll(false)">Свернуть шаги</button>
+  </div>
+
+  <!-- ШАГ 1 -->
+  <div class="step-card open" id="step1">
+    <button class="step-header" onclick="toggleStep('step1')">
+      <span class="step-title-wrap"><span class="step-num">1</span>Анализ плоской фигуры (трапеции ABCD)</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <p>Пусть дана равнобедренная трапеция <strong>ABCD</strong>: нижнее основание <strong>AD = 7</strong>, верхнее основание <strong>BC = 3</strong>, острый угол <strong>∠BAD = 60°</strong>.</p>
+      <p style="margin-top:8px;">Опустим высоты <strong>BH</strong> и <strong>CK</strong> на основание <strong>AD</strong>:</p>
+      <div class="formula">AH = KD = (AD − BC) / 2 = (7 − 3) / 2 = 2</div>
+      <p>В прямоугольном треугольнике <strong>ABH</strong> (∠H = 90°, ∠A = 60°):</p>
+      <div class="formula">AB = AH / cos 60° = 2 / 0,5 = 4</div>
+      <p>Так как трапеция равнобедренная, боковые стороны равны: <strong>AB = CD = 4</strong>.</p>
+    </div>
+  </div>
+
+  <!-- ШАГ 2 -->
+  <div class="step-card" id="step2">
+    <button class="step-header" onclick="toggleStep('step2')">
+      <span class="step-title-wrap"><span class="step-num">2</span>Радиус вращения и устройство 3D-тела</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <p>Вращаем трапецию вокруг прямой <strong>AB</strong>. Найдём расстояния от точек <strong>D</strong> и <strong>C</strong> до прямой <strong>AB</strong> (радиус вращения <strong>R</strong>):</p>
+      <p style="margin-top:8px;">Опустим перпендикуляр <strong>DM ⊥ AB</strong>. В прямоугольном △AMD (∠M = 90°, ∠A = 60°, AD = 7):</p>
+      <div class="formula">R = DM = AD · sin 60° = 7 · (√3 / 2) = 3,5√3</div>
+      <p>Так как <strong>BC ∥ AD</strong>, расстояние от точки <strong>C</strong> до прямой <strong>AB</strong> точно такое же: <strong>CN = DM = R = 3,5√3</strong>.</p>
+      <p style="margin-top:8px;"><strong>Из чего состоит тело вращения (нажмите кнопку «Показать части» на 3D-модели):</strong></p>
+      <ul style="margin-left: 20px; margin-top: 6px;">
+        <li>Цилиндр с радиусом <strong>R = 3,5√3</strong> и высотой <strong>MN</strong>.</li>
+        <li>Снизу вырезан конус радиуса <strong>R</strong> и высотой <strong>AM</strong>.</li>
+        <li>Сверху добавлен конус радиуса <strong>R</strong> и высотой <strong>BN</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ШАГ 3 -->
+  <div class="step-card" id="step3">
+    <button class="step-header" onclick="toggleStep('step3')">
+      <span class="step-title-wrap"><span class="step-num">3</span>Лайфхак с объёмом (без лишних вычислений!)</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <p>Найдём высоты конусов <strong>AM</strong> и <strong>BN</strong> из прямоугольных треугольников △AMD и △BNC:</p>
+      <div class="formula">AM = AD · cos 60° = 7 · 0,5 = 3,5</div>
+      <div class="formula">BN = BC · cos 60° = 3 · 0,5 = 1,5</div>
+      <p>Тогда высота цилиндра <strong>MN = AB + BN − AM = 4 + 1,5 − 3,5 = 2</strong>.</p>
+      <p style="margin-top:10px;">Запишем общий объём тела вращения:</p>
+      <div class="formula">V = V<sub>цил</sub> − V<sub>кон.низ</sub> + V<sub>кон.верх</sub></div>
+      <div class="formula">V = πR² · MN − ⅓πR² · AM + ⅓πR² · BN</div>
+      <p>Подставляем числа:</p>
+      <div class="formula">V = πR² · (2 − 3,5/3 + 1,5/3) = πR² · (2 − 2/3) = (4/3)πR²</div>
+    </div>
+  </div>
+
+  <!-- ШАГ 4 -->
+  <div class="step-card" id="step4">
+    <button class="step-header" onclick="toggleStep('step4')">
+      <span class="step-title-wrap"><span class="step-num">4</span>Финальный расчёт и запись ответа</span>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <p>Подставим <strong>R = 3,5√3 = (7√3)/2</strong> в формулу объёма:</p>
+      <div class="formula">R² = (49 · 3) / 4 = 147 / 4</div>
+      <div class="formula">V = (4 / 3) · π · (147 / 4) = (147 / 3)π = 49π</div>
+      <p style="margin-top:8px;">В ответ нужно записать значение выражения <strong>V / π</strong>:</p>
+      <div class="formula">V / π = 49π / π = 49</div>
+    </div>
+  </div>
+
+  <!-- САМОПРОВЕРКА ЗАДАЧИ 1 -->
+  <div class="answer-box">
+    <strong>🎯 Проверь себя по Задаче №1:</strong>
+    <p style="font-size: 14px; color: #166534; margin-top: 4px;">Введите значение <strong>V / π</strong>:</p>
+    <div class="answer-input-row">
+      <input type="number" id="userAnswer1" placeholder="Ответ к Задаче №1...">
+      <button class="btn-check" onclick="checkAnswer1()">Проверить</button>
+    </div>
+    <div class="feedback" id="feedback1"></div>
+  </div>
+
+  <!-- ЗАДАЧА 2 ДЛЯ ЗАКРЕПЛЕНИЯ -->
+  <div class="practice-box">
+    <div class="practice-badge">💪 ЗАДАЧА №2 • ЗАКРЕПИ НАВЫК</div>
+    <div class="task-text">
+      Равнобедренная трапеция с основаниями длиной <strong>8</strong> и <strong>2</strong> и острым углом <strong>60°</strong> вращается вокруг прямой, содержащей её боковую сторону. Найдите объём тела вращения <em>V</em> и в ответ запишите значение выражения <strong>V / π</strong>.
+    </div>
+
+    <div class="answer-input-row">
+      <input type="number" id="userAnswer2" placeholder="Ответ к Задаче №2...">
+      <button class="btn-check" onclick="checkAnswer2()">Проверить</button>
+    </div>
+    <div class="feedback" id="feedback2"></div>
+
+    <button class="btn-hint" onclick="toggleHint2()">💡 Показать краткое решение Задачи №2</button>
+    <div class="hint-content" id="hint2">
+      <p><strong>1. Боковая сторона:</strong> AH = (8 − 2) / 2 = 3 ⇒ AB = 3 / cos 60° = 6.</p>
+      <p style="margin-top:6px;"><strong>2. Радиус вращения:</strong> R = AD · sin 60° = 8 · (√3 / 2) = 4√3 ⇒ R² = 48.</p>
+      <p style="margin-top:6px;"><strong>3. Высоты частей:</strong> AM = 8 · 0,5 = 4; BN = 2 · 0,5 = 1; высота цилиндра MN = 6 + 1 − 4 = 3.</p>
+      <p style="margin-top:6px;"><strong>4. Объём:</strong> V = πR² · (3 − 4/3 + 1/3) = π · 48 · (3 − 1) = 96π ⇒ <strong>V / π = 96</strong>.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Подготовка к ЦЭ и ЦТ по математике • @math_ct_ce
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+
+  const yA = -2.7;
+  const yM = 0.8;
+  const yB = 1.3;
+  const yN = 2.8;
+  const R = 4.6;
+
+  let rotY = 0.55;
+  let rotX = 0.34;
+  let autoSpin = true;
+  let sweepDeg = 360;
+  let showParts = false;
+
+  let isDragging = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    rotY += dx * 0.012;
+    rotX = Math.max(-0.9, Math.min(1.1, rotX + dy * 0.01));
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+  });
+
+  function toggleAutoSpin() {
+    autoSpin = !autoSpin;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoSpin ? '⏸ Пауза вращения' : '▶ Вращать 3D';
+    btn.classList.toggle('active', autoSpin);
+  }
+
+  function toggleDecompose() {
+    showParts = !showParts;
+    const btn = document.getElementById('btnDecompose');
+    btn.classList.toggle('active', showParts);
+  }
+
+  function onSweepChange(val) {
+    sweepDeg = Number(val);
+    document.getElementById('sweepVal').textContent = sweepDeg + '°';
+  }
+
+  function project(x, y, z, w, h) {
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const fov = 18;
+    const scale = (Math.min(w, h) * 0.115) * (fov / (fov + z2));
+    return {
+      sx: w / 2 + x1 * scale,
+      sy: h / 2 - y2 * scale + 10,
+      z: z2
+    };
+  }
+
+  function drawLine3D(p1, p2, color, width = 1.5, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(p1.sx, p1.sy);
+    ctx.lineTo(p2.sx, p2.sy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoly3D(pts, fill, stroke, width = 1.5, dash = []) {
+    if (pts.length < 3) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.moveTo(pts[0].sx, pts[0].sy);
+    for (let i = 1; i < pts.length; i++) {
+      ctx.lineTo(pts[i].sx, pts[i].sy);
+    }
+    ctx.closePath();
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawCircleArc(yLevel, radius, maxAngleRad, w, h, color, width = 1.6, dash = []) {
+    const steps = 64;
+    const limit = Math.max(1, Math.round(steps * (maxAngleRad / (Math.PI * 2))));
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    for (let i = 0; i <= limit; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const p = project(radius * Math.cos(a), yLevel, radius * Math.sin(a), w, h);
+      if (i === 0) ctx.moveTo(p.sx, p.sy);
+      else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawLabel(p, text, color = '#ffffff', dx = 6, dy = -6) {
+    ctx.save();
+    ctx.font = 'bold 13px -apple-system, sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(text, p.sx + dx, p.sy + dy);
+    ctx.restore();
+  }
+
+  function render() {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (autoSpin && !isDragging) {
+      rotY += 0.009;
+    }
+
+    const sweepRad = (sweepDeg * Math.PI) / 180;
+    const segs = Math.max(1, Math.round(44 * (sweepDeg / 360)));
+
+    const topShift = showParts ? 0.65 : 0;
+    const botShift = showParts ? -0.65 : 0;
+
+    const axisBot = project(0, yA - 1.1, 0, w, h);
+    const axisTop = project(0, yN + 1.2, 0, w, h);
+    drawLine3D(axisBot, axisTop, 'rgba(248, 113, 113, 0.85)', 1.8, [6, 4]);
+    drawLabel(axisTop, 'Ось (AB)', '#f87171', 8, 4);
+
+    if (sweepDeg > 2) {
+      for (let i = 0; i < segs; i++) {
+        const a1 = (i / segs) * sweepRad;
+        const a2 = ((i + 1) / segs) * sweepRad;
+
+        const c1 = Math.cos(a1), s1 = Math.sin(a1);
+        const c2 = Math.cos(a2), s2 = Math.sin(a2);
+
+        const pM1 = project(R * c1, yM, R * s1, w, h);
+        const pM2 = project(R * c2, yM, R * s2, w, h);
+        const pN1 = project(R * c1, yN, R * s1, w, h);
+        const pN2 = project(R * c2, yN, R * s2, w, h);
+        drawPoly3D([pM1, pM2, pN2, pN1], 'rgba(56, 189, 248, 0.14)', 'rgba(56, 189, 248, 0.25)', 0.8);
+
+        const pBtop = project(0, yB + topShift, 0, w, h);
+        const pNt1 = project(R * c1, yN + topShift, R * s1, w, h);
+        const pNt2 = project(R * c2, yN + topShift, R * s2, w, h);
+        drawPoly3D([pBtop, pNt1, pNt2], 'rgba(14, 165, 233, 0.22)', 'rgba(125, 211, 252, 0.35)', 0.8);
+
+        const pAbot = project(0, yA + botShift, 0, w, h);
+        const pMb1 = project(R * c1, yM + botShift, R * s1, w, h);
+        const pMb2 = project(R * c2, yM + botShift, R * s2, w, h);
+        drawPoly3D([pAbot, pMb1, pMb2], 'rgba(251, 146, 60, 0.24)', 'rgba(253, 186, 116, 0.45)', 0.8);
+      }
+
+      drawCircleArc(yN + topShift, R, sweepRad, w, h, '#38bdf8', 1.8);
+      drawCircleArc(yM + botShift, R, sweepRad, w, h, '#fb923c', 1.8, showParts ? [] : [5, 4]);
+      if (showParts) {
+        drawCircleArc(yM, R, sweepRad, w, h, '#38bdf8', 1.4, [4, 4]);
+        drawCircleArc(yN, R, sweepRad, w, h, '#38bdf8', 1.4, [4, 4]);
+      }
+    }
+
+    const pA = project(0, yA, 0, w, h);
+    const pB = project(0, yB, 0, w, h);
+    const pM = project(0, yM, 0, w, h);
+    const pN = project(0, yN, 0, w, h);
+    const pC0 = project(R, yN, 0, w, h);
+    const pD0 = project(R, yM, 0, w, h);
+
+    drawLine3D(pM, pD0, 'rgba(255, 255, 255, 0.6)', 1.3, [4, 3]);
+    drawLine3D(pN, pC0, 'rgba(255, 255, 255, 0.6)', 1.3, [4, 3]);
+
+    drawPoly3D([pA, pB, pC0, pD0], 'rgba(250, 204, 21, 0.28)', '#facc15', 2.4);
+
+    if (sweepDeg > 5 && sweepDeg < 355) {
+      const ca = Math.cos(sweepRad);
+      const sa = Math.sin(sweepRad);
+      const pCt = project(R * ca, yN, R * sa, w, h);
+      const pDt = project(R * ca, yM, R * sa, w, h);
+      drawPoly3D([pA, pB, pCt, pDt], 'rgba(250, 204, 21, 0.35)', '#fde047', 2);
+    }
+
+    const pts = [
+      { p: pA, name: 'A', col: '#facc15', dx: -16, dy: 5 },
+      { p: pB, name: 'B', col: '#facc15', dx: -16, dy: 4 },
+      { p: pM, name: 'M', col: '#fb923c', dx: -18, dy: 4 },
+      { p: pN, name: 'N', col: '#38bdf8', dx: -18, dy: 4 },
+      { p: pC0, name: 'C', col: '#facc15', dx: 7, dy: 3 },
+      { p: pD0, name: 'D', col: '#facc15', dx: 7, dy: 5 }
+    ];
+
+    pts.forEach(item => {
+      ctx.beginPath();
+      ctx.arc(item.p.sx, item.p.sy, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = item.col;
+      ctx.fill();
+      drawLabel(item.p, item.name, item.col, item.dx, item.dy);
+    });
+
+    const midR = project(R * 0.52, yM, 0, w, h);
+    drawLabel(midR, 'R = 3,5√3', '#e2e8f0', -22, -6);
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+
+  function toggleStep(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+
+  function toggleAll(openState) {
+    document.querySelectorAll('.step-card').forEach(card => {
+      card.classList.toggle('open', openState);
+    });
+  }
+
+  function checkAnswer1() {
+    const val = document.getElementById('userAnswer1').value.trim();
+    const fb = document.getElementById('feedback1');
+    if (val === '49') {
+      fb.style.color = '#16a34a';
+      fb.textContent = '✅ Верно! Отличная работа: V / π = 49. Теперь попробуйте решить Задачу №2 ниже!';
+      document.getElementById('step4').classList.add('open');
+    } else if (val === '') {
+      fb.style.color = '#ea580c';
+      fb.textContent = '⚠️ Сначала введите число в поле ответа.';
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Неверно. Проверьте расчёт R² и разность высот конусов в Шаге 3.';
+    }
+  }
+
+  function checkAnswer2() {
+    const val = document.getElementById('userAnswer2').value.trim();
+    const fb = document.getElementById('feedback2');
+    if (val === '96') {
+      fb.style.color = '#16a34a';
+      fb.textContent = '✅ Точно! V / π = 96. Тема полностью освоена!';
+    } else if (val === '') {
+      fb.style.color = '#ea580c';
+      fb.textContent = '⚠️ Введите ответ к Задаче №2.';
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Пока неверно. Попробуйте ещё раз или откройте подсказку ниже.';
+    }
+  }
+
+  function toggleHint2() {
+    const el = document.getElementById('hint2');
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>

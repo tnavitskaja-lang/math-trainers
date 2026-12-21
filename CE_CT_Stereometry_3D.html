@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D-справочник по всей стереометрии и комбинациям тел • ЦЭ / ЦТ</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0ea5e9;
+    --success: #16a34a;
+    --warning: #ea580c;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    margin-top: 4px;
+  }
+  .tabs-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .tab-btn:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+  .tab-btn.combo-tab.active {
+    background: #0284c7;
+    border-color: #0284c7;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .viewer-box {
+    background: #0f172a;
+    border-radius: 14px;
+    padding: 12px;
+    color: #f8fafc;
+    position: relative;
+  }
+  canvas {
+    width: 100%;
+    height: 320px;
+    display: block;
+    border-radius: 10px;
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+  .viewer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .v-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .v-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .hint-touch {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+  .shape-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 8px;
+  }
+  .shape-header h2 {
+    font-size: 18px;
+    color: #0f172a;
+  }
+  .shape-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #dbeafe;
+    padding: 3px 9px;
+    border-radius: 10px;
+  }
+  .formulas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .f-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .f-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+  .f-math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .f-note {
+    font-size: 12px;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .warn-box {
+    background: #fff7ed;
+    border-left: 4px solid var(--warning);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 14px;
+  }
+  .warn-box strong {
+    color: #c2410c;
+  }
+  .quiz-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  .quiz-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #166534;
+    margin-bottom: 6px;
+  }
+  .quiz-q {
+    font-size: 15px;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+  .answer-input-row {
+    display: flex;
+    gap: 10px;
+  }
+  input[type="number"] {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+  .btn-check {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-next {
+    background: #ffffff;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 20px;
+    padding-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">ВСЕ ТЕЛА + КОМБИНАЦИИ В 3D • ЦЭ И ЦТ</div>
+    <h1>Интерактивный 3D-справочник по стереометрии</h1>
+    <p>Крути любую фигуру и комбинацию тел пальцем, повторяй формулы и тренируйся</p>
+  </div>
+
+  <div class="group-label">1. Основные тела стереометрии</div>
+  <div class="tabs-scroll" id="tabsBasic"></div>
+
+  <div class="group-label">2. Комбинации тел (часть В на ЦЭ / ЦТ)</div>
+  <div class="tabs-scroll" id="tabsCombo"></div>
+
+  <div class="card">
+    <div class="viewer-box">
+      <canvas id="canvas3d"></canvas>
+      <div class="viewer-controls">
+        <div>
+          <button class="v-btn active" id="btnAuto" onclick="toggleAutoSpin()">⏸ Пауза</button>
+          <button class="v-btn active" id="btnHeight" onclick="toggleHelpers()">📐 Элементы и радиусы</button>
+        </div>
+        <span class="hint-touch">👆 Вращай 3D-модель пальцем или мышью</span>
+      </div>
+    </div>
+
+    <div class="shape-header">
+      <h2 id="shapeTitle"></h2>
+      <span class="shape-tag" id="shapeCategory"></span>
+    </div>
+
+    <div class="formulas-grid" id="formulasGrid"></div>
+
+    <div class="warn-box" id="warnBox"></div>
+  </div>
+
+  <!-- Мини-тренажёр по текущей фигуре -->
+  <div class="quiz-box">
+    <div class="quiz-title">🎯 Быстрая тренировка ЦЭ / ЦТ по выбранной теме</div>
+    <div class="quiz-q" id="quizQuestion"></div>
+    <div class="answer-input-row">
+      <input type="number" id="quizInput" placeholder="Введите число...">
+      <button class="btn-check" onclick="checkQuiz()">Проверить</button>
+    </div>
+    <div class="feedback" id="quizFeedback"></div>
+    <button class="btn-next" onclick="nextQuestion()">🔄 Другая задача по этой теме</button>
+  </div>
+
+  <div class="footer">
+    Шпаргалка-тренажёр по стереометрии • @math_ct_ce
+  </div>
+</div>
+
+<script>
+  const shapesData = [
+    {
+      id: 'prism',
+      group: 'basic',
+      tab: 'Призма и куб',
+      title: 'Прямая призма / Параллелепипед / Куб',
+      category: 'Многогранники',
+      formulas: [
+        { label: 'Объём призмы', math: 'V = Sосн · H', note: 'Работает для любой призмы (прямой и наклонной); для параллелепипеда: V = a·b·c; для куба: V = a³' },
+        { label: 'Боковая поверхность', math: 'Sбок = Pосн · H', note: 'Только для прямой призмы! Pосн — периметр основания' },
+        { label: 'Полная поверхность', math: 'Sполн = Sбок + 2·Sосн', note: 'Для куба: Sполн = 6a²' },
+        { label: 'Диагональ параллелепипеда', math: 'd² = a² + b² + c²', note: 'Где c = H (для прямоугольного); для куба: d = a√3' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> Формула <em>S<sub>бок</sub> = P<sub>осн</sub> · H</em> работает <strong>только для прямой призмы</strong>. В наклонной призме боковую поверхность считают через перпендикулярное сечение (<em>P<sub>⊥</sub> · l</em>) или как сумму площадей граней.',
+      questions: [
+        { q: 'Измерения прямоугольного параллелепипеда равны 2, 3 и 6. Найдите длину его диагонали.', ans: 7, hint: 'd² = 2² + 3² + 6² = 4 + 9 + 36 = 49 ⇒ d = 7.' },
+        { q: 'В основании прямой призмы лежит ромб со стороной 5 и острым углом 30°. Боковое ребро равно 4. Найдите объём призмы.', ans: 50, hint: 'Sосн = 5² · sin 30° = 12,5. Тогда V = 12,5 · 4 = 50.' }
+      ]
+    },
+    {
+      id: 'pyramid',
+      group: 'basic',
+      tab: 'Пирамида',
+      title: 'Пирамида (и правильная пирамида)',
+      category: 'Многогранники',
+      formulas: [
+        { label: 'Объём пирамиды', math: 'V = ⅓ · Sосн · H', note: 'H — перпендикуляр из вершины к плоскости основания' },
+        { label: 'Боковая (правильная)', math: 'Sбок = ½ · Pосн · hапоф', note: 'hапоф — апофема (высота боковой грани)' },
+        { label: 'Полная поверхность', math: 'Sполн = Sбок + Sосн', note: 'Основание у пирамиды только одно!' },
+        { label: 'Свойство равных рёбер', math: 'Все рёбра равны ⇒ O — центр описанной окр.', note: 'O — проекция вершины на основание' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> Не путайте <strong>высоту пирамиды H</strong> и <strong>апофему h</strong>! Апофема лежит в боковой грани, а высота H — внутри пирамиды. Они связаны теоремой Пифагора: <em>h² = H² + r²</em> (где r — радиус вписанной в основание окружности).',
+      questions: [
+        { q: 'В правильной четырёхугольной пирамиде сторона основания равна 6, а высота пирамиды равна 4. Найдите апофему.', ans: 5, hint: 'Радиус вписанной в квадрат окружности r = 6 / 2 = 3. По теореме Пифагора: h = √(4² + 3²) = 5.' },
+        { q: 'Площадь основания пирамиды равна 24, а её высота равна 5. Найдите объём пирамиды.', ans: 40, hint: 'V = ⅓ · 24 · 5 = 8 · 5 = 40.' }
+      ]
+    },
+    {
+      id: 'cylinder',
+      group: 'basic',
+      tab: 'Цилиндр',
+      title: 'Прямой круговой цилиндр',
+      category: 'Тела вращения',
+      formulas: [
+        { label: 'Объём цилиндра', math: 'V = πR² · H', note: 'R — радиус основания, H — высота (образующая)' },
+        { label: 'Боковая поверхность', math: 'Sбок = 2πR · H', note: 'Развёртка боковой поверхности — прямоугольник' },
+        { label: 'Полная поверхность', math: 'Sполн = 2πR(H + R)', note: 'Sбок + два круга основания (2πR²)' },
+        { label: 'Осевое сечение', math: 'Sосев = 2R · H', note: 'Прямоугольник со сторонами 2R и H' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> В осевом сечении цилиндра одна из сторон равна <strong>диаметру 2R</strong>, а не радиусу R! Если площадь осевого сечения равна Q, то <em>S<sub>бок</sub> = πQ</em>.',
+      questions: [
+        { q: 'Радиус основания цилиндра равен 3, высота равна 5. Найдите V / π.', ans: 45, hint: 'V = π · 3² · 5 = 45π ⇒ V / π = 45.' },
+        { q: 'Площадь осевого сечения цилиндра равна 14. Найдите Sбок / π.', ans: 14, hint: 'Sосев = 2RH = 14. Тогда Sбок = 2πRH = 14π ⇒ Sбок / π = 14.' }
+      ]
+    },
+    {
+      id: 'cone',
+      group: 'basic',
+      tab: 'Конус',
+      title: 'Прямой круговой конус',
+      category: 'Тела вращения',
+      formulas: [
+        { label: 'Объём конуса', math: 'V = ⅓ · πR² · H', note: 'В 3 раза меньше цилиндра с теми же R и H' },
+        { label: 'Боковая поверхность', math: 'Sбок = πR · l', note: 'l — образующая конуса (l² = R² + H²)' },
+        { label: 'Полная поверхность', math: 'Sполн = πR(l + R)', note: 'Sбок + площадь круга основания (πR²)' },
+        { label: 'Осевое сечение', math: 'Sосев = R · H', note: 'Равнобедренный треугольник (½ · 2R · H)' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> В формуле объёма используется <strong>высота H</strong>, а в формуле площади боковой поверхности — <strong>образующая l</strong>. Всегда проверяйте прямоугольный треугольник с катетами R, H и гипотенузой l.',
+      questions: [
+        { q: 'Радиус основания конуса равен 6, высота равна 8. Найдите Sбок / π.', ans: 60, hint: 'Образующая l = √(6² + 8²) = 10. Тогда Sбок = π · 6 · 10 = 60π ⇒ 60.' },
+        { q: 'Образующая конуса равна 5, а радиус основания равен 3. Найдите V / π.', ans: 12, hint: 'Высота H = √(5² − 3²) = 4. Тогда V = ⅓ · π · 3² · 4 = 12π ⇒ 12.' }
+      ]
+    },
+    {
+      id: 'trunc_cone',
+      group: 'basic',
+      tab: 'Усечённый конус',
+      title: 'Усечённый конус',
+      category: 'Тела вращения',
+      formulas: [
+        { label: 'Объём усеч. конуса', math: 'V = ⅓πH(R² + Rr + r²)', note: 'R и r — радиусы нижнего и верхнего оснований' },
+        { label: 'Боковая поверхность', math: 'Sбок = π(R + r) · l', note: 'l — образующая усечённого конуса' },
+        { label: 'Полная поверхность', math: 'Sполн = Sбок + πR² + πr²', note: 'Сумма боковой поверхности и двух кругов' },
+        { label: 'Связь l, H, R, r', math: 'l² = H² + (R − r)²', note: 'Из прямоугольного треугольника в осевом сечении' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> Усечённый конус получается при вращении прямоугольной трапеции вокруг <strong>меньшей боковой стороны (высоты)</strong>. Если вращать трапецию вокруг наклонной боковой стороны — получается комбинация цилиндра и конусов!',
+      questions: [
+        { q: 'Радиусы оснований усечённого конуса равны 5 и 2, а высота равна 4. Найдите образующую l.', ans: 5, hint: 'l = √(H² + (R − r)²) = √(4² + (5 − 2)²) = √(16 + 9) = 5.' },
+        { q: 'Радиусы оснований усечённого конуса равны 4 и 1, высота равна 2. Найдите V / π.', ans: 14, hint: 'V = ⅓π · 2 · (16 + 4 + 1) = ⅓π · 2 · 21 = 14π ⇒ 14.' }
+      ]
+    },
+    {
+      id: 'sphere',
+      group: 'basic',
+      tab: 'Шар и сфера',
+      title: 'Шар и сфера',
+      category: 'Тела вращения',
+      formulas: [
+        { label: 'Объём шара', math: 'V = (4/3) · πR³', note: 'Обратите внимание на куб радиуса R³!' },
+        { label: 'Площадь сферы', math: 'Sсф = 4πR²', note: 'Равна площади четырёх больших кругов' },
+        { label: 'Сечение шара плоскостью', math: 'R² = d² + rсеч²', note: 'd — расстояние от центра шара до плоскости сечения' },
+        { label: 'Шаровой сегмент', math: 'Vсегм = πh²(R − h/3)', note: 'h — высота шарового сегмента' }
+      ],
+      warn: '<strong>⚠️ Частая ошибка на ЦЭ / ЦТ:</strong> Если радиус шара увеличить в <em>k</em> раз, то площадь сферы увеличится в <strong>k² раз</strong>, а объём шара — в <strong>k³ раз</strong>. Не путайте радиус шара <em>R</em> и радиус круга сечения <em>r<sub>сеч</sub></em>!',
+      questions: [
+        { q: 'Площадь поверхности сферы равна 36π. Найдите радиус этой сферы.', ans: 3, hint: '4πR² = 36π ⇒ R² = 9 ⇒ R = 3.' },
+        { q: 'Шар радиусом 5 пересечён плоскостью на расстоянии 3 от центра. Найдите площадь сечения, делённую на π.', ans: 16, hint: 'rсеч² = R² − d² = 25 − 9 = 16. Площадь круга сечения S = πrсеч² = 16π ⇒ 16.' }
+      ]
+    },
+    // КОМБИНАЦИИ ТЕЛ
+    {
+      id: 'sphere_in_cyl',
+      group: 'combo',
+      tab: 'Шар в цилиндре',
+      title: 'Шар, вписанный в цилиндр (и описанный около него)',
+      category: 'Комбинации тел',
+      formulas: [
+        { label: 'Вписанный шар: радиус', math: 'Rшара = Rцил', note: 'Шар касается боковой поверхности и обоих оснований' },
+        { label: 'Вписанный шар: высота', math: 'Hцил = 2 · Rшара', note: 'Высота цилиндра равна диаметру шара' },
+        { label: 'Отношение объёмов (впис.)', math: 'Vшара / Vцил = 2 / 3', note: 'Архимедово отношение: Vцил = 2πR³, Vшара = (4/3)πR³' },
+        { label: 'Описанный шар около цил.', math: 'Rшара² = Rцил² + (H/2)²', note: 'Центр шара — середина оси цилиндра' }
+      ],
+      warn: '<strong>⚠️ Важно помнить:</strong> Вписать шар можно <strong>не в любой</strong> цилиндр, а только в равносторонний (у которого высота равна диаметру основания: <em>H = 2R</em>). Описать шар можно около любого прямого кругового цилиндра.',
+      questions: [
+        { q: 'Объём цилиндра равен 60. Найдите объём шара, вписанного в этот цилиндр.', ans: 40, hint: 'Объём вписанного шара составляет 2/3 от объёма цилиндра: 60 · (2/3) = 40.' },
+        { q: 'В цилиндр вписан шар радиусом 3. Найдите площадь полной поверхности цилиндра, делённую на π.', ans: 54, hint: 'Rцил = 3, H = 6. Sполн = 2πR(H + R) = 2π · 3 · (6 + 3) = 54π ⇒ 54.' }
+      ]
+    },
+    {
+      id: 'sphere_in_cube',
+      group: 'combo',
+      tab: 'Шар и куб',
+      title: 'Шар в кубе и шар, описанный около куба',
+      category: 'Комбинации тел',
+      formulas: [
+        { label: 'Вписанный в куб шар', math: 'Rвпис = a / 2', note: 'Касается всех 6 граней куба; диаметр равен ребру a' },
+        { label: 'Описанный около куба шар', math: 'Rопис = (a√3) / 2', note: 'Проходит через 8 вершин куба; диаметр равен диагонали куба' },
+        { label: 'Касающийся всех рёбер', math: 'Rрёб = (a√2) / 2', note: 'Касается середин всех 12 рёбер куба (полудиагональ грани)' },
+        { label: 'Отношение Rопис / Rвпис', math: 'Rопис : Rрёб : Rвпис = √3 : √2 : 1', note: 'Площади сфер относятся как 3 : 2 : 1' }
+      ],
+      warn: '<strong>⚠️ Важно помнить:</strong> В задачах с кубом и шаром различают <strong>три разных шара</strong>: касающийся граней (<em>R = a/2</em>), касающийся рёбер (<em>R = a√2/2</em>) и проходящий через вершины (<em>R = a√3/2</em>). Внимательно читайте условие!',
+      questions: [
+        { q: 'Ребро куба равно 6. Найдите диаметр шара, вписанного в этот куб.', ans: 6, hint: 'Диаметр вписанного в куб шара равен ребру куба: d = 2R = a = 6.' },
+        { q: 'Около куба с ребром 2√3 описан шар. Найдите радиус этого шара.', ans: 3, hint: 'Rопис = (a√3) / 2 = (2√3 · √3) / 2 = 6 / 2 = 3.' }
+      ]
+    },
+    {
+      id: 'pyr_in_cone',
+      group: 'combo',
+      tab: 'Пирамида в конусе',
+      title: 'Пирамида, вписанная в конус (и описанная)',
+      category: 'Комбинации тел',
+      formulas: [
+        { label: 'Общая высота', math: 'Hпир = Hкон', note: 'Вершины пирамиды и конуса совпадают' },
+        { label: 'Пирамида вписана в конус', math: 'Rкон = Rопис.осн', note: 'Боковые рёбра пирамиды = образующим конуса (l)' },
+        { label: 'Пирамида описана около конуса', math: 'Rкон = rвпис.осн', note: 'Апофема правильной пирамиды = образующей конуса (l)' },
+        { label: 'Отношение объёмов', math: 'Vпир / Vкон = Sосн.пир / (πR²)', note: 'Так как высоты одинаковы, объёмы относятся как площади оснований' }
+      ],
+      warn: '<strong>⚠️ Важно помнить:</strong> Если пирамида <strong>вписана</strong> в конус — радиус конуса равен радиусу окружности, <strong>описанной</strong> около основания пирамиды (<em>R</em>). Если конус <strong>вписан</strong> в пирамиду — радиус конуса равен радиусу окружности, <strong>вписанной</strong> в основание (<em>r</em>).',
+      questions: [
+        { q: 'Правильная четырёхугольная пирамида вписана в конус. Сторона основания пирамиды равна 3√2, а высота равна 4. Найдите образующую конуса.', ans: 5, hint: 'Радиус описанной около квадрата окружности R = (a√2)/2 = (3√2 · √2)/2 = 3. Образующая l = √(R² + H²) = √(3² + 4²) = 5.' },
+        { q: 'Объём конуса равен 36π. В него вписана правильная четырёхугольная пирамида. Найдите объём пирамиды.', ans: 72, hint: 'Sкруга = πR², а площадь вписанного квадрата Sкв = 2R². Тогда Vпир = Vкон · (2R² / πR²) = 36π · (2 / π) = 72.' }
+      ]
+    }
+  ];
+
+  let currentIdx = 0;
+  let currentQIdx = 0;
+  let rotY = 0.55;
+  let rotX = 0.35;
+  let autoSpin = true;
+  let showHelpers = true;
+
+  let isDragging = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  canvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    rotY += (e.clientX - lastX) * 0.012;
+    rotX = Math.max(-1.1, Math.min(1.1, rotX + (e.clientY - lastY) * 0.01));
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    isDragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+  });
+
+  function toggleAutoSpin() {
+    autoSpin = !autoSpin;
+    const btn = document.getElementById('btnAuto');
+    btn.textContent = autoSpin ? '⏸ Пауза' : '▶ Вращать';
+    btn.classList.toggle('active', autoSpin);
+  }
+
+  function toggleHelpers() {
+    showHelpers = !showHelpers;
+    document.getElementById('btnHeight').classList.toggle('active', showHelpers);
+  }
+
+  function initTabs() {
+    const basicWrap = document.getElementById('tabsBasic');
+    const comboWrap = document.getElementById('tabsCombo');
+    basicWrap.innerHTML = '';
+    comboWrap.innerHTML = '';
+
+    shapesData.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn' + (item.group === 'combo' ? ' combo-tab' : '') + (idx === currentIdx ? ' active' : '');
+      btn.textContent = item.tab;
+      btn.dataset.idx = idx;
+      btn.onclick = () => selectShape(idx);
+      if (item.group === 'basic') basicWrap.appendChild(btn);
+      else comboWrap.appendChild(btn);
+    });
+  }
+
+  function selectShape(idx) {
+    currentIdx = idx;
+    currentQIdx = 0;
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.idx) === idx);
+    });
+    const data = shapesData[idx];
+    document.getElementById('shapeTitle').textContent = data.title;
+    document.getElementById('shapeCategory').textContent = data.category;
+
+    const grid = document.getElementById('formulasGrid');
+    grid.innerHTML = '';
+    data.formulas.forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'f-item';
+      div.innerHTML = `<div class="f-label">${f.label}</div><div class="f-math">${f.math}</div><div class="f-note">${f.note}</div>`;
+      grid.appendChild(div);
+    });
+
+    document.getElementById('warnBox').innerHTML = data.warn;
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const qObj = shapesData[currentIdx].questions[currentQIdx];
+    document.getElementById('quizQuestion').textContent = qObj.q;
+    document.getElementById('quizInput').value = '';
+    document.getElementById('quizFeedback').textContent = '';
+  }
+
+  function nextQuestion() {
+    const list = shapesData[currentIdx].questions;
+    currentQIdx = (currentQIdx + 1) % list.length;
+    loadQuestion();
+  }
+
+  function checkQuiz() {
+    const val = document.getElementById('quizInput').value.trim();
+    const fb = document.getElementById('quizFeedback');
+    const qObj = shapesData[currentIdx].questions[currentQIdx];
+    if (val === '') {
+      fb.style.color = '#ea580c';
+      fb.textContent = '⚠️ Сначала введите число.';
+      return;
+    }
+    if (Number(val) === qObj.ans) {
+      fb.style.color = '#16a34a';
+      fb.textContent = '✅ Верно! ' + qObj.hint;
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = '❌ Неверно. Подсказка: ' + qObj.hint;
+    }
+  }
+
+  function project(x, y, z, w, h) {
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    const fov = 16;
+    const scale = (Math.min(w, h) * 0.145) * (fov / (fov + z2));
+    return {
+      sx: w / 2 + x1 * scale,
+      sy: h / 2 - y2 * scale + 6,
+      z: z2
+    };
+  }
+
+  function line3D(p1, p2, color, width = 1.6, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.moveTo(p1.sx, p1.sy);
+    ctx.lineTo(p2.sx, p2.sy);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function poly3D(pts, fill, stroke, width = 1.4, dash = []) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.moveTo(pts[0].sx, pts[0].sy);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function circle3D(y, r, w, h, color, width = 1.6, dash = []) {
+    const segs = 56;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const p = project(r * Math.cos(a), y, r * Math.sin(a), w, h);
+      if (i === 0) ctx.moveTo(p.sx, p.sy);
+      else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function label3D(p, text, color = '#facc15', dx = 6, dy = -4) {
+    ctx.save();
+    ctx.font = 'bold 13px -apple-system, sans-serif';
+    ctx.fillStyle = color;
+    ctx.fillText(text, p.sx + dx, p.sy + dy);
+    ctx.restore();
+  }
+
+  function drawSphereMesh(R, w, h, mainCol, subCol) {
+    const lats = [-0.7 * R, -0.35 * R, 0, 0.35 * R, 0.7 * R];
+    lats.forEach(y => {
+      const rad = Math.sqrt(Math.max(0, R * R - y * y));
+      circle3D(y, rad, w, h, y === 0 ? mainCol : subCol, y === 0 ? 1.7 : 1.0);
+    });
+    const meridians = 6;
+    for (let m = 0; m < meridians; m++) {
+      const phi = (m / meridians) * Math.PI;
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = subCol;
+      ctx.lineWidth = 1.0;
+      for (let i = 0; i <= 48; i++) {
+        const theta = (i / 48) * Math.PI * 2;
+        const x = R * Math.sin(theta) * Math.cos(phi);
+        const y = R * Math.cos(theta);
+        const z = R * Math.sin(theta) * Math.sin(phi);
+        const p = project(x, y, z, w, h);
+        if (i === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function drawPrism(w, h) {
+    const a = 2.4, b = 1.7, c = 2.1;
+    const v = [
+      project(-a, -b, -c, w, h), project(a, -b, -c, w, h),
+      project(a, -b, c, w, h),   project(-a, -b, c, w, h),
+      project(-a, b, -c, w, h),  project(a, b, -c, w, h),
+      project(a, b, c, w, h),    project(-a, b, c, w, h)
+    ];
+    const faces = [[0,1,2,3], [4,5,6,7], [0,1,5,4], [2,3,7,6], [1,2,6,5], [0,3,7,4]];
+    faces.forEach(f => poly3D(f.map(i => v[i]), 'rgba(56, 189, 248, 0.14)', '#38bdf8', 1.6));
+    if (showHelpers) {
+      line3D(v[0], v[6], '#facc15', 2.2, [5, 4]);
+      line3D(v[0], v[2], '#fb923c', 1.6, [4, 4]);
+      label3D(project(0, 0, 0, w, h), 'd', '#facc15', 4, -8);
+      label3D(project(a, 0, c, w, h), 'c (= H)', '#38bdf8', 8, 4);
+      label3D(project(0, -b, c, w, h), 'a', '#cbd5e1', 0, 16);
+      label3D(project(a, -b, 0, w, h), 'b', '#cbd5e1', 8, 12);
+    }
+  }
+
+  function drawPyramid(w, h) {
+    const a = 2.5, yBot = -1.9, yTop = 2.3;
+    const base = [
+      project(-a, yBot, -a, w, h), project(a, yBot, -a, w, h),
+      project(a, yBot, a, w, h),   project(-a, yBot, a, w, h)
+    ];
+    const top = project(0, yTop, 0, w, h);
+    poly3D(base, 'rgba(56, 189, 248, 0.18)', '#38bdf8', 1.7);
+    for (let i = 0; i < 4; i++) {
+      poly3D([base[i], base[(i + 1) % 4], top], 'rgba(56, 189, 248, 0.13)', '#38bdf8', 1.6);
+    }
+    if (showHelpers) {
+      const center = project(0, yBot, 0, w, h);
+      const midEdge = project(a, yBot, 0, w, h);
+      line3D(top, center, '#facc15', 2.2, [5, 4]);
+      line3D(top, midEdge, '#fb923c', 2.0);
+      line3D(center, midEdge, '#94a3b8', 1.5, [3, 3]);
+      label3D(project(0, 0.1, 0, w, h), 'H', '#facc15', -18, 0);
+      label3D(project(a * 0.55, 0.2, 0, w, h), 'h (апоф.)', '#fb923c', 6, 0);
+    }
+  }
+
+  function drawCylinder(w, h) {
+    const r = 2.2, yBot = -2.0, yTop = 2.0;
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const p1 = project(r * Math.cos(a1), yBot, r * Math.sin(a1), w, h);
+      const p2 = project(r * Math.cos(a2), yBot, r * Math.sin(a2), w, h);
+      const p3 = project(r * Math.cos(a2), yTop, r * Math.sin(a2), w, h);
+      const p4 = project(r * Math.cos(a1), yTop, r * Math.sin(a1), w, h);
+      poly3D([p1, p2, p3, p4], 'rgba(56, 189, 248, 0.14)', 'rgba(56, 189, 248, 0.25)', 0.7);
+    }
+    circle3D(yBot, r, w, h, '#38bdf8', 1.8);
+    circle3D(yTop, r, w, h, '#38bdf8', 1.8);
+    if (showHelpers) {
+      const cBot = project(0, yBot, 0, w, h);
+      const cTop = project(0, yTop, 0, w, h);
+      const rPt = project(r, yBot, 0, w, h);
+      const rTop = project(r, yTop, 0, w, h);
+      line3D(cBot, cTop, '#facc15', 2, [5, 4]);
+      line3D(cBot, rPt, '#fb923c', 2);
+      line3D(rPt, rTop, '#38bdf8', 2);
+      label3D(project(0, 0, 0, w, h), 'H', '#facc15', -18, 0);
+      label3D(project(r * 0.5, yBot, 0, w, h), 'R', '#fb923c', -4, -6);
+    }
+  }
+
+  function drawCone(w, h) {
+    const r = 2.4, yBot = -2.0, yTop = 2.2;
+    const top = project(0, yTop, 0, w, h);
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const p1 = project(r * Math.cos(a1), yBot, r * Math.sin(a1), w, h);
+      const p2 = project(r * Math.cos(a2), yBot, r * Math.sin(a2), w, h);
+      poly3D([top, p1, p2], 'rgba(56, 189, 248, 0.16)', 'rgba(56, 189, 248, 0.28)', 0.7);
+    }
+    circle3D(yBot, r, w, h, '#38bdf8', 1.8);
+    if (showHelpers) {
+      const cBot = project(0, yBot, 0, w, h);
+      const rPt = project(r, yBot, 0, w, h);
+      line3D(top, cBot, '#facc15', 2, [5, 4]);
+      line3D(cBot, rPt, '#fb923c', 2);
+      line3D(top, rPt, '#38bdf8', 2.2);
+      label3D(project(0, 0, 0, w, h), 'H', '#facc15', -18, 0);
+      label3D(project(r * 0.5, yBot, 0, w, h), 'R', '#fb923c', -4, -6);
+      label3D(project(r * 0.55, 0.2, 0, w, h), 'l', '#38bdf8', 6, -4);
+    }
+  }
+
+  function drawTruncCone(w, h) {
+    const R = 2.6, r = 1.3, yBot = -1.9, yTop = 1.9;
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const p1 = project(R * Math.cos(a1), yBot, R * Math.sin(a1), w, h);
+      const p2 = project(R * Math.cos(a2), yBot, R * Math.sin(a2), w, h);
+      const p3 = project(r * Math.cos(a2), yTop, r * Math.sin(a2), w, h);
+      const p4 = project(r * Math.cos(a1), yTop, r * Math.sin(a1), w, h);
+      poly3D([p1, p2, p3, p4], 'rgba(56, 189, 248, 0.16)', 'rgba(56, 189, 248, 0.28)', 0.7);
+    }
+    circle3D(yBot, R, w, h, '#38bdf8', 1.8);
+    circle3D(yTop, r, w, h, '#38bdf8', 1.8);
+    if (showHelpers) {
+      const cBot = project(0, yBot, 0, w, h);
+      const cTop = project(0, yTop, 0, w, h);
+      const Rpt = project(R, yBot, 0, w, h);
+      const rpt = project(r, yTop, 0, w, h);
+      line3D(cBot, cTop, '#facc15', 2, [5, 4]);
+      line3D(cBot, Rpt, '#fb923c', 2);
+      line3D(cTop, rpt, '#fb923c', 2);
+      line3D(Rpt, rpt, '#38bdf8', 2.2);
+      label3D(project(0, 0, 0, w, h), 'H', '#facc15', -18, 0);
+      label3D(project(R * 0.5, yBot, 0, w, h), 'R', '#fb923c', -4, -6);
+      label3D(project(r * 0.5, yTop, 0, w, h), 'r', '#fb923c', -4, -6);
+      label3D(project((R + r) * 0.52, 0, 0, w, h), 'l', '#38bdf8', 6, 0);
+    }
+  }
+
+  function drawSphere(w, h) {
+    const R = 2.6;
+    drawSphereMesh(R, w, h, '#38bdf8', 'rgba(56, 189, 248, 0.35)');
+    if (showHelpers) {
+      const center = project(0, 0, 0, w, h);
+      const edge = project(R, 0, 0, w, h);
+      line3D(center, edge, '#facc15', 2.2);
+      ctx.beginPath();
+      ctx.arc(center.sx, center.sy, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#facc15';
+      ctx.fill();
+      label3D(center, 'O', '#facc15', -16, 4);
+      label3D(project(R * 0.5, 0, 0, w, h), 'R', '#facc15', -4, -6);
+    }
+  }
+
+  function drawSphereInCyl(w, h) {
+    const R = 2.2;
+    drawSphereMesh(R, w, h, '#fb923c', 'rgba(251, 146, 60, 0.42)');
+    const segs = 32;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const p1 = project(R * Math.cos(a1), -R, R * Math.sin(a1), w, h);
+      const p2 = project(R * Math.cos(a2), -R, R * Math.sin(a2), w, h);
+      const p3 = project(R * Math.cos(a2), R, R * Math.sin(a2), w, h);
+      const p4 = project(R * Math.cos(a1), R, R * Math.sin(a1), w, h);
+      poly3D([p1, p2, p3, p4], 'rgba(56, 189, 248, 0.08)', 'rgba(56, 189, 248, 0.22)', 0.7);
+    }
+    circle3D(-R, R, w, h, '#38bdf8', 1.8);
+    circle3D(R, R, w, h, '#38bdf8', 1.8);
+
+    if (showHelpers) {
+      const cBot = project(0, -R, 0, w, h);
+      const cTop = project(0, R, 0, w, h);
+      const center = project(0, 0, 0, w, h);
+      const edge = project(R, 0, 0, w, h);
+      line3D(cBot, cTop, '#facc15', 2, [4, 4]);
+      line3D(center, edge, '#fb923c', 2.2);
+      label3D(project(0, R * 0.55, 0, w, h), 'H = 2R', '#facc15', 6, 0);
+      label3D(project(R * 0.5, 0, 0, w, h), 'R', '#fb923c', -4, -6);
+    }
+  }
+
+  function drawSphereInCube(w, h) {
+    const a = 2.1;
+    drawSphereMesh(a, w, h, '#fb923c', 'rgba(251, 146, 60, 0.42)');
+
+    const v = [
+      project(-a, -a, -a, w, h), project(a, -a, -a, w, h),
+      project(a, -a, a, w, h),   project(-a, -a, a, w, h),
+      project(-a, a, -a, w, h),  project(a, a, -a, w, h),
+      project(a, a, a, w, h),    project(-a, a, a, w, h)
+    ];
+    const edges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+    edges.forEach(e => line3D(v[e[0]], v[e[1]], '#38bdf8', 1.8));
+
+    if (showHelpers) {
+      const center = project(0, 0, 0, w, h);
+      const faceCenter = project(a, 0, 0, w, h);
+      line3D(center, faceCenter, '#fb923c', 2.2);
+      line3D(v[0], v[6], '#facc15', 1.6, [4, 4]);
+      label3D(project(a * 0.5, 0, 0, w, h), 'R = a/2', '#fb923c', -12, -8);
+      label3D(project(0, -a, a, w, h), 'a', '#38bdf8', 0, 16);
+    }
+  }
+
+  function drawPyrInCone(w, h) {
+    const R = 2.4, yBot = -2.0, yTop = 2.2;
+    const top = project(0, yTop, 0, w, h);
+
+    const segs = 36;
+    for (let i = 0; i < segs; i++) {
+      const a1 = (i / segs) * Math.PI * 2;
+      const a2 = ((i + 1) / segs) * Math.PI * 2;
+      const p1 = project(R * Math.cos(a1), yBot, R * Math.sin(a1), w, h);
+      const p2 = project(R * Math.cos(a2), yBot, R * Math.sin(a2), w, h);
+      poly3D([top, p1, p2], 'rgba(56, 189, 248, 0.1)', 'rgba(56, 189, 248, 0.2)', 0.6);
+    }
+    circle3D(yBot, R, w, h, '#38bdf8', 1.8);
+
+    const sq = [0, Math.PI / 2, Math.PI, 1.5 * Math.PI].map(ang =>
+      project(R * Math.cos(ang), yBot, R * Math.sin(ang), w, h)
+    );
+    poly3D(sq, 'rgba(250, 204, 21, 0.16)', '#facc15', 2.0);
+    for (let i = 0; i < 4; i++) {
+      line3D(sq[i], top, '#facc15', 2.0);
+    }
+
+    if (showHelpers) {
+      const cBot = project(0, yBot, 0, w, h);
+      line3D(top, cBot, '#fb923c', 2, [5, 4]);
+      line3D(cBot, sq[0], '#fb923c', 2);
+      label3D(project(0, 0, 0, w, h), 'H', '#fb923c', -18, 0);
+      label3D(project(R * 0.5, yBot, 0, w, h), 'R', '#fb923c', -4, -6);
+    }
+  }
+
+  function render() {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (autoSpin && !isDragging) {
+      rotY += 0.008;
+    }
+
+    const id = shapesData[currentIdx].id;
+    if (id === 'prism') drawPrism(w, h);
+    else if (id === 'pyramid') drawPyramid(w, h);
+    else if (id === 'cylinder') drawCylinder(w, h);
+    else if (id === 'cone') drawCone(w, h);
+    else if (id === 'trunc_cone') drawTruncCone(w, h);
+    else if (id === 'sphere') drawSphere(w, h);
+    else if (id === 'sphere_in_cyl') drawSphereInCyl(w, h);
+    else if (id === 'sphere_in_cube') drawSphereInCube(w, h);
+    else if (id === 'pyr_in_cone') drawPyrInCone(w, h);
+
+    requestAnimationFrame(render);
+  }
+
+  initTabs();
+  selectShape(0);
+  requestAnimationFrame(render);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractions Trainer • Mathematics 6 (MYP 1)</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --accent: #0d9488;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --success: #16a34a;
+    --success-bg: #f0fdf4;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, #0369a1 0%, #0d9488 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 700;
+  }
+  .header .sub {
+    font-size: 0.9rem;
+    opacity: 0.92;
+    margin-top: 3px;
+  }
+  .stats {
+    display: flex;
+    gap: 12px;
+    background: rgba(255,255,255,0.18);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { border-color: var(--primary); color: var(--primary); }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-outline {
+    background: var(--card);
+    border: 1px solid var(--border) !important;
+    color: var(--text);
+  }
+  .btn-outline:hover { background: #f8fafc; border-color: #94a3b8 !important; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    letter-spacing: 0.02em;
+  }
+  .task-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.95em;
+    margin: 0 3px;
+    line-height: 1.15;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.8px solid currentColor;
+    padding: 0 5px 2px;
+  }
+  .frac > span:last-child { padding: 2px 5px 0; }
+  .visual-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .visual-caption {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .option-btn {
+    text-align: center;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532d;
+  }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #7f1d1d;
+  }
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .answer-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+  }
+  .answer-input:focus { border-color: var(--primary); }
+  .feedback {
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-bg); border: 1px solid #bbf7d0; color: #14532d; }
+  .feedback.err { background: var(--danger-bg); border: 1px solid #fecaca; color: #7f1d1d; }
+  .hint-box {
+    background: var(--warn-bg);
+    border: 1px solid #fde68a;
+    color: #78350f;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: none;
+    font-size: 0.94rem;
+  }
+  .hint-box.show { display: block; }
+  .solution-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 14px;
+    display: none;
+    font-size: 0.95rem;
+  }
+  .solution-box.show { display: block; }
+  .vocab-panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .vocab-panel.show { display: block; }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .vocab-item {
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+  }
+  .vocab-en { font-weight: 700; color: var(--primary); }
+  .footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Chapter 6: Fractions Trainer</h1>
+      <div class="sub">Based on Haese Mathematics 6 (MYP 1, 3rd Edition)</div>
+    </div>
+    <div class="stats">
+      <span id="stat-score">Score: 0 / 0</span>
+      <span id="stat-streak">Streak: 0 ⭐</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="topic-tabs">
+    <button class="tab active" data-topic="all">All Topics (24)</button>
+    <button class="tab" data-topic="6A">6A–B Meaning & Division</button>
+    <button class="tab" data-topic="6C">6C–D Mixed & Number Line</button>
+    <button class="tab" data-topic="6E">6E–F Equal & Lowest Terms</button>
+    <button class="tab" data-topic="6G">6G Comparing</button>
+    <button class="tab" data-topic="6H">6H Adding & Subtracting</button>
+    <button class="tab" data-topic="6I">6I–J Multiplying & Quantity</button>
+  </div>
+
+  <div class="toolbar">
+    <div style="font-size:0.9rem; color:var(--muted); font-weight:600;" id="progress-label">Question 1 of 24</div>
+    <div class="btn-group">
+      <button class="btn btn-outline" onclick="toggleVocab()">📚 Math Vocabulary & Rules</button>
+      <button class="btn btn-outline" onclick="shuffleTasks()">🔀 Shuffle</button>
+      <button class="btn btn-outline" onclick="resetProgress()">↺ Reset Score</button>
+    </div>
+  </div>
+
+  <div class="vocab-panel" id="vocab-panel">
+    <strong>Key English Terms & Rules (Haese Mathematics 6, Chapter 6):</strong>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-en">Numerator & Denominator</span><br>In <span class="frac"><span>3</span><span>8</span></span>, <b>3</b> is the numerator (top) and <b>8</b> is the denominator (bottom).</div>
+      <div class="vocab-item"><span class="vocab-en">Proper & Improper Fraction</span><br><b>Proper:</b> numerator &lt; denominator (<span class="frac"><span>3</span><span>5</span></span>).<br><b>Improper:</b> numerator ≥ denominator (<span class="frac"><span>7</span><span>4</span></span>).</div>
+      <div class="vocab-item"><span class="vocab-en">Mixed Number</span><br>A whole number and a proper fraction together, e.g. <b>2 <span class="frac"><span>1</span><span>3</span></span></b>.</div>
+      <div class="vocab-item"><span class="vocab-en">Equal Fractions</span><br>Multiply or divide top and bottom by the same non-zero number: <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>4</span><span>6</span></span>.</div>
+      <div class="vocab-item"><span class="vocab-en">Lowest Terms (Simplest Form)</span><br>Divide numerator and denominator by their Highest Common Factor (HCF).</div>
+      <div class="vocab-item"><span class="vocab-en">Adding & Subtracting</span><br>Make the denominators the same (find a common denominator), then add/subtract numerators.</div>
+      <div class="vocab-item"><span class="vocab-en">Multiplying by a Whole Number</span><br>Multiply the <b>numerator</b> by the whole number; keep the denominator the same.</div>
+      <div class="vocab-item"><span class="vocab-en">A Fraction of a Quantity</span><br>To find <span class="frac"><span>a</span><span>b</span></span> of N, divide N by b, then multiply by a.</div>
+    </div>
+  </div>
+
+  <div class="card" id="task-card"></div>
+
+  <div class="footer">Works completely offline • Built for IB MYP 1 Grade 6 tutoring</div>
+</div>
+
+<script>
+function frac(n, d) {
+  return `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+}
+
+function drawBar(totalParts, shadedParts) {
+  const width = 320;
+  const height = 44;
+  const partW = width / totalParts;
+  let rects = "";
+  for (let i = 0; i < totalParts; i++) {
+    const fill = i < shadedParts ? "#38bdf8" : "#ffffff";
+    rects += `<rect x="${i * partW}" y="0" width="${partW}" height="${height}" fill="${fill}" stroke="#0369a1" stroke-width="2"/>`;
+  }
+  return `
+    <div class="visual-box">
+      <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${rects}</svg>
+      <div class="visual-caption">The bar is divided into ${totalParts} equal parts, and ${shadedParts} parts are shaded.</div>
+    </div>`;
+}
+
+function drawNumberLine(maxWhole, divisionsPerWhole, dotPosition) {
+  const width = 360;
+  const height = 65;
+  const pad = 25;
+  const usableW = width - pad * 2;
+  const totalTicks = maxWhole * divisionsPerWhole;
+  const step = usableW / totalTicks;
+  let svg = `<line x1="${pad - 10}" y1="30" x2="${width - pad + 10}" y2="30" stroke="#334155" stroke-width="2"/>`;
+  for (let i = 0; i <= totalTicks; i++) {
+    const x = pad + i * step;
+    const isWhole = i % divisionsPerWhole === 0;
+    const tickH = isWhole ? 10 : 6;
+    svg += `<line x1="${x}" y1="${30 - tickH}" x2="${x}" y2="${30 + tickH}" stroke="#334155" stroke-width="${isWhole ? 2.2 : 1.3}"/>`;
+    if (isWhole) {
+      svg += `<text x="${x}" y="54" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e293b">${i / divisionsPerWhole}</text>`;
+    }
+  }
+  const dotX = pad + dotPosition * step;
+  svg += `<circle cx="${dotX}" cy="30" r="6" fill="#dc2626"/>`;
+  return `
+    <div class="visual-box">
+      <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${svg}</svg>
+      <div class="visual-caption">Each whole unit is split into ${divisionsPerWhole} equal intervals.</div>
+    </div>`;
+}
+
+const TASKS = [
+  // 6A & 6B: Meaning of Fractions & Fractions as Division
+  {
+    id: 1,
+    topic: "6A",
+    badge: "6A • Fractions",
+    type: "choice",
+    question: "What fraction of this shape is shaded?",
+    visual: drawBar(8, 5),
+    options: [frac(5, 8), frac(3, 8), frac(5, 3), frac(8, 5)],
+    correctIndex: 0,
+    hint: "Count the total number of equal parts (denominator) and how many parts are shaded blue (numerator).",
+    solution: `There are <b>8</b> equal parts in total (denominator = 8) and <b>5</b> parts are shaded (numerator = 5). So the fraction is ${frac(5, 8)}.`
+  },
+  {
+    id: 2,
+    topic: "6A",
+    badge: "6A • Fractions",
+    type: "choice",
+    question: `In the fraction ${frac(7, 12)}, which number is the <b>denominator</b> and what does it tell us?`,
+    options: [
+      "12 — the number of equal parts the whole is divided into",
+      "7 — the number of equal parts the whole is divided into",
+      "12 — how many parts we have taken",
+      "5 — the difference between 12 and 7"
+    ],
+    correctIndex: 0,
+    hint: "The denominator is the bottom number of a fraction (Down = Denominator).",
+    solution: "The bottom number <b>12</b> is the <b>denominator</b>. It shows how many equal parts the whole has been divided into."
+  },
+  {
+    id: 3,
+    topic: "6A",
+    badge: "6B • Fractions as Division",
+    type: "choice",
+    question: "Three pizzas are shared equally among 4 friends. How much pizza does each friend get?",
+    options: [frac(3, 4), frac(4, 3), frac(1, 4), frac(1, 3)],
+    correctIndex: 0,
+    hint: "Sharing 3 wholes into 4 equal groups means 3 ÷ 4.",
+    solution: `3 ÷ 4 can be written directly as the fraction ${frac(3, 4)}. Each friend gets ${frac(3, 4)} of a pizza.`
+  },
+  {
+    id: 4,
+    topic: "6A",
+    badge: "6B • Fractions as Division",
+    type: "input",
+    question: `Write ${frac(24, 6)} as a whole number.`,
+    answer: ["4"],
+    hint: `Remember that the fraction bar means division: ${frac(24, 6)} = 24 ÷ 6.`,
+    solution: `${frac(24, 6)} = 24 ÷ 6 = <b>4</b>.`
+  },
+
+  // 6C & 6D: Proper, Improper, Mixed Numbers & Number Lines
+  {
+    id: 5,
+    topic: "6C",
+    badge: "6C • Proper & Improper Fractions",
+    type: "choice",
+    question: `Convert the improper fraction ${frac(11, 4)} into a <b>mixed number</b>.`,
+    options: [
+      `2 ${frac(3, 4)}`,
+      `3 ${frac(1, 4)}`,
+      `2 ${frac(1, 4)}`,
+      `1 ${frac(7, 4)}`
+    ],
+    correctIndex: 0,
+    hint: "Divide 11 by 4: how many whole groups of 4 fit into 11, and what is the remainder?",
+    solution: `11 ÷ 4 = 2 with remainder 3. So ${frac(11, 4)} = 2 wholes and ${frac(3, 4)} left over = <b>2 ${frac(3, 4)}</b>.`
+  },
+  {
+    id: 6,
+    topic: "6C",
+    badge: "6C • Mixed Numbers",
+    type: "choice",
+    question: `Write the mixed number <b>3 ${frac(2, 5)}</b> as an <b>improper fraction</b>.`,
+    options: [frac(17, 5), frac(11, 5), frac(15, 5), frac(10, 5)],
+    correctIndex: 0,
+    hint: "Multiply the whole number (3) by the denominator (5), then add the numerator (2).",
+    solution: `3 wholes = 3 × 5 = 15 fifths. Adding 2 more fifths gives 15 + 2 = 17 fifths: <b>${frac(17, 5)}</b>.`
+  },
+  {
+    id: 7,
+    topic: "6C",
+    badge: "6D • Fractions on a Number Line",
+    type: "choice",
+    question: "Which mixed number is shown by the red dot on the number line?",
+    visual: drawNumberLine(3, 4, 7),
+    options: [
+      `1 ${frac(3, 4)}`,
+      `1 ${frac(2, 4)}`,
+      `2 ${frac(1, 4)}`,
+      `1 ${frac(3, 5)}`
+    ],
+    correctIndex: 0,
+    hint: "Look past the whole number 1, then count how many quarter-steps to the right the red dot is.",
+    solution: `Each unit is divided into 4 equal parts (quarters). The red dot is 3 steps past 1, which is <b>1 ${frac(3, 4)}</b>.`
+  },
+  {
+    id: 8,
+    topic: "6C",
+    badge: "6C • Classifying Fractions",
+    type: "choice",
+    question: `Which of these fractions is an <b>improper fraction</b>?`,
+    options: [frac(9, 7), frac(7, 9), frac(1, 8), frac(4, 5)],
+    correctIndex: 0,
+    hint: "An improper fraction has a numerator that is greater than or equal to its denominator.",
+    solution: `In ${frac(9, 7)}, the numerator (9) is larger than the denominator (7), so it is an <b>improper fraction</b>.`
+  },
+
+  // 6E & 6F: Equal Fractions & Lowest Terms
+  {
+    id: 9,
+    topic: "6E",
+    badge: "6E • Equal Fractions",
+    type: "input",
+    question: `Find the missing number to make the fractions equal: ${frac(3, 5)} = ${frac("?", 20)}`,
+    answer: ["12"],
+    hint: "Ask yourself: 5 multiplied by what number gives 20? Multiply the numerator (3) by the same number.",
+    solution: `To get from 5 to 20, we multiply by 4 (5 × 4 = 20). Multiply the numerator by 4 as well: 3 × 4 = <b>12</b>.`
+  },
+  {
+    id: 10,
+    topic: "6E",
+    badge: "6E • Equal Fractions",
+    type: "input",
+    question: `Find the missing denominator: ${frac(18, 24)} = ${frac(3, "?")}`,
+    answer: ["4"],
+    hint: "18 divided by what number equals 3? Divide 24 by that same number.",
+    solution: `18 ÷ 6 = 3, so we divide the denominator by 6 as well: 24 ÷ 6 = <b>4</b>.`
+  },
+  {
+    id: 11,
+    topic: "6E",
+    badge: "6F • Lowest Terms",
+    type: "choice",
+    question: `Write ${frac(16, 24)} in <b>lowest terms</b> (simplest form).`,
+    options: [frac(2, 3), frac(4, 6), frac(8, 12), frac(3, 4)],
+    correctIndex: 0,
+    hint: "Find the Highest Common Factor (HCF) of 16 and 24 (which is 8) and divide both top and bottom by it.",
+    solution: `The HCF of 16 and 24 is 8. Dividing numerator and denominator by 8: 16 ÷ 8 = 2 and 24 ÷ 8 = 3, giving <b>${frac(2, 3)}</b>.`
+  },
+  {
+    id: 12,
+    topic: "6E",
+    badge: "6F • Lowest Terms",
+    type: "choice",
+    question: `Simplify ${frac(35, 50)} to lowest terms.`,
+    options: [frac(7, 10), frac(5, 10), frac(7, 5), frac(3, 5)],
+    correctIndex: 0,
+    hint: "Both 35 and 50 end in 5 or 0, so both are divisible by 5.",
+    solution: `Divide numerator and denominator by 5: 35 ÷ 5 = 7 and 50 ÷ 5 = 10. In lowest terms, it is <b>${frac(7, 10)}</b>.`
+  },
+
+  // 6G: Comparing Fractions
+  {
+    id: 13,
+    topic: "6G",
+    badge: "6G • Comparing Fractions",
+    type: "choice",
+    question: `Which symbol goes between ${frac(3, 4)} and ${frac(5, 6)}?`,
+    options: [
+      `${frac(3, 4)} < ${frac(5, 6)}`,
+      `${frac(3, 4)} > ${frac(5, 6)}`,
+      `${frac(3, 4)} = ${frac(5, 6)}`
+    ],
+    correctIndex: 0,
+    hint: "Convert both fractions to a common denominator of 12: 3/4 = 9/12 and 5/6 = 10/12.",
+    solution: `With common denominator 12: ${frac(3, 4)} = ${frac(9, 12)} and ${frac(5, 6)} = ${frac(10, 12)}. Since 9 &lt; 10, <b>${frac(3, 4)} &lt; ${frac(5, 6)}</b>.`
+  },
+  {
+    id: 14,
+    topic: "6G",
+    badge: "6G • Comparing Fractions",
+    type: "choice",
+    question: `Amelia finished ${frac(3, 8)} of her project, and Matilda finished ${frac(1, 2)}. Who has completed more?`,
+    options: [
+      `Matilda (${frac(1, 2)} is larger)`,
+      `Amelia (${frac(3, 8)} is larger)`,
+      "They completed the exact same amount"
+    ],
+    correctIndex: 0,
+    hint: `Write ${frac(1, 2)} with denominator 8 so you can compare it with ${frac(3, 8)}.`,
+    solution: `${frac(1, 2)} = ${frac(4, 8)}. Comparing ${frac(4, 8)} and ${frac(3, 8)}, ${frac(4, 8)} &gt; ${frac(3, 8)}, so <b>Matilda</b> completed more.`
+  },
+  {
+    id: 15,
+    topic: "6G",
+    badge: "6G • Ordering Fractions",
+    type: "choice",
+    question: `Arrange these fractions in <b>ascending order</b> (smallest to largest): ${frac(2, 3)}, ${frac(1, 2)}, ${frac(5, 6)}`,
+    options: [
+      `${frac(1, 2)}, ${frac(2, 3)}, ${frac(5, 6)}`,
+      `${frac(2, 3)}, ${frac(1, 2)}, ${frac(5, 6)}`,
+      `${frac(5, 6)}, ${frac(2, 3)}, ${frac(1, 2)}`,
+      `${frac(1, 2)}, ${frac(5, 6)}, ${frac(2, 3)}`
+    ],
+    correctIndex: 0,
+    hint: "Rewrite all three fractions with denominator 6.",
+    solution: `Convert to sixths: ${frac(1, 2)} = ${frac(3, 6)}, ${frac(2, 3)} = ${frac(4, 6)}, and ${frac(5, 6)}. In ascending order: <b>${frac(1, 2)}, ${frac(2, 3)}, ${frac(5, 6)}</b>.`
+  },
+
+  // 6H: Adding and Subtracting Fractions
+  {
+    id: 16,
+    topic: "6H",
+    badge: "6H • Adding Fractions",
+    type: "choice",
+    question: `Calculate: ${frac(2, 9)} + ${frac(4, 9)} (give your answer in lowest terms)`,
+    options: [frac(2, 3), frac(6, 18), frac(6, 9), frac(1, 3)],
+    correctIndex: 0,
+    hint: "When denominators are equal, add the numerators and keep the denominator 9. Then simplify!",
+    solution: `${frac(2, 9)} + ${frac(4, 9)} = ${frac(6, 9)}. Divide top and bottom by 3 to get <b>${frac(2, 3)}</b>.`
+  },
+  {
+    id: 17,
+    topic: "6H",
+    badge: "6H • Adding Different Denominators",
+    type: "choice",
+    question: `Find the sum: ${frac(1, 3)} + ${frac(1, 4)}`,
+    options: [frac(7, 12), frac(2, 7), frac(2, 12), frac(5, 12)],
+    correctIndex: 0,
+    hint: "The lowest common denominator of 3 and 4 is 12. Convert both fractions to twelfths first.",
+    solution: `${frac(1, 3)} = ${frac(4, 12)} and ${frac(1, 4)} = ${frac(3, 12)}. Now add numerators: ${frac(4, 12)} + ${frac(3, 12)} = <b>${frac(7, 12)}</b>.`
+  },
+  {
+    id: 18,
+    topic: "6H",
+    badge: "6H • Subtracting Fractions",
+    type: "choice",
+    question: `Calculate: ${frac(5, 6)} − ${frac(1, 3)}`,
+    options: [frac(1, 2), frac(4, 3), frac(4, 6), frac(2, 3)],
+    correctIndex: 0,
+    hint: `Change ${frac(1, 3)} into sixths (${frac(2, 6)}), then subtract and simplify.`,
+    solution: `${frac(5, 6)} − ${frac(1, 3)} = ${frac(5, 6)} − ${frac(2, 6)} = ${frac(3, 6)} = <b>${frac(1, 2)}</b>.`
+  },
+  {
+    id: 19,
+    topic: "6H",
+    badge: "6H • Subtracting from a Whole",
+    type: "choice",
+    question: `Calculate: 1 − ${frac(3, 8)}`,
+    options: [frac(5, 8), frac(2, 8), frac(3, 8), frac(4, 8)],
+    correctIndex: 0,
+    hint: `Write 1 whole as ${frac(8, 8)}.`,
+    solution: `1 whole = ${frac(8, 8)}. So ${frac(8, 8)} − ${frac(3, 8)} = <b>${frac(5, 8)}</b>.`
+  },
+  {
+    id: 20,
+    topic: "6H",
+    badge: "6H • Adding Mixed Numbers",
+    type: "choice",
+    question: `Find: 1 ${frac(2, 5)} + 2 ${frac(4, 5)}`,
+    options: [
+      `4 ${frac(1, 5)}`,
+      `3 ${frac(6, 5)}`,
+      `3 ${frac(1, 5)}`,
+      `3 ${frac(6, 10)}`
+    ],
+    correctIndex: 0,
+    hint: `Add the whole numbers (1 + 2 = 3) and add the fractions (${frac(2, 5)} + ${frac(4, 5)} = ${frac(6, 5)} = 1 ${frac(1, 5)}).`,
+    solution: `1 + 2 = 3, and ${frac(2, 5)} + ${frac(4, 5)} = ${frac(6, 5)} = 1 ${frac(1, 5)}. Total: 3 + 1 ${frac(1, 5)} = <b>4 ${frac(1, 5)}</b>.`
+  },
+
+  // 6I & 6J: Multiplying by a Whole Number & Fraction of a Quantity
+  {
+    id: 21,
+    topic: "6I",
+    badge: "6I • Multiplying a Fraction by a Whole Number",
+    type: "choice",
+    question: `Calculate: ${frac(2, 7)} × 3`,
+    options: [frac(6, 7), frac(6, 21), frac(2, 21), frac(5, 7)],
+    correctIndex: 0,
+    hint: "Multiply ONLY the numerator by 3. Do NOT multiply the denominator!",
+    solution: `${frac(2, 7)} × 3 = ${frac("2 × 3", 7)} = <b>${frac(6, 7)}</b>.`
+  },
+  {
+    id: 22,
+    topic: "6I",
+    badge: "6I • Multiplying & Simplifying",
+    type: "input",
+    question: `Calculate: ${frac(3, 4)} × 8`,
+    answer: ["6"],
+    hint: "Multiply 3 × 8 = 24, then divide by 4 (or divide 8 by 4 first, then multiply by 3).",
+    solution: `${frac(3, 4)} × 8 = ${frac(24, 4)} = <b>6</b>.`
+  },
+  {
+    id: 23,
+    topic: "6I",
+    badge: "6J • A Fraction of a Quantity",
+    type: "input",
+    question: `Find ${frac(2, 5)} of 35 dollars.`,
+    answer: ["14"],
+    hint: `First find ${frac(1, 5)} of 35 (divide 35 by 5), then multiply by 2.`,
+    solution: `1) ${frac(1, 5)} of 35 = 35 ÷ 5 = 7.<br>2) ${frac(2, 5)} of 35 = 7 × 2 = <b>14</b> dollars.`
+  },
+  {
+    id: 24,
+    topic: "6I",
+    badge: "6J • Word Problem",
+    type: "input",
+    question: `A jacket normally costs $90. In a sale, it is ${frac(1, 3)} off. How much money do you save?`,
+    answer: ["30"],
+    hint: `Find ${frac(1, 3)} of $90 by dividing 90 by 3.`,
+    solution: `${frac(1, 3)} of $90 = 90 ÷ 3 = <b>30</b> dollars saved.`
+  }
+];
+
+let currentTopic = "all";
+let filteredTasks = [...TASKS];
+let currentIndex = 0;
+let score = 0;
+let answeredCount = 0;
+let streak = 0;
+let solvedIds = new Set();
+
+function filterByTopic(topic) {
+  currentTopic = topic;
+  filteredTasks = topic === "all" ? [...TASKS] : TASKS.filter(t => t.topic === topic);
+  currentIndex = 0;
+  renderTask();
+}
+
+document.querySelectorAll("#topic-tabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#topic-tabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filterByTopic(btn.dataset.topic);
+  });
+});
+
+function shuffleTasks() {
+  for (let i = filteredTasks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [filteredTasks[i], filteredTasks[j]] = [filteredTasks[j], filteredTasks[i]];
+  }
+  currentIndex = 0;
+  renderTask();
+}
+
+function resetProgress() {
+  score = 0;
+  answeredCount = 0;
+  streak = 0;
+  solvedIds.clear();
+  updateStats();
+  renderTask();
+}
+
+function toggleVocab() {
+  document.getElementById("vocab-panel").classList.toggle("show");
+}
+
+function updateStats() {
+  document.getElementById("stat-score").textContent = `Score: ${score} / ${answeredCount}`;
+  document.getElementById("stat-streak").textContent = `Streak: ${streak} ⭐`;
+}
+
+function renderTask() {
+  const card = document.getElementById("task-card");
+  const task = filteredTasks[currentIndex];
+  document.getElementById("progress-label").textContent = `Question ${currentIndex + 1} of ${filteredTasks.length}`;
+
+  let interactionHtml = "";
+  if (task.type === "choice") {
+    interactionHtml = `<div class="options-grid" id="options-box">` +
+      task.options.map((opt, idx) =>
+        `<button class="option-btn" onclick="checkChoice(${idx}, this)">${opt}</button>`
+      ).join("") +
+      `</div>`;
+  } else {
+    interactionHtml = `
+      <div class="input-row">
+        <input type="text" id="user-input" class="answer-input" placeholder="Type your answer (e.g. 12)" onkeydown="if(event.key==='Enter') checkInput()">
+        <button class="btn btn-primary" onclick="checkInput()">Check Answer</button>
+      </div>`;
+  }
+
+  const visualHtml = task.visual ? task.visual : "";
+
+  card.innerHTML = `
+    <span class="badge">${task.badge}</span>
+    <div class="task-text">${task.question}</div>
+    ${visualHtml}
+    ${interactionHtml}
+    <div class="btn-group" style="justify-content: space-between; margin-top: 8px;">
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="toggleHint()">💡 Hint</button>
+        <button class="btn btn-outline" onclick="toggleSolution()">📝 Step-by-Step</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="prevTask()" ${currentIndex === 0 ? "disabled" : ""}>← Previous</button>
+        <button class="btn btn-primary" onclick="nextTask()">Next →</button>
+      </div>
+    </div>
+    <div class="hint-box" id="hint-box"><strong>Hint:</strong> ${task.hint}</div>
+    <div class="feedback" id="feedback-box"></div>
+    <div class="solution-box" id="solution-box">
+      <strong>Step-by-step explanation:</strong><br>${task.solution}
+    </div>
+  `;
+}
+
+function toggleHint() {
+  document.getElementById("hint-box").classList.toggle("show");
+}
+
+function toggleSolution() {
+  document.getElementById("solution-box").classList.toggle("show");
+}
+
+function recordResult(taskId, isCorrect) {
+  if (!solvedIds.has(taskId)) {
+    solvedIds.add(taskId);
+    answeredCount++;
+    if (isCorrect) {
+      score++;
+      streak++;
+    } else {
+      streak = 0;
+    }
+    updateStats();
+  }
+}
+
+function checkChoice(idx, btnEl) {
+  const task = filteredTasks[currentIndex];
+  const buttons = document.querySelectorAll("#options-box .option-btn");
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = idx === task.correctIndex;
+  if (isCorrect) {
+    btnEl.classList.add("correct");
+  } else {
+    btnEl.classList.add("wrong");
+    buttons[task.correctIndex].classList.add("correct");
+  }
+
+  recordResult(task.id, isCorrect);
+  showFeedback(isCorrect, task.options[task.correctIndex]);
+}
+
+function checkInput() {
+  const task = filteredTasks[currentIndex];
+  const inputEl = document.getElementById("user-input");
+  const raw = inputEl.value.trim().replace(/\s+/g, "");
+  if (!raw) return;
+
+  const isCorrect = task.answer.includes(raw);
+  recordResult(task.id, isCorrect);
+  showFeedback(isCorrect, task.answer[0]);
+}
+
+function showFeedback(isCorrect, rightAnswer) {
+  const fb = document.getElementById("feedback-box");
+  fb.className = "feedback show " + (isCorrect ? "ok" : "err");
+  fb.innerHTML = isCorrect
+    ? "✅ <b>Well done!</b> That is correct."
+    : `❌ <b>Not quite.</b> The correct answer is <b>${rightAnswer}</b>. Check the step-by-step explanation below.`;
+  document.getElementById("solution-box").classList.add("show");
+}
+
+function nextTask() {
+  if (currentIndex < filteredTasks.length - 1) {
+    currentIndex++;
+  } else {
+    currentIndex = 0;
+  }
+  renderTask();
+}
+
+function prevTask() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderTask();
+  }
+}
+
+renderTask();
+</script>
+</body>
+</html>

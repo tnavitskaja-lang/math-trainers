@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разбор В20 • ЦЭ/ЦТ • Стереометрия</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success-bg: #ecfdf5;
+    --success-border: #10b981;
+    --success-text: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px 14px 40px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #bfdbfe;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .problem-box {
+    border-left: 5px solid var(--accent);
+    background: linear-gradient(to right, #f8fafc, #ffffff);
+  }
+  .problem-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  p { margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+  ol, ul {
+    padding-left: 22px;
+    margin-bottom: 10px;
+  }
+  li { margin-bottom: 8px; }
+  .formula {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 17px;
+    color: #0f172a;
+    overflow-x: auto;
+  }
+  .tip-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .warn-box {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .answer-box {
+    background: var(--success-bg);
+    border: 2px solid var(--success-border);
+    color: var(--success-text);
+    border-radius: 14px;
+    padding: 18px 22px;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .svg-wrap {
+    text-align: center;
+    margin: 8px 0;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .caption {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 24px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    line-height: 1.1;
+    margin: 0 2px;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 3px 2px;
+  }
+  .frac > span:last-child {
+    padding: 2px 3px 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="badge-bar">
+    <span class="badge">ЦЭ / ЦТ • Математика</span>
+    <span class="badge">Задание В20 • Стереометрия</span>
+  </div>
+
+  <h1>Углы в прямоугольном параллелепипеде: диагональ грани и диагональное сечение</h1>
+
+  <div class="card problem-box">
+    <div class="problem-title">Условие задачи:</div>
+    <p>Длины сторон основания прямоугольного параллелепипеда равны <b>6√2</b> и <b>2√7</b>. Диагональ параллелепипеда образует с меньшей по площади боковой гранью угол <b>arccos(<span class="frac"><span>√15</span><span>5</span></span>)</b>. Найдите значение выражения <b><span class="frac"><span>63</span><span>sin²α</span></span></b>, где <b>α</b> — угол между диагональю большей по площади боковой грани и плоскостью диагонального сечения этого параллелепипеда.</p>
+  </div>
+
+  <div class="card">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 680 420" width="680" height="420" xmlns="http://www.w3.org/2000/svg">
+        <!-- Diagonal section AA1C1C fill -->
+        <polygon points="140,340 140,110 540,30 540,260" fill="#dbeafe" opacity="0.45"/>
+
+        <!-- Smaller lateral face BB1C1C highlight -->
+        <polygon points="410,340 540,260 540,30 410,110" fill="#fef3c7" opacity="0.35"/>
+
+        <!-- Hidden edges of parallelepiped -->
+        <line x1="270" y1="260" x2="270" y2="30" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+        <line x1="270" y1="260" x2="140" y2="340" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+        <line x1="270" y1="260" x2="540" y2="260" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,5"/>
+
+        <!-- Base diagonal AC (hidden) -->
+        <line x1="140" y1="340" x2="540" y2="260" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <!-- Top diagonal A1C1 -->
+        <line x1="140" y1="110" x2="540" y2="30" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+        <!-- Perpendicular BH to AC in base -->
+        <line x1="410" y1="340" x2="365" y2="295" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+        <!-- Right angle symbol at H -->
+        <polyline points="354,297 357,308 368,306" fill="none" stroke="#dc2626" stroke-width="1.6"/>
+
+        <!-- Projection A1H on diagonal section -->
+        <line x1="140" y1="110" x2="365" y2="295" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4"/>
+
+        <!-- Diagonal of parallelepiped AC1 -->
+        <line x1="140" y1="340" x2="540" y2="30" stroke="#d97706" stroke-width="2.2" stroke-dasharray="7,4"/>
+        <!-- Projection BC1 on smaller face BB1C1C -->
+        <line x1="410" y1="340" x2="540" y2="30" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,4"/>
+
+        <!-- Diagonal of larger lateral face A1B -->
+        <line x1="140" y1="110" x2="410" y2="340" stroke="#dc2626" stroke-width="2.8"/>
+
+        <!-- Visible edges of parallelepiped -->
+        <polygon points="140,340 410,340 410,110 140,110" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+        <polyline points="410,340 540,260 540,30 410,110" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+        <polyline points="140,110 270,30 540,30" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+
+        <!-- Angle alpha arc at A1 between A1B and A1H -->
+        <path d="M 176,141 A 48,48 0 0,0 183,130" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="189" y="143" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#dc2626">α</text>
+
+        <!-- Angle beta arc at C1 between AC1 and BC1 -->
+        <path d="M 500,61 A 48,48 0 0,0 518,75" fill="none" stroke="#d97706" stroke-width="2.2"/>
+        <text x="488" y="88" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#b45309">β</text>
+
+        <!-- Vertices dots -->
+        <circle cx="140" cy="340" r="4" fill="#1e293b"/>
+        <circle cx="410" cy="340" r="4" fill="#1e293b"/>
+        <circle cx="540" cy="260" r="4" fill="#1e293b"/>
+        <circle cx="270" cy="260" r="4" fill="#64748b"/>
+        <circle cx="140" cy="110" r="4" fill="#1e293b"/>
+        <circle cx="410" cy="110" r="4" fill="#1e293b"/>
+        <circle cx="540" cy="30" r="4" fill="#1e293b"/>
+        <circle cx="270" cy="30" r="4" fill="#1e293b"/>
+        <circle cx="365" cy="295" r="4.5" fill="#dc2626"/>
+
+        <!-- Labels -->
+        <text x="122" y="352" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">A</text>
+        <text x="415" y="355" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">B</text>
+        <text x="548" y="268" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">C</text>
+        <text x="252" y="253" font-family="sans-serif" font-size="16" font-weight="bold" fill="#475569">D</text>
+
+        <text x="118" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">A₁</text>
+        <text x="415" y="112" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">B₁</text>
+        <text x="548" y="32" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">C₁</text>
+        <text x="258" y="22" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">D₁</text>
+
+        <text x="357" y="285" font-family="sans-serif" font-size="16" font-weight="bold" fill="#dc2626">H</text>
+
+        <!-- Dimension labels -->
+        <text x="250" y="362" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">AB = 6√2</text>
+        <text x="485" y="315" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e3a8a">BC = 2√7</text>
+
+        <!-- Legend -->
+        <rect x="20" y="18" width="230" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <line x1="30" y1="36" x2="55" y2="36" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6,3"/>
+        <text x="62" y="40" font-family="sans-serif" font-size="12.5" fill="#334155">AC₁ — диагональ пар-да (∠AC₁B = β)</text>
+        <line x1="30" y1="56" x2="55" y2="56" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="62" y="60" font-family="sans-serif" font-size="12.5" fill="#334155">A₁B — диагональ большей грани</text>
+        <line x1="30" y1="74" x2="55" y2="74" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+        <text x="62" y="78" font-family="sans-serif" font-size="12.5" fill="#334155">BH ⊥ (AA₁C₁) — высота к AC</text>
+      </svg>
+    </div>
+    <div class="caption">Проекцией точки <b>B</b> на диагональное сечение <b>AA₁C₁C</b> является основание высоты <b>BH</b> прямоугольного треугольника <b>ABC</b>.</div>
+  </div>
+
+  <div class="card">
+    <div class="step-header">
+      <span class="step-num">Шаг 1</span>
+      <h2>План решения (Стратегия)</h2>
+    </div>
+    <ol>
+      <li><b>Сравнить стороны основания</b>, чтобы определить большую и меньшую по площади боковые грани.</li>
+      <li><b>Найти высоту параллелепипеда AA₁</b>, используя угол β между диагональю параллелепипеда и меньшей боковой гранью.</li>
+      <li><b>Вычислить квадрат диагонали A₁B</b> большей по площади боковой грани.</li>
+      <li><b>Опустить перпендикуляр BH</b> из точки B на плоскость диагонального сечения AA₁C₁C и найти <b>sin²α</b> из прямоугольного треугольника <b>A₁HB</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="step-header">
+      <span class="step-num">Шаг 2</span>
+      <h2>Находим высоту параллелепипеда и диагональ A₁B</h2>
+    </div>
+    <p><b>1) Определяем большую и меньшую боковые грани:</b></p>
+    <p>Все боковые грани прямоугольного параллелепипеда — прямоугольники с одинаковой высотой <i>c = AA₁</i>. Сравним квадраты сторон основания:</p>
+    <div class="formula">
+      AB² = (6√2)² = 36 · 2 = 72 &nbsp;&nbsp;и&nbsp;&nbsp; BC² = (2√7)² = 4 · 7 = 28
+    </div>
+    <p>Так как 72 &gt; 28, то <b>AB = 6√2</b> (грань <b>AA₁B₁B</b> — большая по площади), а <b>BC = 2√7</b> (грань <b>BB₁C₁C</b> — меньшая по площади).</p>
+
+    <p><b>2) Используем угол между диагональю AC₁ и меньшей гранью BB₁C₁C:</b></p>
+    <p>Ребро <b>AB</b> перпендикулярно плоскости меньшей боковой грани <b>BB₁C₁C</b>. Значит, проекцией диагонали параллелепипеда <b>AC₁</b> на эту грань является отрезок <b>BC₁</b>, а угол между ними — это <b>β = ∠AC₁B</b>.</p>
+    <p>По условию cos β = √15 / 5. Найдём sin β и tg β:</p>
+    <div class="formula">
+      sin β = √(1 − cos²β) = √(1 − 15/25) = √(10/25) = √10 / 5<br>
+      tg β = sin β / cos β = (√10 / 5) : (√15 / 5) = √(10/15) = √(2/3)
+    </div>
+    <p>Из прямоугольного треугольника <b>ABC₁</b> (∠ABC₁ = 90°):</p>
+    <div class="formula">
+      tg β = AB / BC₁ &nbsp;⇒&nbsp; BC₁² = AB² / tg²β = 72 : (2/3) = 72 · (3/2) = 108
+    </div>
+    <p>Теперь из прямоугольного треугольника <b>BCC₁</b> (∠BCC₁ = 90°) находим квадрат высоты <i>c = CC₁ = AA₁</i>:</p>
+    <div class="formula">
+      c² = CC₁² = BC₁² − BC² = 108 − 28 = 80
+    </div>
+
+    <p><b>3) Находим квадрат диагонали большей боковой грани A₁B:</b></p>
+    <p>Из прямоугольного ▵<b>A₁AB</b> (∠A₁AB = 90°):</p>
+    <div class="formula">
+      A₁B² = AB² + AA₁² = 72 + 80 = 152
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-header">
+      <span class="step-num">Шаг 3</span>
+      <h2>Главный геометрический приём и финальный расчёт</h2>
+    </div>
+    <p>Чтобы найти угол <b>α</b> между диагональю большей грани <b>A₁B</b> и плоскостью диагонального сечения <b>AA₁C₁C</b>, нужно опустить перпендикуляр из точки <b>B</b> на плоскость <b>AA₁C₁C</b>.</p>
+
+    <div class="tip-box">
+      💡 <b>Ключевой приём:</b> Боковое ребро <b>AA₁</b> перпендикулярно плоскости основания (ABC) и лежит в плоскости диагонального сечения <b>AA₁C₁C</b>. По признаку перпендикулярности плоскостей: <b>(AA₁C₁C) ⊥ (ABC)</b>.<br>
+      Линия их пересечения — диагональ основания <b>AC</b>. Проведём в прямоугольнике ABCD высоту <b>BH ⊥ AC</b> — она автоматически будет перпендикулярна всей плоскости <b>AA₁C₁C</b>!
+    </div>
+
+    <div class="warn-box">
+      ⚠ <b>Частая ошибка:</b> Не нужно опускать перпендикуляр на пространственную диагональ AC₁. Проекция точки B попадает прямо на линию пересечения плоскостей — диагональ основания <b>AC</b>.
+    </div>
+
+    <p><b>1) Находим квадрат высоты BH в прямоугольном ▵ABC:</b></p>
+    <div class="formula">
+      AC² = AB² + BC² = 72 + 28 = 100 &nbsp;⇒&nbsp; AC = 10<br>
+      BH = (AB · BC) / AC &nbsp;⇒&nbsp; BH² = (AB² · BC²) / AC² = (72 · 28) / 100 = 2016 / 100
+    </div>
+
+    <p><b>2) Вычисляем sin²α и ответ:</b></p>
+    <p>В прямоугольном треугольнике <b>A₁HB</b> (∠A₁HB = 90°) угол α = ∠BA₁H:</p>
+    <div class="formula">
+      sin²α = BH² / A₁B² = (2016 / 100) : 152 = 2016 / 15200
+    </div>
+    <p>Подставляем в выражение из условия и сокращаем (заметим, что 2016 = 63 · 32):</p>
+    <div class="formula">
+      <span class="frac"><span>63</span><span>sin²α</span></span> = 63 : <span class="frac"><span>2016</span><span>15200</span></span> = <span class="frac"><span>63 · 15200</span><span>63 · 32</span></span> = <span class="frac"><span>15200</span><span>32</span></span> = 475
+    </div>
+
+    <div class="answer-box">
+      ✅ Ответ: 475
+    </div>
+  </div>
+
+  <div class="footer">
+    Разбор подготовлен для канала «ЦЭ/ЦТ: математика с преподавателем вуза»
+  </div>
+
+</div>
+</body>
+</html>

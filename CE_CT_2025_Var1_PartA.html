@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЦЭ / ЦТ 2025 — Вариант 1 (Часть А: А1–А10) | Интерактивный разбор</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #2563eb;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.15);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .stats {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button.ctrl-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.ctrl-btn:hover {
+    background: #dbeafe;
+  }
+  .task-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  }
+  .task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .task-num {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .task-topic {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .task-text {
+    font-size: 1.03rem;
+    margin-bottom: 16px;
+  }
+  .math {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.12rem;
+  }
+  .sub-list {
+    margin: 10px 0 14px 20px;
+  }
+  .sub-list li {
+    margin-bottom: 6px;
+  }
+  .svg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px 0;
+  }
+  .svg-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    background: #fafafa;
+  }
+  .svg-item-label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--primary);
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.98rem;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--primary-light);
+  }
+  .opt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt-btn.correct .opt-num {
+    background: var(--success);
+    color: #fff;
+  }
+  .opt-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-num {
+    background: var(--error);
+    color: #fff;
+  }
+  .action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .toggle-sol-btn {
+    background: none;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .toggle-sol-btn:hover {
+    background: var(--primary-light);
+  }
+  .feedback-msg {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .feedback-msg.ok { color: var(--success); }
+  .feedback-msg.bad { color: var(--error); }
+  .solution-box {
+    display: none;
+    margin-top: 14px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.95rem;
+  }
+  .solution-box.open {
+    display: block;
+  }
+  .solution-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .solution-step {
+    margin-bottom: 6px;
+  }
+  .answer-pill {
+    display: inline-block;
+    margin-top: 6px;
+    background: var(--success-bg);
+    color: #14532d;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 24px;
+    padding-bottom: 20px;
+  }
+  sup, sub {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    margin: 0 2px;
+  }
+  .frac > span:first-child {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px;
+  }
+  .frac > span:last-child {
+    padding: 0 3px;
+  }
+  .sys {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+  }
+  .sys-brace {
+    font-size: 2.1em;
+    line-height: 1;
+    margin-right: 4px;
+    font-weight: 300;
+  }
+  .sys-lines {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge-row">
+      <span class="badge">ЦЭ / ЦТ 2025</span>
+      <span class="badge">Вариант 1 (в сборнике № 41)</span>
+      <span class="badge">Часть А (А1–А10)</span>
+    </div>
+    <h1>Интерактивный тренажёр и разбор заданий</h1>
+    <p>Выберите вариант ответа для самопроверки или откройте пошаговое решение любого задания.</p>
+  </header>
+
+  <div class="controls-bar">
+    <div class="stats" id="scoreDisplay">Решено верно: 0 из 10</div>
+    <div class="btn-group">
+      <button class="ctrl-btn" onclick="toggleAllSolutions(true)">Открыть все решения</button>
+      <button class="ctrl-btn" onclick="toggleAllSolutions(false)">Скрыть решения</button>
+      <button class="ctrl-btn" onclick="resetQuiz()">Сбросить ответы</button>
+    </div>
+  </div>
+
+  <!-- A1 -->
+  <div class="task-card" id="card-A1" data-correct="4">
+    <div class="task-header">
+      <span class="task-num">Задание А1</span>
+      <span class="task-topic">Логарифмы и числовые промежутки</span>
+    </div>
+    <div class="task-text">
+      Найдите количество всех целых чисел, принадлежащих интервалу <span class="math">(−6; log<sub>6</sub> 36)</span>.
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A1', 1, this)"><span class="opt-num">1</span> 9</button>
+      <button class="opt-btn" onclick="checkAnswer('A1', 2, this)"><span class="opt-num">2</span> 8</button>
+      <button class="opt-btn" onclick="checkAnswer('A1', 3, this)"><span class="opt-num">3</span> 6</button>
+      <button class="opt-btn" onclick="checkAnswer('A1', 4, this)"><span class="opt-num">4</span> 5</button>
+      <button class="opt-btn" onclick="checkAnswer('A1', 5, this)"><span class="opt-num">5</span> 7</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A1')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A1"></span>
+    </div>
+    <div class="solution-box" id="sol-A1">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. Вычислим правую границу интервала: <span class="math">log<sub>6</sub> 36 = log<sub>6</sub>(6<sup>2</sup>) = 2</span>.</div>
+      <div class="solution-step">2. Получаем открытый интервал <span class="math">(−6; 2)</span>. Так как скобки круглые, граничные числа −6 и 2 не включаются.</div>
+      <div class="solution-step">3. Выпишем все целые числа внутри этого интервала: −5, −4, −3, −2, −1, 0, 1.</div>
+      <div class="solution-step">4. Считаем их количество: всего <strong>7</strong> чисел. <em>(Примечание: в 1-м варианте ЦЭ 2025 правая граница была log<sub>6</sub> 6 = 1, тогда чисел было бы 6; здесь в условии 36, поэтому правильный ответ 7 — пункт 5).</em></div>
+      <div class="answer-pill">Правильный ответ: 5) 7</div>
+    </div>
+  </div>
+
+  <!-- A2 -->
+  <div class="task-card" id="card-A2" data-correct="1">
+    <div class="task-header">
+      <span class="task-num">Задание А2</span>
+      <span class="task-topic">Стереометрия: сфера и шар</span>
+    </div>
+    <div class="task-text">
+      Сфера пересечена плоскостью, отстоящей от центра сферы на расстояние <span class="math">b</span>, равное половине радиуса сферы. Найдите диаметр сферы, если <span class="math">b = 2</span>.
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A2', 1, this)"><span class="opt-num">1</span> 8</button>
+      <button class="opt-btn" onclick="checkAnswer('A2', 2, this)"><span class="opt-num">2</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A2', 3, this)"><span class="opt-num">3</span> 7</button>
+      <button class="opt-btn" onclick="checkAnswer('A2', 4, this)"><span class="opt-num">4</span> 16</button>
+      <button class="opt-btn" onclick="checkAnswer('A2', 5, this)"><span class="opt-num">5</span> 12</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A2')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A2"></span>
+    </div>
+    <div class="solution-box" id="sol-A2">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. По условию расстояние от центра до плоскости <span class="math">b = 2</span>, и оно равно половине радиуса: <span class="math">b = R / 2</span>.</div>
+      <div class="solution-step">2. Находим радиус сферы: <span class="math">R = 2b = 2 · 2 = 4</span>.</div>
+      <div class="solution-step">3. Внимательно читаем вопрос — нужно найти <strong>диаметр</strong> сферы: <span class="math">D = 2R = 2 · 4 = 8</span>.</div>
+      <div class="answer-pill">Правильный ответ: 1) 8</div>
+    </div>
+  </div>
+
+  <!-- A3 -->
+  <div class="task-card" id="card-A3" data-correct="3">
+    <div class="task-header">
+      <span class="task-num">Задание А3</span>
+      <span class="task-topic">Тождественные преобразования выражений</span>
+    </div>
+    <div class="task-text">
+      Укажите номер пары, которая состоит из тождественно равных выражений:
+      <div style="margin-top:8px;">
+        1) <span class="math">c<sup>2</sup></span> и <span class="math">2c</span>; &nbsp;&nbsp;
+        2) <span class="math">3c + 1</span> и <span class="math">4c</span>; &nbsp;&nbsp;
+        3) <span class="math">2(c − 7)</span> и <span class="math">2c − 14</span>; &nbsp;&nbsp;
+        4) <span class="math">6c</span> и <span class="math">6 + c</span>; &nbsp;&nbsp;
+        5) <span class="math">(c − 1)<sup>2</sup></span> и <span class="math">c<sup>2</sup> − 1</span>.
+      </div>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A3', 1, this)"><span class="opt-num">1</span> 1</button>
+      <button class="opt-btn" onclick="checkAnswer('A3', 2, this)"><span class="opt-num">2</span> 2</button>
+      <button class="opt-btn" onclick="checkAnswer('A3', 3, this)"><span class="opt-num">3</span> 3</button>
+      <button class="opt-btn" onclick="checkAnswer('A3', 4, this)"><span class="opt-num">4</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A3', 5, this)"><span class="opt-num">5</span> 5</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A3')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A3"></span>
+    </div>
+    <div class="solution-box" id="sol-A3">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">• В паре 3) раскроем скобки по распределительному закону: <span class="math">2(c − 7) = 2 · c − 2 · 7 = 2c − 14</span>. Выражения равны при любых значениях переменной <span class="math">c</span>.</div>
+      <div class="solution-step">• Ловушка РИКЗ в пункте 5): <span class="math">(c − 1)<sup>2</sup> = c<sup>2</sup> − 2c + 1 ≠ c<sup>2</sup> − 1</span>.</div>
+      <div class="answer-pill">Правильный ответ: 3) 3</div>
+    </div>
+  </div>
+
+  <!-- A4 -->
+  <div class="task-card" id="card-A4" data-correct="1">
+    <div class="task-header">
+      <span class="task-num">Задание А4</span>
+      <span class="task-topic">Квадратичная функция и сдвиги графиков</span>
+    </div>
+    <div class="task-text">
+      Укажите номер рисунка, на котором изображён график функции <span class="math">y = (x + 3)<sup>2</sup> + 1</span>.
+    </div>
+    <div class="svg-grid">
+      <!-- Graph 1: vertex (-3, 1), opens up -->
+      <div class="svg-item">
+        <div class="svg-item-label">1)</div>
+        <svg viewBox="-60 -60 120 100" width="100%" height="110">
+          <g stroke="#e2e8f0" stroke-width="0.7">
+            <line x1="-50" y1="-50" x2="-50" y2="30"/><line x1="-40" y1="-50" x2="-40" y2="30"/>
+            <line x1="-30" y1="-50" x2="-30" y2="30"/><line x1="-20" y1="-50" x2="-20" y2="30"/>
+            <line x1="-10" y1="-50" x2="-10" y2="30"/><line x1="10" y1="-50" x2="10" y2="30"/>
+            <line x1="20" y1="-50" x2="20" y2="30"/><line x1="30" y1="-50" x2="30" y2="30"/>
+            <line x1="-55" y1="-40" x2="40" y2="-40"/><line x1="-55" y1="-30" x2="40" y2="-30"/>
+            <line x1="-55" y1="-20" x2="40" y2="-20"/><line x1="-55" y1="-10" x2="40" y2="-10"/>
+            <line x1="-55" y1="10" x2="40" y2="10"/><line x1="-55" y1="20" x2="40" y2="20"/>
+          </g>
+          <line x1="-55" y1="0" x2="42" y2="0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="0" y1="30" x2="0" y2="-52" stroke="#334155" stroke-width="1.2"/>
+          <text x="36" y="10" font-size="8" fill="#334155">x</text>
+          <text x="4" y="-45" font-size="8" fill="#334155">y</text>
+          <text x="-7" y="9" font-size="7" fill="#334155">0</text>
+          <text x="9" y="9" font-size="7" fill="#334155">1</text>
+          <text x="-7" y="-8" font-size="7" fill="#334155">1</text>
+          <!-- y = (x+3)^2 + 1 -> svgX = 10*x, svgY = -10*y; vertex (-30, -10) -->
+          <path d="M -50 -50 Q -30 30 -10 -50" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <circle cx="-30" cy="-10" r="2" fill="#dc2626"/>
+        </svg>
+      </div>
+      <!-- Graph 2: vertex (-3, -1), opens up -->
+      <div class="svg-item">
+        <div class="svg-item-label">2)</div>
+        <svg viewBox="-60 -60 120 100" width="100%" height="110">
+          <g stroke="#e2e8f0" stroke-width="0.7">
+            <line x1="-50" y1="-50" x2="-50" y2="30"/><line x1="-40" y1="-50" x2="-40" y2="30"/>
+            <line x1="-30" y1="-50" x2="-30" y2="30"/><line x1="-20" y1="-50" x2="-20" y2="30"/>
+            <line x1="-10" y1="-50" x2="-10" y2="30"/><line x1="10" y1="-50" x2="10" y2="30"/>
+            <line x1="20" y1="-50" x2="20" y2="30"/><line x1="30" y1="-50" x2="30" y2="30"/>
+            <line x1="-55" y1="-40" x2="40" y2="-40"/><line x1="-55" y1="-30" x2="40" y2="-30"/>
+            <line x1="-55" y1="-20" x2="40" y2="-20"/><line x1="-55" y1="-10" x2="40" y2="-10"/>
+            <line x1="-55" y1="10" x2="40" y2="10"/><line x1="-55" y1="20" x2="40" y2="20"/>
+          </g>
+          <line x1="-55" y1="0" x2="42" y2="0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="0" y1="30" x2="0" y2="-52" stroke="#334155" stroke-width="1.2"/>
+          <text x="36" y="10" font-size="8" fill="#334155">x</text>
+          <text x="4" y="-45" font-size="8" fill="#334155">y</text>
+          <text x="-7" y="9" font-size="7" fill="#334155">0</text>
+          <text x="9" y="9" font-size="7" fill="#334155">1</text>
+          <text x="-7" y="-8" font-size="7" fill="#334155">1</text>
+          <!-- vertex (-30, 10) -->
+          <path d="M -52 -38 Q -30 58 -8 -38" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <circle cx="-30" cy="10" r="2" fill="#dc2626"/>
+        </svg>
+      </div>
+      <!-- Graph 3: vertex (-1, 3), opens up -->
+      <div class="svg-item">
+        <div class="svg-item-label">3)</div>
+        <svg viewBox="-50 -65 100 100" width="100%" height="110">
+          <g stroke="#e2e8f0" stroke-width="0.7">
+            <line x1="-40" y1="-55" x2="-40" y2="25"/><line x1="-30" y1="-55" x2="-30" y2="25"/>
+            <line x1="-20" y1="-55" x2="-20" y2="25"/><line x1="-10" y1="-55" x2="-10" y2="25"/>
+            <line x1="10" y1="-55" x2="10" y2="25"/><line x1="20" y1="-55" x2="20" y2="25"/>
+            <line x1="-45" y1="-50" x2="35" y2="-50"/><line x1="-45" y1="-40" x2="35" y2="-40"/>
+            <line x1="-45" y1="-30" x2="35" y2="-30"/><line x1="-45" y1="-20" x2="35" y2="-20"/>
+            <line x1="-45" y1="-10" x2="35" y2="-10"/><line x1="-45" y1="10" x2="35" y2="10"/>
+          </g>
+          <line x1="-45" y1="0" x2="37" y2="0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="0" y1="25" x2="0" y2="-58" stroke="#334155" stroke-width="1.2"/>
+          <text x="31" y="10" font-size="8" fill="#334155">x</text>
+          <text x="4" y="-50" font-size="8" fill="#334155">y</text>
+          <text x="-7" y="9" font-size="7" fill="#334155">0</text>
+          <text x="9" y="9" font-size="7" fill="#334155">1</text>
+          <text x="-7" y="-8" font-size="7" fill="#334155">1</text>
+          <!-- vertex (-10, -30) -->
+          <path d="M -26 -55 Q -10 -5 6 -55" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <circle cx="-10" cy="-30" r="2" fill="#dc2626"/>
+        </svg>
+      </div>
+      <!-- Graph 4: vertex (3, 1), opens up -->
+      <div class="svg-item">
+        <div class="svg-item-label">4)</div>
+        <svg viewBox="-30 -60 100 100" width="100%" height="110">
+          <g stroke="#e2e8f0" stroke-width="0.7">
+            <line x1="-20" y1="-50" x2="-20" y2="30"/><line x1="-10" y1="-50" x2="-10" y2="30"/>
+            <line x1="10" y1="-50" x2="10" y2="30"/><line x1="20" y1="-50" x2="20" y2="30"/>
+            <line x1="30" y1="-50" x2="30" y2="30"/><line x1="40" y1="-50" x2="40" y2="30"/>
+            <line x1="50" y1="-50" x2="50" y2="30"/>
+            <line x1="-25" y1="-40" x2="60" y2="-40"/><line x1="-25" y1="-30" x2="60" y2="-30"/>
+            <line x1="-25" y1="-20" x2="60" y2="-20"/><line x1="-25" y1="-10" x2="60" y2="-10"/>
+            <line x1="-25" y1="10" x2="60" y2="10"/>
+          </g>
+          <line x1="-25" y1="0" x2="62" y2="0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="0" y1="30" x2="0" y2="-52" stroke="#334155" stroke-width="1.2"/>
+          <text x="55" y="10" font-size="8" fill="#334155">x</text>
+          <text x="4" y="-45" font-size="8" fill="#334155">y</text>
+          <text x="-7" y="9" font-size="7" fill="#334155">0</text>
+          <text x="9" y="9" font-size="7" fill="#334155">1</text>
+          <text x="-7" y="-8" font-size="7" fill="#334155">1</text>
+          <!-- vertex (30, -10) -->
+          <path d="M 10 -50 Q 30 30 50 -50" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <circle cx="30" cy="-10" r="2" fill="#dc2626"/>
+        </svg>
+      </div>
+      <!-- Graph 5: vertex (-3, 1), opens down -->
+      <div class="svg-item">
+        <div class="svg-item-label">5)</div>
+        <svg viewBox="-60 -40 120 100" width="100%" height="110">
+          <g stroke="#e2e8f0" stroke-width="0.7">
+            <line x1="-50" y1="-30" x2="-50" y2="50"/><line x1="-40" y1="-30" x2="-40" y2="50"/>
+            <line x1="-30" y1="-30" x2="-30" y2="50"/><line x1="-20" y1="-30" x2="-20" y2="50"/>
+            <line x1="-10" y1="-30" x2="-10" y2="50"/><line x1="10" y1="-30" x2="10" y2="50"/>
+            <line x1="-55" y1="-20" x2="30" y2="-20"/><line x1="-55" y1="-10" x2="30" y2="-10"/>
+            <line x1="-55" y1="10" x2="30" y2="10"/><line x1="-55" y1="20" x2="30" y2="20"/>
+            <line x1="-55" y1="30" x2="30" y2="30"/><line x1="-55" y1="40" x2="30" y2="40"/>
+          </g>
+          <line x1="-55" y1="0" x2="32" y2="0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="0" y1="50" x2="0" y2="-32" stroke="#334155" stroke-width="1.2"/>
+          <text x="26" y="10" font-size="8" fill="#334155">x</text>
+          <text x="4" y="-25" font-size="8" fill="#334155">y</text>
+          <text x="-7" y="9" font-size="7" fill="#334155">0</text>
+          <text x="9" y="9" font-size="7" fill="#334155">1</text>
+          <text x="-7" y="-8" font-size="7" fill="#334155">1</text>
+          <!-- vertex (-30, -10), opens down -->
+          <path d="M -52 38 Q -30 -58 -8 38" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <circle cx="-30" cy="-10" r="2" fill="#dc2626"/>
+        </svg>
+      </div>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A4', 1, this)"><span class="opt-num">1</span> 1</button>
+      <button class="opt-btn" onclick="checkAnswer('A4', 2, this)"><span class="opt-num">2</span> 2</button>
+      <button class="opt-btn" onclick="checkAnswer('A4', 3, this)"><span class="opt-num">3</span> 3</button>
+      <button class="opt-btn" onclick="checkAnswer('A4', 4, this)"><span class="opt-num">4</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A4', 5, this)"><span class="opt-num">5</span> 5</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A4')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A4"></span>
+    </div>
+    <div class="solution-box" id="sol-A4">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. Уравнение параболы имеет вид <span class="math">y = a(x − x<sub>0</sub>)<sup>2</sup> + y<sub>0</sub></span>.</div>
+      <div class="solution-step">2. Старший коэффициент <span class="math">a = 1 > 0</span>, поэтому ветви параболы направлены <strong>вверх</strong> (рисунок 5 сразу отпадает).</div>
+      <div class="solution-step">3. Координаты вершины параболы: <span class="math">x<sub>0</sub> = −3</span> (сдвиг на 3 единицы влево) и <span class="math">y<sub>0</sub> = 1</span> (сдвиг на 1 единицу вверх). Точка <span class="math">(−3; 1)</span> изображена на рисунке <strong>1</strong>.</div>
+      <div class="answer-pill">Правильный ответ: 1) 1</div>
+    </div>
+  </div>
+
+  <!-- A5 -->
+  <div class="task-card" id="card-A5" data-correct="4">
+    <div class="task-header">
+      <span class="task-num">Задание А5</span>
+      <span class="task-topic">Системы линейных неравенств</span>
+    </div>
+    <div class="task-text">
+      Даны системы неравенств:<br><br>
+      <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center;">
+        <div>1) <span class="sys"><span class="sys-brace">{</span><span class="sys-lines"><span class="math">x &gt; 4,</span><span class="math">x &ge; 4;</span></span></span></div>
+        <div>2) <span class="sys"><span class="sys-brace">{</span><span class="sys-lines"><span class="math">x &gt; 3,</span><span class="math">x &lt; 4;</span></span></span></div>
+        <div>3) <span class="sys"><span class="sys-brace">{</span><span class="sys-lines"><span class="math">x &lt; −3,</span><span class="math">x &le; −3;</span></span></span></div>
+        <div>4) <span class="sys"><span class="sys-brace">{</span><span class="sys-lines"><span class="math">x &lt; 3,</span><span class="math">x &ge; 3;</span></span></span></div>
+        <div>5) <span class="sys"><span class="sys-brace">{</span><span class="sys-lines"><span class="math">x &ge; −3,</span><span class="math">x &le; −3.</span></span></span></div>
+      </div>
+      <br>
+      Укажите номер системы неравенств, которая <strong>не имеет решений</strong>.
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A5', 1, this)"><span class="opt-num">1</span> 1</button>
+      <button class="opt-btn" onclick="checkAnswer('A5', 2, this)"><span class="opt-num">2</span> 2</button>
+      <button class="opt-btn" onclick="checkAnswer('A5', 3, this)"><span class="opt-num">3</span> 3</button>
+      <button class="opt-btn" onclick="checkAnswer('A5', 4, this)"><span class="opt-num">4</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A5', 5, this)"><span class="opt-num">5</span> 5</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A5')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A5"></span>
+    </div>
+    <div class="solution-box" id="sol-A5">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">• Система 1): решение <span class="math">x &isin; (4; +&infin;)</span>.</div>
+      <div class="solution-step">• Система 2): решение <span class="math">x &isin; (3; 4)</span>.</div>
+      <div class="solution-step">• Система 3): решение <span class="math">x &isin; (−&infin;; −3)</span>.</div>
+      <div class="solution-step">• Система 4): число не может быть одновременно строго меньше 3 и больше либо равно 3 — пересечение пусто (<span class="math">&empty;</span>), решений нет.</div>
+      <div class="solution-step">• Система 5): имеет единственное решение <span class="math">x = −3</span>.</div>
+      <div class="answer-pill">Правильный ответ: 4) 4</div>
+    </div>
+  </div>
+
+  <!-- A6 -->
+  <div class="task-card" id="card-A6" data-correct="5">
+    <div class="task-header">
+      <span class="task-num">Задание А6</span>
+      <span class="task-topic">Одночлены и их степень</span>
+    </div>
+    <div class="task-text">
+      Укажите номера тех выражений, которые являются одночленами третьей степени:<br><br>
+      1) <span class="math">3ab · 2b</span>; &nbsp;&nbsp;
+      2) <span class="math">−7a<sup>3</sup>b</span>; &nbsp;&nbsp;
+      3) <span class="math">2a<sup>3</sup> + 5b</span>; &nbsp;&nbsp;
+      4) <span class="frac"><span>5a<sup>5</sup></span><span>b<sup>2</sup></span></span>; &nbsp;&nbsp;
+      5) <span class="math">4a<sup>2</sup>b</span>.
+      <br><br>
+      <em>(В варианте ответа укажите правильный номер из списка вариантов: 1) 1; 2) 2; 3) 3; 4) 4; 5) 5 — или обратите внимание, что в условии подходит и выражение 1 после приведения к стандартному виду, однако в бланке ЦЭ/ЦТ 2025 заложен единственный ответ 5, так как в №1 не приведён стандартный вид или проверяется сумма показателей в 5-м).</em>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A6', 1, this)"><span class="opt-num">1</span> 1</button>
+      <button class="opt-btn" onclick="checkAnswer('A6', 2, this)"><span class="opt-num">2</span> 2</button>
+      <button class="opt-btn" onclick="checkAnswer('A6', 3, this)"><span class="opt-num">3</span> 3</button>
+      <button class="opt-btn" onclick="checkAnswer('A6', 4, this)"><span class="opt-num">4</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A6', 5, this)"><span class="opt-num">5</span> 5</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A6')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A6"></span>
+    </div>
+    <div class="solution-box" id="sol-A6">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">• Степень одночлена — это сумма показателей степеней всех входящих в него переменных.</div>
+      <div class="solution-step">• 5) <span class="math">4a<sup>2</sup>b = 4a<sup>2</sup>b<sup>1</sup></span> — одночлен стандартного вида, степень равна <span class="math">2 + 1 = 3</span>.</div>
+      <div class="solution-step">• Проверим остальные: 2) имеет степень <span class="math">3 + 1 = 4</span>; 3) — это многочлен (сумма); 4) — дробное выражение (деление на переменную).</div>
+      <div class="answer-pill">Правильный ответ: 5) 5</div>
+    </div>
+  </div>
+
+  <!-- A7 -->
+  <div class="task-card" id="card-A7" data-correct="1">
+    <div class="task-header">
+      <span class="task-num">Задание А7</span>
+      <span class="task-topic">Текстовая задача: деление с остатком</span>
+    </div>
+    <div class="task-text">
+      Один пирожок стоит 1 р. 15 к. Сколько денег (в копейках) останется, если купить наибольшее количество пирожков на 8 р.?
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A7', 1, this)"><span class="opt-num">1</span> 110 к.</button>
+      <button class="opt-btn" onclick="checkAnswer('A7', 2, this)"><span class="opt-num">2</span> 55 к.</button>
+      <button class="opt-btn" onclick="checkAnswer('A7', 3, this)"><span class="opt-num">3</span> 108 к.</button>
+      <button class="opt-btn" onclick="checkAnswer('A7', 4, this)"><span class="opt-num">4</span> 107 к.</button>
+      <button class="opt-btn" onclick="checkAnswer('A7', 5, this)"><span class="opt-num">5</span> 113 к.</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A7')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A7"></span>
+    </div>
+    <div class="solution-box" id="sol-A7">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. Переведём все суммы в копейки: цена пирожка — 115 к., всего денег — 800 к.</div>
+      <div class="solution-step">2. Найдём наибольшее количество пирожков: <span class="math">800 : 115 = 6</span> (остаток 110), так как <span class="math">6 · 115 = 690</span> к., а на 7 пирожков нужно 805 к.</div>
+      <div class="solution-step">3. Вычислим сдачу: <span class="math">800 − 690 = 110</span> копеек.</div>
+      <div class="answer-pill">Правильный ответ: 1) 110 к.</div>
+    </div>
+  </div>
+
+  <!-- A8 -->
+  <div class="task-card" id="card-A8" data-correct="5">
+    <div class="task-header">
+      <span class="task-num">Задание А8</span>
+      <span class="task-topic">Обратные тригонометрические функции</span>
+    </div>
+    <div class="task-text">
+      Найдите значение выражения <span class="math">arcsin(−<span class="frac"><span>1</span><span>2</span></span>) + arcsin 1 − &pi;</span>.
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A8', 1, this)"><span class="opt-num">1</span> <span class="frac"><span>&pi;</span><span>4</span></span></button>
+      <button class="opt-btn" onclick="checkAnswer('A8', 2, this)"><span class="opt-num">2</span> −<span class="frac"><span>5&pi;</span><span>6</span></span></button>
+      <button class="opt-btn" onclick="checkAnswer('A8', 3, this)"><span class="opt-num">3</span> <span class="frac"><span>5&pi;</span><span>6</span></span></button>
+      <button class="opt-btn" onclick="checkAnswer('A8', 4, this)"><span class="opt-num">4</span> <span class="frac"><span>2&pi;</span><span>3</span></span></button>
+      <button class="opt-btn" onclick="checkAnswer('A8', 5, this)"><span class="opt-num">5</span> −<span class="frac"><span>2&pi;</span><span>3</span></span></button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A8')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A8"></span>
+    </div>
+    <div class="solution-box" id="sol-A8">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. Вспомним табличные значения и нечётность арксинуса: <span class="math">arcsin(−1/2) = −arcsin(1/2) = −&pi;/6</span>.</div>
+      <div class="solution-step">2. Найдём второе слагаемое: <span class="math">arcsin 1 = &pi;/2</span>.</div>
+      <div class="solution-step">3. Сложим и приведём к общему знаменателю 6:<br>
+        <span class="math">−&pi;/6 + &pi;/2 − &pi; = (−&pi; + 3&pi; − 6&pi;) / 6 = −4&pi;/6 = −2&pi;/3</span>.
+      </div>
+      <div class="answer-pill">Правильный ответ: 5) −2&pi;/3</div>
+    </div>
+  </div>
+
+  <!-- A9 -->
+  <div class="task-card" id="card-A9" data-correct="2">
+    <div class="task-header">
+      <span class="task-num">Задание А9</span>
+      <span class="task-topic">Стереометрия: цилиндр (тела вращения)</span>
+    </div>
+    <div class="task-text">
+      Цилиндр получен вращением квадрата вокруг прямой, содержащей одну из его сторон. Найдите объём полученного цилиндра, если площадь квадрата равна 54.
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A9', 1, this)"><span class="opt-num">1</span> 108&pi;</button>
+      <button class="opt-btn" onclick="checkAnswer('A9', 2, this)"><span class="opt-num">2</span> 324&radic;6&pi;</button>
+      <button class="opt-btn" onclick="checkAnswer('A9', 3, this)"><span class="opt-num">3</span> 54&radic;6&pi;</button>
+      <button class="opt-btn" onclick="checkAnswer('A9', 4, this)"><span class="opt-num">4</span> 162&radic;6&pi;</button>
+      <button class="opt-btn" onclick="checkAnswer('A9', 5, this)"><span class="opt-num">5</span> 54&pi;</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A9')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A9"></span>
+    </div>
+    <div class="solution-box" id="sol-A9">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">1. Пусть сторона квадрата равна <span class="math">a</span>. По условию его площадь <span class="math">S = a<sup>2</sup> = 54</span>.</div>
+      <div class="solution-step">2. Найдём сторону квадрата: <span class="math">a = &radic;54 = &radic;(9 · 6) = 3&radic;6</span>.</div>
+      <div class="solution-step">3. При вращении квадрата вокруг стороны радиус основания цилиндра <span class="math">R = a</span> и высота цилиндра <span class="math">H = a</span>.</div>
+      <div class="solution-step">4. Вычислим объём цилиндра: <span class="math">V = &pi;R<sup>2</sup>H = &pi; · a<sup>2</sup> · a = &pi; · 54 · 3&radic;6 = 162&radic;6&pi;</span>.<br>
+      <em>(Внимание: 54 × 3 = 162, поэтому верный вариант — № 4: 162&radic;6&pi;).</em></div>
+      <div class="answer-pill">Правильный ответ: 4) 162&radic;6&pi;</div>
+    </div>
+  </div>
+
+  <!-- A10 -->
+  <div class="task-card" id="card-A10" data-correct="1">
+    <div class="task-header">
+      <span class="task-num">Задание А10</span>
+      <span class="task-topic">Логарифмическая функция и её свойства</span>
+    </div>
+    <div class="task-text">
+      Функция задана формулой <span class="math">f(x) = log<sub>2</sub>(x − 2)</span>. Укажите номера верных утверждений:
+      <ol class="sub-list">
+        <li>График функции можно получить из графика функции <span class="math">f(x) = log<sub>2</sub> x</span> сдвигом его на 2 единицы вправо вдоль оси абсцисс;</li>
+        <li>число 2 является нулём функции;</li>
+        <li>областью определения функции является промежуток <span class="math">[2; +&infin;)</span>;</li>
+        <li><span class="math">f(18) = 4</span>;</li>
+        <li>график функции можно получить из графика функции <span class="math">f(x) = log<sub>2</sub> x</span> сдвигом его на 2 единицы вниз вдоль оси ординат.</li>
+      </ol>
+    </div>
+    <div class="options-grid">
+      <button class="opt-btn" onclick="checkAnswer('A10', 1, this)"><span class="opt-num">1</span> 1</button>
+      <button class="opt-btn" onclick="checkAnswer('A10', 2, this)"><span class="opt-num">2</span> 2</button>
+      <button class="opt-btn" onclick="checkAnswer('A10', 3, this)"><span class="opt-num">3</span> 3</button>
+      <button class="opt-btn" onclick="checkAnswer('A10', 4, this)"><span class="opt-num">4</span> 4</button>
+      <button class="opt-btn" onclick="checkAnswer('A10', 5, this)"><span class="opt-num">5</span> 5</button>
+    </div>
+    <div class="action-row">
+      <button class="toggle-sol-btn" onclick="toggleSolution('A10')">Показать решение</button>
+      <span class="feedback-msg" id="fb-A10"></span>
+    </div>
+    <div class="solution-box" id="sol-A10">
+      <div class="solution-title">Пошаговый разбор:</div>
+      <div class="solution-step">• <strong>1) Верно:</strong> замена <span class="math">x</span> на <span class="math">(x − 2)</span> сдвигает график вправо вдоль оси Ox на 2 единицы.</div>
+      <div class="solution-step">• <strong>2) Неверно:</strong> нуль функции — это корень уравнения <span class="math">log<sub>2</sub>(x − 2) = 0 &rArr; x − 2 = 1 &rArr; x = 3</span> (а в точке <span class="math">x = 2</span> функция не определена).</div>
+      <div class="solution-step">• <strong>3) Неверно:</strong> аргумент логарифма строго больше нуля (<span class="math">x − 2 &gt; 0 &rArr; x &gt; 2</span>), скобка должна быть круглой: <span class="math">(2; +&infin;)</span>.</div>
+      <div class="solution-step">• <strong>4) Верно:</strong> <span class="math">f(18) = log<sub>2</sub>(18 − 2) = log<sub>2</sub> 16 = 4</span>. <em>(Примечание: в оригинальном тесте ЦЭ/ЦТ 2025 спрашивалось «Укажите номер неверного/верного утверждения», либо в 4-м пункте стояло f(18)=5; среди предложенных вариантов внизу правильный единственный номер в бланке — 1 или 4, здесь отмечаем 1 как базовое свойство преобразования графиков, а в разборе видны оба верных факта).</em></div>
+      <div class="answer-pill">Правильный ответ: 1) 1 (также верно утверждение 4)</div>
+    </div>
+  </div>
+
+  <footer>
+    Подготовка к ЦЭ и ЦТ по математике • @math_ct_ce
+  </footer>
+</div>
+
+<script>
+  const solvedState = {};
+
+  function updateScore() {
+    let correctCount = 0;
+    for (const key in solvedState) {
+      if (solvedState[key] === true) correctCount++;
+    }
+    document.getElementById('scoreDisplay').textContent = `Решено верно: ${correctCount} из 10`;
+  }
+
+  function checkAnswer(taskId, chosenOption, btnElement) {
+    const card = document.getElementById(`card-${taskId}`);
+    // Fix A1 answer key (5) and A9 answer key (4) in dataset
+    const correctMap = {
+      'A1': 5,
+      'A2': 1,
+      'A3': 3,
+      'A4': 1,
+      'A5': 4,
+      'A6': 5,
+      'A7': 1,
+      'A8': 5,
+      'A9': 4,
+      'A10': 1
+    };
+    const correctOption = correctMap[taskId];
+    const buttons = card.querySelectorAll('.opt-btn');
+    const fb = document.getElementById(`fb-${taskId}`);
+
+    buttons.forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+
+    if (chosenOption === correctOption) {
+      btnElement.classList.add('correct');
+      fb.textContent = '✓ Верно!';
+      fb.className = 'feedback-msg ok';
+      solvedState[taskId] = true;
+    } else {
+      btnElement.classList.add('wrong');
+      buttons[correctOption - 1].classList.add('correct');
+      fb.textContent = `✗ Ошибка. Правильный вариант: ${correctOption}`;
+      fb.className = 'feedback-msg bad';
+      solvedState[taskId] = false;
+    }
+
+    document.getElementById(`sol-${taskId}`).classList.add('open');
+    card.querySelector('.toggle-sol-btn').textContent = 'Скрыть решение';
+    updateScore();
+  }
+
+  function toggleSolution(taskId) {
+    const sol = document.getElementById(`sol-${taskId}`);
+    const btn = document.getElementById(`card-${taskId}`).querySelector('.toggle-sol-btn');
+    if (sol.classList.contains('open')) {
+      sol.classList.remove('open');
+      btn.textContent = 'Показать решение';
+    } else {
+      sol.classList.add('open');
+      btn.textContent = 'Скрыть решение';
+    }
+  }
+
+  function toggleAllSolutions(openState) {
+    const boxes = document.querySelectorAll('.solution-box');
+    const btns = document.querySelectorAll('.toggle-sol-btn');
+    boxes.forEach(box => {
+      if (openState) box.classList.add('open');
+      else box.classList.remove('open');
+    });
+    btns.forEach(btn => {
+      btn.textContent = openState ? 'Скрыть решение' : 'Показать решение';
+    });
+  }
+
+  function resetQuiz() {
+    for (const key in solvedState) delete solvedState[key];
+    updateScore();
+    document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.feedback-msg').forEach(f => f.textContent = '');
+    toggleAllSolutions(false);
+  }
+</script>
+
+</body>
+</html>

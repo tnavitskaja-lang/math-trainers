@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Разбор В20 • ЦЭ 2026 (Вариант 1)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f3f5f8;
+      color: #1f2937;
+      margin: 0;
+      padding: 14px;
+      line-height: 1.55;
+    }
+    .card {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    }
+    .header-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tag {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .tag-hard {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 14px 0;
+      color: #111827;
+    }
+    .task-box {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .diagram-box {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+    details {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+    details[open] {
+      background: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: #111827;
+      list-style: none;
+      font-size: 15px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::before {
+      content: "👉 ";
+    }
+    details[open] summary::before {
+      content: "👇 ";
+    }
+    .step-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 15px;
+    }
+    .step-content p {
+      margin: 0 0 10px 0;
+    }
+    .step-content p:last-child {
+      margin-bottom: 0;
+    }
+    .formula {
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 16px;
+      margin: 8px 0;
+      text-align: center;
+      color: #0f172a;
+    }
+    .warning {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      color: #991b1b;
+      font-size: 14px;
+    }
+    .tip {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      color: #1e40af;
+      font-size: 14px;
+    }
+    .answer {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      margin-top: 12px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header-meta">
+    <span class="tag">ЦЭ 2026 • Вариант 1</span>
+    <span class="tag tag-hard">Задание В20 • Стереометрия</span>
+  </div>
+  
+  <h1>Угол между прямой и плоскостью в параллелограмме</h1>
+
+  <div class="task-box">
+    <strong>Условие задачи:</strong><br>
+    Отрезок <em>FB</em> перпендикулярен плоскости параллелограмма <em>ABCD</em>, у которого cos&nbsp;&ang;<em>ABC</em>&nbsp;=&nbsp;&minus;3/7, <em>AB</em>&nbsp;=&nbsp;7, <em>AD</em>&nbsp;=&nbsp;14. Точка <em>E</em> лежит на стороне <em>AD</em>, причём <em>AE</em>&nbsp;:&nbsp;<em>ED</em>&nbsp;=&nbsp;5&nbsp;:&nbsp;2. Угол между прямой <em>FE</em> и плоскостью, в которой лежит параллелограмм <em>ABCD</em>, равен arctg&nbsp;2. Найдите значение выражения 267&nbsp;&middot;&nbsp;sin&sup2;&alpha;, где &alpha; &mdash; угол между прямой <em>FE</em> и плоскостью <em>BFC</em>.
+  </div>
+
+  <div class="diagram-box">
+    <svg width="100%" height="235" viewBox="0 0 420 235" xmlns="http://www.w3.org/2000/svg">
+      <!-- Parallelogram ABCD: B(110, 120), C(330, 120), D(270, 200), A(50, 200) -->
+      <!-- Let's check: E on AD with AE:ED = 5:2 -> E = A + (5/7)*(D-A) = (50 + 5/7*220, 200) = (207.1, 200) -->
+      <!-- H on BC (or extension of BC): perp from E(207, 200) to line BC(y=120) is H(207, 120) -->
+      <!-- F above B: F(110, 20) -->
+      
+      <!-- Shaded plane BFC -->
+      <polygon points="110,120 330,120 110,20" fill="#e0f2fe" fill-opacity="0.55" />
+      
+      <!-- Parallelogram base -->
+      <line x1="110" y1="120" x2="330" y2="120" stroke="#334155" stroke-width="1.8" stroke-dasharray="5,4" />
+      <line x1="110" y1="120" x2="50" y2="200" stroke="#334155" stroke-width="2" />
+      <line x1="50" y1="200" x2="270" y2="200" stroke="#334155" stroke-width="2" />
+      <line x1="270" y1="200" x2="330" y2="120" stroke="#334155" stroke-width="2" />
+      
+      <!-- Perpendicular FB -->
+      <line x1="110" y1="120" x2="110" y2="20" stroke="#0f172a" stroke-width="2.2" />
+      <!-- Right angle mark at B -->
+      <polyline points="110,108 122,108 122,120" fill="none" stroke="#0f172a" stroke-width="1.3" />
+      
+      <!-- Line FC (boundary of plane BFC) -->
+      <line x1="110" y1="20" x2="330" y2="120" stroke="#0284c7" stroke-width="1.6" />
+      
+      <!-- Projection BE -->
+      <line x1="110" y1="120" x2="207" y2="200" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+      
+      <!-- Height EH to BC -->
+      <line x1="207" y1="200" x2="207" y2="120" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+      <!-- Right angle mark at H -->
+      <polyline points="207,131 196,131 196,120" fill="none" stroke="#dc2626" stroke-width="1.3" />
+      
+      <!-- Inclined line FE and projection FH -->
+      <line x1="110" y1="20" x2="207" y2="200" stroke="#2563eb" stroke-width="2.3" />
+      <line x1="110" y1="20" x2="207" y2="120" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3" />
+      
+      <!-- Angle alpha arc at F between FE and FH -->
+      <path d="M 122,42 A 25,25 0 0,0 128,39" fill="none" stroke="#dc2626" stroke-width="1.8" />
+      <text x="129" y="54" fill="#dc2626" font-size="13" font-weight="bold">&alpha;</text>
+      
+      <!-- Points -->
+      <circle cx="110" cy="20" r="3.5" fill="#0f172a" />
+      <circle cx="110" cy="120" r="3.5" fill="#0f172a" />
+      <circle cx="330" cy="120" r="3.5" fill="#0f172a" />
+      <circle cx="270" cy="200" r="3.5" fill="#0f172a" />
+      <circle cx="50" cy="200" r="3.5" fill="#0f172a" />
+      <circle cx="207" cy="200" r="3.8" fill="#2563eb" />
+      <circle cx="207" cy="120" r="3.5" fill="#dc2626" />
+      
+      <!-- Labels -->
+      <text x="95" y="22" font-size="14" font-weight="bold" fill="#0f172a">F</text>
+      <text x="94" y="122" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+      <text x="336" y="124" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+      <text x="275" y="212" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+      <text x="35" y="212" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+      <text x="203" y="217" font-size="14" font-weight="bold" fill="#2563eb">E</text>
+      <text x="204" y="112" font-size="14" font-weight="bold" fill="#dc2626">H</text>
+    </svg>
+    <div class="diagram-caption">Проекция точки <em>E</em> на плоскость <em>BFC</em> совпадает с основанием высоты <em>EH</em> к стороне <em>BC</em></div>
+  </div>
+
+  <details>
+    <summary>Шаг 1. План построения решения (Стратегия)</summary>
+    <div class="step-content">
+      <p>1. <strong>Найти отрезок <em>BE</em></strong> в основании по теореме косинусов из треугольника <em>ABE</em>.</p>
+      <p>2. <strong>Найти высоту <em>FB</em> и наклонную <em>FE</em></strong>, используя угол между прямой <em>FE</em> и плоскостью основания.</p>
+      <p>3. <strong>Построить угол &alpha;</strong> между прямой <em>FE</em> и плоскостью <em>BFC</em>: опустить перпендикуляр <em>EH</em> из точки <em>E</em> на плоскость <em>BFC</em>.</p>
+      <p>4. <strong>Вычислить sin&sup2;&alpha;</strong> из прямоугольного треугольника <em>EHF</em> и умножить на 267.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Шаг 2. Вычисления в основании и поиск FE</summary>
+    <div class="step-content">
+      <p><strong>1) Отрезки на стороне <em>AD</em>:</strong><br>
+      Так как <em>AD</em> = 14 и <em>AE</em> : <em>ED</em> = 5 : 2, получаем 7 частей. Одна часть равна 2, значит <strong><em>AE</em> = 10</strong>, <em>ED</em> = 4.</p>
+      
+      <p><strong>2) Косинус острого угла параллелограмма:</strong><br>
+      Сумма соседних углов параллелограмма равна 180&deg;, поэтому:</p>
+      <div class="formula">cos &ang;BAD = &minus;cos &ang;ABC = 3/7</div>
+
+      <p><strong>3) Находим <em>BE</em> из &triangle;<em>ABE</em> по теореме косинусов:</strong></p>
+      <div class="formula">BE&sup2; = AB&sup2; + AE&sup2; &minus; 2 &middot; AB &middot; AE &middot; cos &ang;BAD<br>
+      BE&sup2; = 7&sup2; + 10&sup2; &minus; 2 &middot; 7 &middot; 10 &middot; (3/7) = 49 + 100 &minus; 60 = 89</div>
+      <p>Отсюда <strong><em>BE</em> = &radic;89</strong>.</p>
+
+      <p><strong>4) Находим <em>FB</em> и <em>FE</em>:</strong><br>
+      Поскольку <em>FB</em> &perp; (<em>ABC</em>), проекцией наклонной <em>FE</em> на плоскость основания является отрезок <em>BE</em>. Значит, угол между прямой <em>FE</em> и плоскостью основания &mdash; это &ang;<em>FEB</em> = arctg&nbsp;2.</p>
+      <div class="formula">tg &ang;FEB = FB / BE = 2 &nbsp;&rArr;&nbsp; FB = 2&radic;89</div>
+      <p>По теореме Пифагора из прямоугольного &triangle;<em>FBE</em>:</p>
+      <div class="formula">FE&sup2; = FB&sup2; + BE&sup2; = 4 &middot; 89 + 89 = 5 &middot; 89 = 445</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Шаг 3. Главный геометрический секрет (перпендикуляр к BFC)</summary>
+    <div class="step-content">
+      <p>Чтобы найти синус угла &alpha; между прямой <em>FE</em> и плоскостью <em>BFC</em>, нужно опустить перпендикуляр из точки <em>E</em> на плоскость <em>BFC</em>.</p>
+      <div class="tip">
+        💡 <strong>Ключевой приём:</strong> Отрезок <em>FB</em> перпендикулярен плоскости основания (<em>ABC</em>) и лежит в плоскости <em>BFC</em>. По признаку перпендикулярности плоскостей: <strong>плоскость <em>BFC</em> &perp; плоскости (<em>ABC</em>)</strong>.
+      </div>
+      <p style="margin-top:10px;">Линия пересечения этих перпендикулярных плоскостей &mdash; прямая <em>BC</em>. Следовательно, если в плоскости основания провести высоту <strong><em>EH</em> &perp; <em>BC</em></strong>, то она автоматически будет перпендикулярна всей плоскости <em>BFC</em>!</p>
+      <div class="warning">
+        ⚠️ <strong>Частая ошибка:</strong> Не нужно опускать перпендикуляр на наклонную <em>FC</em>! Проекция точки <em>E</em> попадает прямо на линию пересечения <em>BC</em>.
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Шаг 4. Финальный расчёт и ответ</summary>
+    <div class="step-content">
+      <p><strong>1) Находим длину перпендикуляра <em>EH</em>:</strong><br>
+      <em>EH</em> &mdash; это высота параллелограмма <em>ABCD</em>, проведённая к стороне <em>BC</em>. Найдём sin&nbsp;&ang;<em>BAD</em> из основного тригонометрического тождества:</p>
+      <div class="formula">sin &ang;BAD = &radic;(1 &minus; (3/7)&sup2;) = &radic;(40/49) = (2&radic;10) / 7</div>
+      <p>Тогда высота из &triangle;<em>ABH</em> (где <em>AB</em> = 7):</p>
+      <div class="formula">EH = AB &middot; sin &ang;BAD = 7 &middot; (2&radic;10 / 7) = 2&radic;10 &nbsp;&rArr;&nbsp; EH&sup2; = 40</div>
+
+      <p><strong>2) Вычисляем искомое выражение:</strong><br>
+      В прямоугольном &triangle;<em>EHF</em> (&ang;<em>EHF</em> = 90&deg;) угол &alpha; = &ang;<em>EFH</em>:</p>
+      <div class="formula">sin&sup2;&alpha; = EH&sup2; / FE&sup2; = 40 / 445 = 8 / 89</div>
+      <p>Подставляем в выражение из условия (обратите внимание, что 267 = 3 &middot; 89):</p>
+      <div class="formula">267 &middot; sin&sup2;&alpha; = 267 &middot; (8 / 89) = 3 &middot; 8 = 24</div>
+
+      <div class="answer">✅ Ответ: 24</div>
+    </div>
+  </details>
+
+  <div class="footer">
+    Разбор подготовлен для канала «ЦЭ/ЦТ: математика с преподавателем вуза»
+  </div>
+</div>
+
+</body>
+</html>

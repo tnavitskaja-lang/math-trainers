@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антиловушка РИКЗ: Углы в пространстве (ЦЭ / ЦТ)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+  .container { max-width: 780px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .header h1 { font-size: 22px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: 0.92; }
+
+  .rule-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .rule-box strong { color: #b45309; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
+  .tab-btn {
+    flex: 1;
+    min-width: 110px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .tab-btn.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+  .tab-btn.solved { border-color: var(--success); }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    margin-bottom: 18px;
+  }
+  .task-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+  .task-text { font-size: 15px; margin-bottom: 16px; }
+
+  .canvas-wrap {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  canvas { width: 100%; max-width: 460px; height: 260px; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  .canvas-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--primary); }
+  .btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #f1f5f9; color: var(--text); }
+  .btn-outline:hover { background: #e2e8f0; }
+
+  .feedback {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+  }
+  .feedback.trap { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; display: block; }
+  .feedback.error { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; display: block; }
+  .feedback.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; display: block; }
+
+  .box-collapsible {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: none;
+    font-size: 14px;
+  }
+  .box-collapsible.open { display: block; }
+  .step { margin-bottom: 8px; }
+  .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="badge">Антиловушка РИКЗ • Стереометрия B20</div>
+    <h1>Угол между прямыми и плоскостями в 3D</h1>
+    <p>Интерактивный тренажёр к видеоразбору: проверьте, не попадётесь ли вы на ловушку со знаком «минус»!</p>
+  </div>
+
+  <div class="rule-box">
+    <strong>⚠️ Строгое математическое правило (ЦЭ / ЦТ):</strong> По определению угол α между двумя прямыми, а также угол между прямой и плоскостью принадлежит отрезку <b>[0°; 90°]</b> (то есть может быть острым — из интервала <b>(0°; 90°)</b>, прямым <b>90°</b> или нулевым <b>0°</b>, но никогда не бывает тупым). Поэтому <b>cos α ≥ 0</b> и <b>sin α ≥ 0</b>. Если при вычислении через векторы или теорему косинусов получилось отрицательное число — берём значение по модулю!
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card" id="task-card">
+    <div class="task-title" id="t-title"></div>
+    <div class="task-text" id="t-text"></div>
+
+    <div class="canvas-wrap">
+      <canvas id="scene" width="460" height="260"></canvas>
+      <div class="canvas-hint">🔄 Потяните фигуру мышкой или пальцем, чтобы покрутить 3D-чертёж</div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="ans-input" placeholder="Введите ответ (целое число)">
+      <button class="btn btn-primary" onclick="checkAnswer()">Проверить</button>
+      <button class="btn btn-outline" onclick="toggleBox('hint-box')">💡 Подсказка</button>
+      <button class="btn btn-outline" onclick="toggleBox('sol-box')">📖 Решение</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="box-collapsible" id="hint-box"></div>
+    <div class="box-collapsible" id="sol-box"></div>
+  </div>
+
+  <div class="footer">Канал подготовки к ЦЭ / ЦТ по математике • Решено: <span id="score">0</span> из 4</div>
+</div>
+
+<script>
+const tasks = [
+  {
+    tab: "Задача 1",
+    title: "Задача 1. Скрещивающиеся прямые в кубе (разминка)",
+    text: "В кубе ABCDA₁B₁C₁D₁ найдите угол (в градусах) между скрещивающимися прямыми AB₁ и BC₁.",
+    answer: "60",
+    trapAnswer: "120",
+    trapMsg: "🪤 Ловушка! Вы нашли смежный тупой угол 120° (если направить векторы от вершины так, что их скалярное произведение отрицательно). По определению угол между прямыми не бывает тупым (α ∈ [0°; 90°]): 180° − 120° = 60°.",
+    hint: "Перенесите прямую BC₁ параллельно так, чтобы она пересеклась с AB₁ в одной вершине (BC₁ ∥ AD₁). Определите вид треугольника AB₁D₁.",
+    solution: [
+      "1. Прямая BC₁ параллельна прямой AD₁, так как ABC₁D₁ — прямоугольник (противоположные стороны параллельны).",
+      "2. Значит, угол между скрещивающимися прямыми AB₁ и BC₁ равен углу между пересекающимися прямыми AB₁ и AD₁.",
+      "3. Соединим B₁ и D₁. В треугольнике AB₁D₁ все стороны являются диагоналями равных квадратов: AB₁ = AD₁ = B₁D₁.",
+      "4. Треугольник равносторонний, следовательно ∠B₁AD₁ = <b>60°</b> (острый угол, α ∈ (0°; 90°))."
+    ],
+    model: "cube"
+  },
+  {
+    tab: "Задача 2",
+    title: "Задача 2. Косинус острого угла через теорему косинусов (ловушка на знак!)",
+    text: "В прямоугольном параллелепипеде ABCDA₁B₁C₁D₁ рёбра AB = 3, AD = 4, AA₁ = 5. Найдите 50·cos α, где α — угол между прямыми AC и B₁D₁.",
+    answer: "14",
+    trapAnswer: "-14",
+    trapMsg: "🪤 Ловушка РИКЗ! Вы вычислили косинус тупого угла между диагоналями прямоугольника: cos φ = −7/25 = −14/50. Но угол между прямыми α ∈ [0°; 90°] (в данной задаче он острый, α ∈ (0°; 90°)), поэтому берём модуль! Правильный ответ: 14.",
+    hint: "Перенесите B₁D₁ параллельно на основание (B₁D₁ ∥ BD) и найдите косинус острого угла α ∈ (0°; 90°) между диагоналями прямоугольника ABCD со сторонами 3 и 4.",
+    solution: [
+      "1. Так как B₁D₁ ∥ BD, угол α между скрещивающимися прямыми AC и B₁D₁ равен меньшему (острому, α ∈ (0°; 90°)) углу между диагоналями AC и BD прямоугольника ABCD.",
+      "2. Диагонали прямоугольника со сторонами 3 и 4 равны AC = BD = √(3² + 4²) = 5 и точкой пересечения O делятся пополам: AO = BO = 2,5.",
+      "3. В △AOB против меньшей стороны AB = 3 лежит острый угол ∠AOB. По теореме косинусов: cos(∠AOB) = (2,5² + 2,5² − 3²) / (2 · 2,5 · 2,5) = (12,5 − 9) / 12,5 = 3,5 / 12,5 = 7/25. (В смежном △AOD получили бы косинус тупого угла: −7/25).",
+      "4. Так как cos α > 0 для острого угла, получаем cos α = 7/25 = 14/50. Тогда 50 · cos α = <b>14</b>."
+    ],
+    model: "cubeM"
+  },
+  {
+    tab: "Задача 3",
+    title: "Задача 3. Граничный случай: прямой угол α = 90° (формат B20)",
+    text: "В прямоугольном параллелепипеде ABCDA₁B₁C₁D₁ рёбра AB = 2, AD = 2, AA₁ = 1. Найдите 9·cos α, где α — угол между диагональю B₁D и прямой AC.",
+    answer: "0",
+    trapAnswer: "-0",
+    trapMsg: "Косинус равен 0, так как прямые перпендикулярны: α = 90° (граничное значение отрезка [0°; 90°], этот угол прямой, а не острый).",
+    hint: "Опустите перпендикуляр B₁B на плоскость основания ABCD и примените теорему о трёх перпендикулярах.",
+    solution: [
+      "1. Ортогональной проекцией наклонной B₁D на плоскость основания ABCD является диагональ BD.",
+      "2. Так как AB = AD = 2, основание ABCD — квадрат, поэтому его диагонали перпендикулярны: BD ⊥ AC.",
+      "3. По теореме о трёх перпендикулярах B₁D ⊥ AC, значит угол между прямыми прямой: α = 90° (входит в отрезок [0°; 90°]).",
+      "4. Следовательно, cos 90° = 0, и 9 · cos α = <b>0</b>."
+    ],
+    model: "box"
+  },
+  {
+    tab: "Задача 4",
+    title: "Задача 4. Координатный метод и ловушка со знаком «минус» (уровень B20)",
+    text: "В прямоугольном параллелепипеде ABCDA₁B₁C₁D₁ рёбра AB = 4, AD = 4, AA₁ = 3. Найдите 25·cos α, где α — угол между скрещивающимися прямыми A₁B и B₁C.",
+    answer: "9",
+    trapAnswer: "-9",
+    trapMsg: "🪤 Попались в ловушку РИКЗ! Выбранные векторы BA₁ и B₁C образуют тупой угол, поэтому их скалярное произведение отрицательно и даёт cos φ = −9/25 (и −9 после умножения на 25). Но угол между прямыми α ∈ [0°; 90°] (здесь α — острый угол, α ∈ (0°; 90°)), поэтому берём модуль! Правильный ответ: 9.",
+    hint: "Используйте метод координат с началом в точке B(0; 0; 0): A₁(4; 0; 3), B₁(0; 0; 3), C(0; 4; 0). Примените формулу с модулем: cos α = |u·v| / (|u|·|v|).",
+    solution: [
+      "1. Введём прямоугольную декартову систему координат с началом в вершине B(0; 0; 0) так, чтобы оси шли вдоль рёбер BA, BC, BB₁. Тогда A₁(4; 0; 3), B₁(0; 0; 3), C(0; 4; 0).",
+      "2. Найдём направляющие векторы прямых: BA₁ = (4; 0; 3), длина |BA₁| = √(4² + 0² + 3²) = 5; вектор B₁C = (0; 4; −3), длина |B₁C| = √(0² + 4² + (−3)²) = 5.",
+      "3. Вычислим скалярное произведение: BA₁ · B₁C = 4·0 + 0·4 + 3·(−3) = −9. Отрицательный знак означает, что угол φ между векторами BA₁ и B₁C тупой.",
+      "4. Угол α между прямыми не может быть тупым (α ∈ [0°; 90°], в данном случае α — острый, α ∈ (0°; 90°)), поэтому берём модуль: cos α = |−9| / (5 · 5) = 9/25.",
+      "5. Находим требуемое значение: 25 · cos α = 25 · (9/25) = <b>9</b>."
+    ],
+    model: "box2"
+  }
+];
+
+let currentIdx = 0;
+let solvedSet = new Set();
+let rotY = -0.55, rotX = 0.35;
+let dragging = false, lastX = 0, lastY = 0;
+
+function renderTabs() {
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.innerHTML = "";
+  tasks.forEach((t, i) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (i === currentIdx ? " active" : "") + (solvedSet.has(i) ? " solved" : "");
+    btn.textContent = (solvedSet.has(i) ? "✅ " : "") + t.tab;
+    btn.onclick = () => selectTask(i);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function selectTask(i) {
+  currentIdx = i;
+  const t = tasks[i];
+  document.getElementById("t-title").textContent = t.title;
+  document.getElementById("t-text").textContent = t.text;
+  document.getElementById("ans-input").value = "";
+  const fb = document.getElementById("feedback");
+  fb.className = "feedback";
+  fb.textContent = "";
+  document.getElementById("hint-box").className = "box-collapsible";
+  document.getElementById("hint-box").innerHTML = "<strong>💡 Подсказка:</strong> " + t.hint;
+  document.getElementById("sol-box").className = "box-collapsible";
+  document.getElementById("sol-box").innerHTML = "<strong>📖 Пошаговое решение:</strong><br>" + t.solution.map(s => `<div class="step">${s}</div>`).join("");
+  renderTabs();
+  drawScene();
+}
+
+function toggleBox(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+
+function checkAnswer() {
+  const raw = document.getElementById("ans-input").value.trim().replace(",", ".");
+  const fb = document.getElementById("feedback");
+  const t = tasks[currentIdx];
+  if (!raw) {
+    fb.className = "feedback error";
+    fb.textContent = "Введите числовой ответ перед проверкой.";
+    return;
+  }
+  if (raw === t.answer) {
+    fb.className = "feedback ok";
+    fb.innerHTML = "✅ <b>Верно!</b> Вы строго применили определение угла между прямыми (α ∈ [0°; 90°]) и не попались на ловушку со знаком.";
+    solvedSet.add(currentIdx);
+    document.getElementById("score").textContent = solvedSet.size;
+    renderTabs();
+  } else if (raw === t.trapAnswer) {
+    fb.className = "feedback trap";
+    fb.innerHTML = t.trapMsg;
+  } else {
+    fb.className = "feedback error";
+    fb.innerHTML = "❌ Пока неверно. Проверьте расчёты или откройте подсказку.";
+  }
+}
+
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+
+canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("pointerup", () => dragging = false);
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  rotY += (e.clientX - lastX) * 0.01;
+  rotX += (e.clientY - lastY) * 0.01;
+  rotX = Math.max(-1.2, Math.min(1.2, rotX));
+  lastX = e.clientX; lastY = e.clientY;
+  drawScene();
+});
+
+function project(x, y, z) {
+  let x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
+  let z1 = x * Math.sin(rotY) + z * Math.cos(rotY);
+  let y2 = y * Math.cos(rotX) - z1 * Math.sin(rotX);
+  return [230 + x1 * 55, 135 - y2 * 55];
+}
+
+function drawLine(p1, p2, color, width = 2, dash = []) {
+  ctx.beginPath();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.moveTo(p1[0], p1[1]);
+  ctx.lineTo(p2[0], p2[1]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawScene() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const m = tasks[currentIdx].model;
+  let sx = 1.2, sy = 1.2, sz = 1.2;
+  if (m === "cubeM") { sx = 1.0; sy = 1.4; sz = 1.2; }
+  if (m === "box") { sx = 1.3; sy = 0.8; sz = 1.3; }
+  if (m === "box2") { sx = 1.3; sy = 1.0; sz = 1.3; }
+
+  const pts = {
+    A: project(-sx, -sy, sz),
+    B: project(sx, -sy, sz),
+    C: project(sx, -sy, -sz),
+    D: project(-sx, -sy, -sz),
+    A1: project(-sx, sy, sz),
+    B1: project(sx, sy, sz),
+    C1: project(sx, sy, -sz),
+    D1: project(-sx, sy, -sz)
+  };
+
+  const edges = [
+    ["A","B"], ["B","C"], ["C","D",true], ["D","A",true],
+    ["A1","B1"], ["B1","C1"], ["C1","D1"], ["D1","A1"],
+    ["A","A1"], ["B","B1"], ["C","C1"], ["D","D1",true]
+  ];
+  edges.forEach(e => drawLine(pts[e[0]], pts[e[1]], "#94a3b8", 1.6, e[2] ? [5,4] : []));
+
+  if (currentIdx === 0) {
+    drawLine(pts.A, pts.B1, "#2563eb", 3);
+    drawLine(pts.B, pts.C1, "#dc2626", 3);
+    drawLine(pts.A, pts.D1, "#16a34a", 2, [4,4]);
+  } else if (currentIdx === 1) {
+    drawLine(pts.A, pts.C, "#2563eb", 3);
+    drawLine(pts.B1, pts.D1, "#dc2626", 3);
+    drawLine(pts.B, pts.D, "#16a34a", 2, [4,4]);
+  } else if (currentIdx === 2) {
+    drawLine(pts.B1, pts.D, "#2563eb", 3);
+    drawLine(pts.A, pts.C, "#dc2626", 3);
+    drawLine(pts.B, pts.D, "#16a34a", 2, [4,4]);
+  } else {
+    drawLine(pts.A1, pts.B, "#2563eb", 3);
+    drawLine(pts.B1, pts.C, "#dc2626", 3);
+    drawLine(pts.A1, pts.D, "#16a34a", 2, [4,4]);
+  }
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 13px sans-serif";
+  Object.entries(pts).forEach(([name, p]) => {
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText(name.replace("1", "₁"), p[0] + 6, p[1] - 5);
+  });
+}
+
+selectTask(0);
+</script>
+</body>
+</html>

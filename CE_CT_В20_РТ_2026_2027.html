@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр В20: Угол между скрещивающимися прямыми в призме (ЦЭ / ЦТ)</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0d9488;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #16a34a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 16px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tab-btn:hover { border-color: var(--primary-light); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+  }
+  .tab-status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.2);
+  }
+  .tab-btn.active .tab-status { background: rgba(255,255,255,0.2); color: #fff; }
+  .tab-btn.solved .tab-status { background: #dcfce7; color: #15803d; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .canvas-wrap {
+    position: relative;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  .canvas-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-sm:hover { background: #f1f5f9; }
+  .btn-sm.active-toggle {
+    background: #eff6ff;
+    border-color: var(--primary-light);
+    color: var(--primary);
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .task-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .problem-text {
+    font-size: 15.5px;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 14px 16px;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .trap-alert {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: #92400e;
+    margin-bottom: 16px;
+  }
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 11px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus { border-color: var(--primary-light); }
+  .btn-primary {
+    padding: 11px 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #1e40af; }
+  .feedback {
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+  .feedback.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+  .steps-toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .step-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    display: none;
+  }
+  .step-box.visible { display: block; animation: fadeIn 0.25s ease; }
+  .step-header {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .step-body {
+    font-size: 14px;
+    color: #334155;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 22px;
+  }
+  footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">ЦЭ / ЦТ ПО МАТЕМАТИКЕ • СТЕРЕОМЕТРИЯ В20</div>
+    <h1>Тренажёр: Угол между скрещивающимися прямыми в призме</h1>
+    <p>Вращайте 3D-модель призмы, включайте оси координат для проверки и отрабатывайте пошаговый алгоритм решения.</p>
+  </header>
+
+  <div class="tabs" id="tabsContainer"></div>
+
+  <div class="workspace">
+    <div class="card">
+      <div class="canvas-wrap">
+        <canvas id="prismCanvas"></canvas>
+      </div>
+      <div class="canvas-controls">
+        <button class="btn-sm" id="resetViewBtn">Сбросить ракурс</button>
+        <button class="btn-sm active-toggle" id="toggleAxesBtn">Оси координат: ВКЛ</button>
+        <button class="btn-sm active-toggle" id="toggleAuxBtn">Доп. линии: ВКЛ</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#dc2626"></i>Отрезок 1 (средняя линия)</span>
+        <span><i class="dot" style="background:#0d9488"></i>Отрезок 2 (наклонная)</span>
+        <span><i class="dot" style="background:#2563eb"></i>Оси / проекции</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="task-title" id="taskBadge">Задача 1 из 3 • Разбор из поста</div>
+      <div class="problem-text" id="problemText"></div>
+
+      <div class="trap-alert">
+        <strong>Антиловушка В20:</strong> угол между прямыми принадлежит отрезку <b>[0°; 90°]</b>, поэтому <b>cos α ≥ 0</b>. Если скалярное произведение векторов вышло отрицательным — берите его <b>модуль</b>!
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="answerInput" placeholder="Введите целое число (ответ В20)..." autocomplete="off">
+        <button class="btn-primary" id="checkBtn">Проверить</button>
+      </div>
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="steps-toolbar">
+        <button class="btn-sm" id="nextStepBtn">Показать подсказку (Шаг 1)</button>
+        <button class="btn-sm" id="showAllStepsBtn">Показать всё решение</button>
+      </div>
+
+      <div id="stepsContainer"></div>
+    </div>
+  </div>
+
+  <footer>
+    Авторский тренажёр для подготовки к ЦЭ и ЦТ по математике • Канал <a href="https://t.me/math_ct_ce" target="_blank">@math_ct_ce</a>
+  </footer>
+</div>
+
+<script>
+const tasks = [
+  {
+    id: 1,
+    tabTitle: "Задача 1 (Базовая)",
+    badge: "Задача 1 из 3 • Авторский прототип В20",
+    text: "ABCA₁B₁C₁ — правильная треугольная призма, все рёбра которой равны. Точки P и Q являются серединами рёбер AA₁ и A₁B₁ соответственно. Точка E лежит на ребре BC призмы так, что BE : EC = 2 : 1. Найдите значение выражения <b>20 / cos²α</b>, где α — угол между прямыми <b>PQ</b> и <b>C₁E</b>.",
+    answer: 64,
+    edgeLen: 6,
+    points: {
+      A: [0, 0, 0], B: [6, 0, 0], C: [3, 5.19615, 0],
+      A1: [0, 0, 6], B1: [6, 0, 6], C1: [3, 5.19615, 6],
+      P: [0, 0, 3], Q: [3, 0, 6], E: [4, 3.46410, 0]
+    },
+    seg1: ["P", "Q"],
+    seg2: ["C1", "E"],
+    auxLines: [
+      { from: "A", to: "B1", label: "AB₁ ∥ PQ" },
+      { from: "C1", to: "C", label: "" },
+      { from: "C", to: "E", label: "" }
+    ],
+    steps: [
+      {
+        title: "Шаг 1. Выбор удобного масштаба и системы координат",
+        body: "Так как в условии даны только отношения отрезков, угол α не зависит от длины ребра призмы. Поскольку отношение 2 : 1 делит ребро на 3 части, а середины делят на 2 части, удобно принять длину всех рёбер за <b>a = 6</b>.<br>Введём прямоугольную систему координат с началом в точке <b>A(0; 0; 0)</b>: ось <i>Ax</i> направим вдоль <i>AB</i>, ось <i>Az</i> — вдоль <i>AA₁</i>, ось <i>Ay</i> — перпендикулярно <i>AB</i> в плоскости основания."
+      },
+      {
+        title: "Шаг 2. Координаты вершин и точек P, Q, E, C₁",
+        body: "В правильном △ABC со стороной 6 высота равна 6·(√3/2) = 3√3. Получаем координаты:<br>• A(0; 0; 0), B(6; 0; 0), C(3; 3√3; 0), C₁(3; 3√3; 6).<br>• P — середина AA₁ ⇒ <b>P(0; 0; 3)</b>.<br>• Q — середина A₁B₁ ⇒ <b>Q(3; 0; 6)</b>.<br>• E делит BC в отношении BE : EC = 2 : 1 ⇒ E = (1·B + 2·C)/3 = <b>(4; 2√3; 0)</b>."
+      },
+      {
+        title: "Шаг 3. Координаты векторов и скалярное произведение",
+        body: "Находим направляющие векторы прямых:<br>• <b>PQ</b> = (3 − 0; 0 − 0; 6 − 3) = <b>(3; 0; 3)</b>. Длина |PQ| = √(3² + 0² + 3²) = √18 = 3√2.<br>• <b>C₁E</b> = (4 − 3; 2√3 − 3√3; 0 − 6) = <b>(1; −√3; −6)</b>. Длина |C₁E| = √(1² + (−√3)² + (−6)²) = √(1 + 3 + 36) = √40 = 2√10.<br>• Скалярное произведение: PQ · C₁E = 3·1 + 0·(−√3) + 3·(−6) = 3 − 18 = <b>−15</b>."
+      },
+      {
+        title: "Шаг 4. Вычисление cos²α и итогового выражения",
+        body: "Берём модуль скалярного произведения (так как угол между прямыми не тупой):<br>cos α = |−15| / (√18 · √40) = 15 / √720 = 15 / (12√5) = 5 / (4√5) = √5 / 4.<br>Возводим в квадрат: <b>cos²α = 5 / 16</b>.<br>Подставляем в искомое выражение: 20 / cos²α = 20 / (5/16) = 20 · 16 / 5 = <b>64</b>."
+      }
+    ]
+  },
+  {
+    id: 2,
+    tabTitle: "Задача 2 (Отношение 3:1)",
+    badge: "Задача 2 из 3 • Тренировка",
+    text: "ABCA₁B₁C₁ — правильная треугольная призма, все рёбра которой равны. Точки M и N являются серединами рёбер CC₁ и B₁C₁ соответственно. Точка K лежит на ребре AB призмы так, что AK : KB = 3 : 1. Найдите значение выражения <b>15 / cos²α</b>, где α — угол между прямыми <b>MN</b> и <b>A₁K</b>.",
+    answer: 120,
+    edgeLen: 8,
+    points: {
+      A: [0, 0, 0], B: [8, 0, 0], C: [4, 6.92820, 0],
+      A1: [0, 0, 8], B1: [8, 0, 8], C1: [4, 6.92820, 8],
+      M: [4, 6.92820, 4], N: [6, 3.46410, 8], K: [6, 0, 0]
+    },
+    seg1: ["M", "N"],
+    seg2: ["A1", "K"],
+    auxLines: [
+      { from: "C", to: "B1", label: "CB₁ ∥ MN" },
+      { from: "A1", to: "A", label: "" },
+      { from: "A", to: "K", label: "" }
+    ],
+    steps: [
+      {
+        title: "Шаг 1. Выбор масштаба (a = 8)",
+        body: "Отношение AK : KB = 3 : 1 делит ребро на 4 равные части, а середины — на 2 части. Поэтому удобно принять все рёбра призмы равными <b>a = 8</b>. Начало координат поместим в <b>A(0; 0; 0)</b>, ось <i>Ax</i> вдоль <i>AB</i>, ось <i>Az</i> вдоль <i>AA₁</i>."
+      },
+      {
+        title: "Шаг 2. Координаты точек",
+        body: "• A(0; 0; 0), B(8; 0; 0), C(4; 4√3; 0), A₁(0; 0; 8), B₁(8; 0; 8), C₁(4; 4√3; 8).<br>• M — середина CC₁ ⇒ <b>M(4; 4√3; 4)</b>.<br>• N — середина B₁C₁ ⇒ <b>N(6; 2√3; 8)</b>.<br>• K делит AB в отношении 3 : 1 от A ⇒ <b>K(6; 0; 0)</b>."
+      },
+      {
+        title: "Шаг 3. Векторы и скалярное произведение",
+        body: "• <b>MN</b> = (6 − 4; 2√3 − 4√3; 8 − 4) = <b>(2; −2√3; 4)</b>. |MN|² = 4 + 12 + 16 = 32.<br>• <b>A₁K</b> = (6 − 0; 0 − 0; 0 − 8) = <b>(6; 0; −8)</b>. |A₁K|² = 36 + 0 + 64 = 100.<br>• MN · A₁K = 2·6 + (−2√3)·0 + 4·(−8) = 12 − 32 = <b>−20</b>."
+      },
+      {
+        title: "Шаг 4. Итоговый расчёт",
+        body: "cos²α = (−20)² / (32 · 100) = 400 / 3200 = <b>1 / 8</b>.<br>Тогда 15 / cos²α = 15 · 8 = <b>120</b>."
+      }
+    ]
+  },
+  {
+    id: 3,
+    tabTitle: "Задача 3 (Отношение 1:3)",
+    badge: "Задача 3 из 3 • Контроль",
+    text: "ABCA₁B₁C₁ — правильная треугольная призма, все рёбра которой равны. Точки D и F являются серединами рёбер BB₁ и A₁B₁ соответственно. Точка L лежит на ребре AC призмы так, что AL : LC = 1 : 3. Найдите значение выражения <b>16 / cos²α</b>, где α — угол между прямыми <b>DF</b> и <b>C₁L</b>.",
+    answer: 128,
+    edgeLen: 8,
+    points: {
+      A: [0, 0, 0], B: [8, 0, 0], C: [4, 6.92820, 0],
+      A1: [0, 0, 8], B1: [8, 0, 8], C1: [4, 6.92820, 8],
+      D: [8, 0, 4], F: [4, 0, 8], L: [1, 1.73205, 0]
+    },
+    seg1: ["D", "F"],
+    seg2: ["C1", "L"],
+    auxLines: [
+      { from: "B", to: "A1", label: "BA₁ ∥ DF" },
+      { from: "C1", to: "C", label: "" },
+      { from: "C", to: "L", label: "" }
+    ],
+    steps: [
+      {
+        title: "Шаг 1. Выбор масштаба (a = 8)",
+        body: "Как и в предыдущей задаче, отношение 1 : 3 подсказывает выбрать длину ребра <b>a = 8</b>. Начало координат в точке <b>A(0; 0; 0)</b>."
+      },
+      {
+        title: "Шаг 2. Координаты точек",
+        body: "• B(8; 0; 0), C(4; 4√3; 0), A₁(0; 0; 8), B₁(8; 0; 8), C₁(4; 4√3; 8).<br>• D — середина BB₁ ⇒ <b>D(8; 0; 4)</b>.<br>• F — середина A₁B₁ ⇒ <b>F(4; 0; 8)</b>.<br>• L делит AC в отношении AL : LC = 1 : 3 ⇒ L = (1/4)C = <b>(1; √3; 0)</b>."
+      },
+      {
+        title: "Шаг 3. Векторы и скалярное произведение",
+        body: "• <b>DF</b> = (4 − 8; 0 − 0; 8 − 4) = <b>(−4; 0; 4)</b>. |DF|² = 16 + 0 + 16 = 32.<br>• <b>C₁L</b> = (1 − 4; √3 − 4√3; 0 − 8) = <b>(−3; −3√3; −8)</b>. |C₁L|² = 9 + 27 + 64 = 100.<br>• DF · C₁L = (−4)·(−3) + 0·(−3√3) + 4·(−8) = 12 − 32 = <b>−20</b>."
+      },
+      {
+        title: "Шаг 4. Итоговый расчёт",
+        body: "cos²α = (−20)² / (32 · 100) = 400 / 3200 = <b>1 / 8</b>.<br>Искомое значение: 16 / cos²α = 16 · 8 = <b>128</b>."
+      }
+    ]
+  }
+];
+
+let currentIdx = 0;
+let solvedState = [false, false, false];
+let revealedSteps = [0, 0, 0];
+let showAxes = true;
+let showAux = true;
+
+// 3D camera angles
+let yaw = -0.58;
+let pitch = 0.36;
+let isDragging = false;
+let lastX = 0, lastY = 0;
+
+const canvas = document.getElementById("prismCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawScene();
+}
+window.addEventListener("resize", resizeCanvas);
+
+function project(pt, task) {
+  const a = task.edgeLen;
+  // Center prism around origin
+  const cx = a * 0.5;
+  const cy = a * 0.288675;
+  const cz = a * 0.5;
+
+  let x = pt[0] - cx;
+  let y = pt[1] - cy;
+  let z = pt[2] - cz;
+
+  // Rotate around Z (yaw)
+  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+  const x1 = x * cosY - y * sinY;
+  const y1 = x * sinY + y * cosY;
+
+  // Rotate around X (pitch)
+  const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+  const y2 = y1 * cosP - z * sinP;
+  const z2 = y1 * sinP + z * cosP;
+
+  const rect = canvas.getBoundingClientRect();
+  const scale = Math.min(rect.width, rect.height) / (a * 1.65);
+  return {
+    x: rect.width * 0.5 + x1 * scale,
+    y: rect.height * 0.53 - z2 * scale,
+    depth: y2
+  };
+}
+
+function drawLine(p1, p2, color, width = 2, dashed = false) {
+  ctx.save();
+  ctx.beginPath();
+  if (dashed) ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.moveTo(p1.x, p1.y);
+  ctx.lineTo(p2.x, p2.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoint(p, label, color = "#0f172a", offset = [6, -6]) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.font = "bold 13px Inter, Segoe UI, sans-serif";
+  ctx.fillStyle = color;
+  ctx.fillText(label, p.x + offset[0], p.y + offset[1]);
+  ctx.restore();
+}
+
+function drawScene() {
+  const rect = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  const task = tasks[currentIdx];
+  const pts = {};
+  for (const [k, v] of Object.entries(task.points)) {
+    pts[k] = project(v, task);
+  }
+
+  // Coordinate axes from A
+  if (showAxes) {
+    const a = task.edgeLen;
+    const o = project([0, 0, 0], task);
+    const ax = project([a * 1.28, 0, 0], task);
+    const ay = project([0, a * 1.15, 0], task);
+    const az = project([0, 0, a * 1.25], task);
+    drawLine(o, ax, "#93c5fd", 1.5, true);
+    drawLine(o, ay, "#93c5fd", 1.5, true);
+    drawLine(o, az, "#93c5fd", 1.5, true);
+    ctx.save();
+    ctx.fillStyle = "#2563eb";
+    ctx.font = "bold 12px sans-serif";
+    ctx.fillText("x", ax.x + 4, ax.y + 4);
+    ctx.fillText("y", ay.x + 4, ay.y + 4);
+    ctx.fillText("z", az.x + 4, az.y - 4);
+    ctx.restore();
+  }
+
+  // Prism edges
+  const edges = [
+    ["A", "B"], ["B", "C"], ["C", "A"],
+    ["A1", "B1"], ["B1", "C1"], ["C1", "A1"],
+    ["A", "A1"], ["B", "B1"], ["C", "C1"]
+  ];
+  edges.forEach(([u, v]) => {
+    const isBack = (pts[u].depth + pts[v].depth) > 0.3;
+    drawLine(pts[u], pts[v], isBack ? "#94a3b8" : "#334155", 1.8, isBack);
+  });
+
+  // Auxiliary lines
+  if (showAux && task.auxLines) {
+    task.auxLines.forEach(item => {
+      const p1 = pts[item.from], p2 = pts[item.to];
+      drawLine(p1, p2, "#60a5fa", 1.6, true);
+      if (item.label) {
+        ctx.save();
+        ctx.fillStyle = "#2563eb";
+        ctx.font = "600 11px sans-serif";
+        ctx.fillText(item.label, (p1.x + p2.x) / 2 + 5, (p1.y + p2.y) / 2);
+        ctx.restore();
+      }
+    });
+  }
+
+  // Main skew lines
+  const s1a = pts[task.seg1[0]], s1b = pts[task.seg1[1]];
+  const s2a = pts[task.seg2[0]], s2b = pts[task.seg2[1]];
+  drawLine(s1a, s1b, "#dc2626", 3.2, false);
+  drawLine(s2a, s2b, "#0d9488", 3.2, false);
+
+  // Vertices labels
+  const baseLabels = ["A", "B", "C", "A1", "B1", "C1"];
+  baseLabels.forEach(k => {
+    const labelText = k.replace("1", "₁");
+    const off = k.includes("1") ? [-6, -8] : [-6, 15];
+    drawPoint(pts[k], labelText, "#1e293b", off);
+  });
+
+  // Special points
+  Object.keys(task.points).forEach(k => {
+    if (!baseLabels.includes(k)) {
+      const isSeg1 = task.seg1.includes(k);
+      drawPoint(pts[k], k, isSeg1 ? "#dc2626" : "#0d9488", [7, -5]);
+    }
+  });
+}
+
+// Mouse / touch rotation
+canvas.addEventListener("mousedown", e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("mouseup", () => { isDragging = false; });
+window.addEventListener("mousemove", e => {
+  if (!isDragging) return;
+  yaw += (e.clientX - lastX) * 0.01;
+  pitch += (e.clientY - lastY) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch));
+  lastX = e.clientX; lastY = e.clientY;
+  drawScene();
+});
+
+canvas.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    lastX = e.touches[0].clientX;
+    lastY = e.touches[0].clientY;
+  }
+}, { passive: true });
+window.addEventListener("touchend", () => { isDragging = false; });
+window.addEventListener("touchmove", e => {
+  if (!isDragging || e.touches.length !== 1) return;
+  yaw += (e.touches[0].clientX - lastX) * 0.01;
+  pitch += (e.touches[0].clientY - lastY) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch));
+  lastX = e.touches[0].clientX;
+  lastY = e.touches[0].clientY;
+  drawScene();
+}, { passive: true });
+
+document.getElementById("resetViewBtn").addEventListener("click", () => {
+  yaw = -0.58; pitch = 0.36; drawScene();
+});
+document.getElementById("toggleAxesBtn").addEventListener("click", function() {
+  showAxes = !showAxes;
+  this.textContent = "Оси координат: " + (showAxes ? "ВКЛ" : "ВЫКЛ");
+  this.classList.toggle("active-toggle", showAxes);
+  drawScene();
+});
+document.getElementById("toggleAuxBtn").addEventListener("click", function() {
+  showAux = !showAux;
+  this.textContent = "Доп. линии: " + (showAux ? "ВКЛ" : "ВЫКЛ");
+  this.classList.toggle("active-toggle", showAux);
+  drawScene();
+});
+
+function renderTabs() {
+  const container = document.getElementById("tabsContainer");
+  container.innerHTML = "";
+  tasks.forEach((t, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (idx === currentIdx ? " active" : "") + (solvedState[idx] ? " solved" : "");
+    btn.innerHTML = `<span>${t.tabTitle}</span><span class="tab-status">${solvedState[idx] ? "Решено ✓" : "В20"}</span>`;
+    btn.onclick = () => selectTask(idx);
+    container.appendChild(btn);
+  });
+}
+
+function renderSteps() {
+  const task = tasks[currentIdx];
+  const count = revealedSteps[currentIdx];
+  const container = document.getElementById("stepsContainer");
+  container.innerHTML = "";
+  task.steps.forEach((st, i) => {
+    const div = document.createElement("div");
+    div.className = "step-box" + (i < count ? " visible" : "");
+    div.innerHTML = `<div class="step-header">${st.title}</div><div class="step-body">${st.body}</div>`;
+    container.appendChild(div);
+  });
+
+  const nextBtn = document.getElementById("nextStepBtn");
+  if (count < task.steps.length) {
+    nextBtn.disabled = false;
+    nextBtn.textContent = `Показать подсказку (Шаг ${count + 1} из ${task.steps.length})`;
+  } else {
+    nextBtn.disabled = true;
+    nextBtn.textContent = "Все шаги открыты";
+  }
+}
+
+function selectTask(idx) {
+  currentIdx = idx;
+  const task = tasks[idx];
+  document.getElementById("taskBadge").textContent = task.badge;
+  document.getElementById("problemText").innerHTML = task.text;
+  document.getElementById("answerInput").value = solvedState[idx] ? task.answer : "";
+  const fb = document.getElementById("feedbackBox");
+  if (solvedState[idx]) {
+    fb.className = "feedback ok";
+    fb.textContent = `Верно! Ответ: ${task.answer}. Отличная работа!`;
+  } else {
+    fb.className = "feedback";
+    fb.textContent = "";
+  }
+  renderTabs();
+  renderSteps();
+  drawScene();
+}
+
+document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+document.getElementById("answerInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkAnswer();
+});
+
+function checkAnswer() {
+  const raw = document.getElementById("answerInput").value.trim().replace(",", ".");
+  const val = Number(raw);
+  const task = tasks[currentIdx];
+  const fb = document.getElementById("feedbackBox");
+
+  if (!raw || Number.isNaN(val)) {
+    fb.className = "feedback err";
+    fb.textContent = "Введите числовое значение (например, 64).";
+    return;
+  }
+  if (Math.abs(val - task.answer) < 1e-6) {
+    solvedState[currentIdx] = true;
+    fb.className = "feedback ok";
+    fb.textContent = `Верно! Ответ: ${task.answer}. Отличная работа!`;
+    renderTabs();
+  } else {
+    fb.className = "feedback err";
+    fb.textContent = "Пока неверно. Проверьте координаты точки деления отрезка и возведение cos α в квадрат.";
+  }
+}
+
+document.getElementById("nextStepBtn").addEventListener("click", () => {
+  const task = tasks[currentIdx];
+  if (revealedSteps[currentIdx] < task.steps.length) {
+    revealedSteps[currentIdx]++;
+    renderSteps();
+  }
+});
+
+document.getElementById("showAllStepsBtn").addEventListener("click", () => {
+  revealedSteps[currentIdx] = tasks[currentIdx].steps.length;
+  renderSteps();
+});
+
+selectTask(0);
+setTimeout(resizeCanvas, 50);
+</script>
+</body>
+</html>
