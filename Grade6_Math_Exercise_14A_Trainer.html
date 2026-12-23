@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 Math: Sequences — Exercise 14A Interactive Trainer</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --accent: #8b5cf6;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --error: #ef4444;
+    --error-bg: #fee2e2;
+    --hint-bg: #fef3c7;
+    --hint-border: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 24px 20px 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    font-size: 1rem;
+    opacity: 0.92;
+  }
+
+  .progress-bar-wrap {
+    max-width: 820px;
+    margin: 18px auto 0;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #34d399;
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 999px;
+  }
+
+  .score-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.3);
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+  }
+
+  .card h2 {
+    font-size: 1.32rem;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .vocab-item {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .vocab-word {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+
+  .vocab-example {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .task-row {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .task-prompt {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.02rem;
+  }
+
+  .badge-letter {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 0.9rem;
+  }
+
+  .input-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .num-pill {
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 7px 14px;
+    border-radius: 8px;
+    min-width: 48px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .arrow-tag {
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid #fcd34d;
+  }
+
+  input[type="number"] {
+    padding: 8px 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    width: 76px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--primary);
+  }
+
+  input.valid {
+    border-color: var(--success);
+    background-color: var(--success-bg);
+    color: #065f46;
+  }
+
+  input.invalid {
+    border-color: var(--error);
+    background-color: var(--error-bg);
+    color: #991b1b;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-check {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-check:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-hint {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    display: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.ok {
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .feedback.err {
+    background: var(--error-bg);
+    color: #991b1b;
+  }
+
+  .hint-box {
+    margin-top: 10px;
+    background: var(--hint-bg);
+    border-left: 4px solid var(--hint-border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    display: none;
+  }
+
+  .hint-box.show {
+    display: block;
+  }
+
+  .russell-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .russell-btn {
+    padding: 10px 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .russell-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .russell-btn.wrong-pick {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+
+  .russell-btn.found-bug {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .number-line-tip {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .choice-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .choice-btn {
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .choice-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #065f46;
+  }
+
+  .choice-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #991b1b;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Grade 6 Math: Sequences — Exercise 14A</h1>
+  <p>MYP 1 (Page 257) • Interactive Step-by-Step Trainer</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="score-badge" id="scoreBadge">Stars Earned: 0 / 23 ⭐</div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab(0)">0. Warm-Up & Words</button>
+    <button class="tab-btn" onclick="showTab(1)">1. Ex 14A • Q1 (Boxes)</button>
+    <button class="tab-btn" onclick="showTab(2)">2. Ex 14A • Q2 (First 6)</button>
+    <button class="tab-btn" onclick="showTab(3)">3. Ex 14A • Q3 & Q4 (Detectives)</button>
+    <button class="tab-btn" onclick="showTab(4)">4. Ex 14A • Q5 & Q6 (×, ÷ & Story)</button>
+  </div>
+
+  <!-- TAB 0: WARM-UP -->
+  <div class="section active" id="tab-0">
+    <div class="card">
+      <h2>🔑 4 Helpful Words in Exercise 14A</h2>
+      <p>Before we open page 257, let's check the words used in the textbook:</p>
+      <div class="vocab-grid">
+        <div class="vocab-item">
+          <div class="vocab-word">1. Sequence & Term</div>
+          <div>A list of numbers in order. Each number is a <b>term</b>.</div>
+          <div class="vocab-example">Example: 5, 8, 11, 14</div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word">2. Add / Increase by (+)</div>
+          <div>Both mean the numbers get <b>bigger</b> (+).</div>
+          <div class="vocab-example">"Increase by 7" = <b>+7</b></div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word">3. Subtract / Decrease by (−)</div>
+          <div>Both mean the numbers get <b>smaller</b> (−).</div>
+          <div class="vocab-example">"Decrease by 5" = <b>−5</b></div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word">4. Double (×2)</div>
+          <div>Multiply by 2 each time.</div>
+          <div class="vocab-example">3 doubled is <b>6</b>, then <b>12</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Quick Warm-Up Check</h2>
+      <div class="task-row">
+        <div class="task-prompt">Warm-Up: If a rule says <b>"start at 10 and decrease by 3 each time"</b>, what do you do?</div>
+        <div class="choice-group">
+          <button class="choice-btn" onclick="checkChoice('w1', this, false)">Add 3 (+3) → 10, 13, 16</button>
+          <button class="choice-btn" onclick="checkChoice('w1', this, true)">Subtract 3 (−3) → 10, 7, 4</button>
+          <button class="choice-btn" onclick="checkChoice('w1', this, false)">Multiply by 3 (×3) → 10, 30, 90</button>
+        </div>
+        <div class="feedback" id="fb-w1"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <div></div>
+      <button class="btn btn-check" onclick="showTab(1)">Start Exercise 14A: Question 1 →</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: QUESTION 1 -->
+  <div class="section" id="tab-1">
+    <div class="card">
+      <h2>📦 Question 1: Fill in the Boxes</h2>
+      <p>Follow the arrows step by step to complete each sequence from your textbook.</p>
+
+      <!-- 1a -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">1a</span> Start at <b>9</b> and <b>add 5</b> each time:</div>
+        <div class="input-line">
+          <span class="num-pill">9</span>
+          <span class="arrow-tag">+5 →</span>
+          <input type="number" id="q1a_1" placeholder="?">
+          <span class="arrow-tag">+5 →</span>
+          <input type="number" id="q1a_2" placeholder="?">
+          <span class="arrow-tag">+5 →</span>
+          <input type="number" id="q1a_3" placeholder="?">
+          <span class="arrow-tag">+5 →</span>
+          <input type="number" id="q1a_4" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q1a', ['q1a_1','q1a_2','q1a_3','q1a_4'], [14, 19, 24, 29])">Check 1a</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q1a')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q1a">9 + 5 = <b>14</b>. Then add 5 each time: 14 + 5 = 19...</div>
+        <div class="feedback" id="fb-q1a"></div>
+      </div>
+
+      <!-- 1b -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">1b</span> Start at <b>23</b> and <b>subtract 3</b> each time:</div>
+        <div class="input-line">
+          <span class="num-pill">23</span>
+          <span class="arrow-tag">−3 →</span>
+          <input type="number" id="q1b_1" placeholder="?">
+          <span class="arrow-tag">−3 →</span>
+          <input type="number" id="q1b_2" placeholder="?">
+          <span class="arrow-tag">−3 →</span>
+          <input type="number" id="q1b_3" placeholder="?">
+          <span class="arrow-tag">−3 →</span>
+          <input type="number" id="q1b_4" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q1b', ['q1b_1','q1b_2','q1b_3','q1b_4'], [20, 17, 14, 11])">Check 1b</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q1b')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q1b">Count backwards by 3: 23 − 3 = <b>20</b>, 20 − 3 = <b>17</b>...</div>
+        <div class="feedback" id="fb-q1b"></div>
+      </div>
+
+      <!-- 1c -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">1c</span> Start at <b>18</b> and <b>increase by 7</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q1c_0" placeholder="Start">
+          <span class="arrow-tag">+7 →</span>
+          <input type="number" id="q1c_1" placeholder="?">
+          <span class="arrow-tag">+7 →</span>
+          <input type="number" id="q1c_2" placeholder="?">
+          <span class="arrow-tag">+7 →</span>
+          <input type="number" id="q1c_3" placeholder="?">
+          <span class="arrow-tag">+7 →</span>
+          <input type="number" id="q1c_4" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q1c', ['q1c_0','q1c_1','q1c_2','q1c_3','q1c_4'], [18, 25, 32, 39, 46])">Check 1c</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q1c')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q1c">Put <b>18</b> in the first box! Then 18 + 7 = <b>25</b>, 25 + 7 = <b>32</b>...</div>
+        <div class="feedback" id="fb-q1c"></div>
+      </div>
+
+      <!-- 1d -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">1d</span> Start at <b>5</b> and <b>multiply by 2</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q1d_0" placeholder="Start">
+          <span class="arrow-tag">×2 →</span>
+          <input type="number" id="q1d_1" placeholder="?">
+          <span class="arrow-tag">×2 →</span>
+          <input type="number" id="q1d_2" placeholder="?">
+          <span class="arrow-tag">×2 →</span>
+          <input type="number" id="q1d_3" placeholder="?">
+          <span class="arrow-tag">×2 →</span>
+          <input type="number" id="q1d_4" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q1d', ['q1d_0','q1d_1','q1d_2','q1d_3','q1d_4'], [5, 10, 20, 40, 80])">Check 1d</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q1d')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q1d">First box is <b>5</b>. Double each number: 5 × 2 = <b>10</b>, 10 × 2 = <b>20</b>...</div>
+        <div class="feedback" id="fb-q1d"></div>
+      </div>
+
+      <!-- 1e -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">1e</span> Start at <b>5</b> and <b>decrease by 2</b> each time (watch out for negative numbers!):</div>
+        <div class="input-line">
+          <input type="number" id="q1e_0" placeholder="Start">
+          <span class="arrow-tag">−2 →</span>
+          <input type="number" id="q1e_1" placeholder="?">
+          <span class="arrow-tag">−2 →</span>
+          <input type="number" id="q1e_2" placeholder="?">
+          <span class="arrow-tag">−2 →</span>
+          <input type="number" id="q1e_3" placeholder="?">
+          <span class="arrow-tag">−2 →</span>
+          <input type="number" id="q1e_4" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q1e', ['q1e_0','q1e_1','q1e_2','q1e_3','q1e_4'], [5, 3, 1, -1, -3])">Check 1e</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q1e')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q1e">5 → 3 → 1. When you are at <b>1</b> and go 2 steps left on a number line: 1 → 0 → <b>−1</b>! Then −1 − 2 = <b>−3</b>.</div>
+        <div class="feedback" id="fb-q1e"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(0)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(2)">Next: Question 2 →</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: QUESTION 2 -->
+  <div class="section" id="tab-2">
+    <div class="card">
+      <h2>🔢 Question 2: Find the First Six Numbers</h2>
+      <p>Remember: the <b>starting number</b> is always the <b>1st number</b> in the six boxes!</p>
+
+      <!-- 2a -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2a</span> Start at <b>5</b> and <b>add 3</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q2a_1" value="5">
+          <input type="number" id="q2a_2" placeholder="2nd">
+          <input type="number" id="q2a_3" placeholder="3rd">
+          <input type="number" id="q2a_4" placeholder="4th">
+          <input type="number" id="q2a_5" placeholder="5th">
+          <input type="number" id="q2a_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2a', ['q2a_1','q2a_2','q2a_3','q2a_4','q2a_5','q2a_6'], [5, 8, 11, 14, 17, 20])">Check 2a</button>
+        </div>
+        <div class="feedback" id="fb-q2a"></div>
+      </div>
+
+      <!-- 2b -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2b</span> Start at <b>12</b> and <b>increase by 7</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q2b_1" value="12">
+          <input type="number" id="q2b_2" placeholder="2nd">
+          <input type="number" id="q2b_3" placeholder="3rd">
+          <input type="number" id="q2b_4" placeholder="4th">
+          <input type="number" id="q2b_5" placeholder="5th">
+          <input type="number" id="q2b_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2b', ['q2b_1','q2b_2','q2b_3','q2b_4','q2b_5','q2b_6'], [12, 19, 26, 33, 40, 47])">Check 2b</button>
+        </div>
+        <div class="feedback" id="fb-q2b"></div>
+      </div>
+
+      <!-- 2c -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2c</span> Start at <b>19</b> and <b>add 8</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q2c_1" value="19">
+          <input type="number" id="q2c_2" placeholder="2nd">
+          <input type="number" id="q2c_3" placeholder="3rd">
+          <input type="number" id="q2c_4" placeholder="4th">
+          <input type="number" id="q2c_5" placeholder="5th">
+          <input type="number" id="q2c_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2c', ['q2c_1','q2c_2','q2c_3','q2c_4','q2c_5','q2c_6'], [19, 27, 35, 43, 51, 59])">Check 2c</button>
+        </div>
+        <div class="feedback" id="fb-q2c"></div>
+      </div>
+
+      <!-- 2d -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2d</span> Start at <b>21</b> and <b>subtract 2</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q2d_1" value="21">
+          <input type="number" id="q2d_2" placeholder="2nd">
+          <input type="number" id="q2d_3" placeholder="3rd">
+          <input type="number" id="q2d_4" placeholder="4th">
+          <input type="number" id="q2d_5" placeholder="5th">
+          <input type="number" id="q2d_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2d', ['q2d_1','q2d_2','q2d_3','q2d_4','q2d_5','q2d_6'], [21, 19, 17, 15, 13, 11])">Check 2d</button>
+        </div>
+        <div class="feedback" id="fb-q2d"></div>
+      </div>
+
+      <!-- 2e -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2e</span> Start at <b>57</b> and <b>decrease by 5</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q2e_1" value="57">
+          <input type="number" id="q2e_2" placeholder="2nd">
+          <input type="number" id="q2e_3" placeholder="3rd">
+          <input type="number" id="q2e_4" placeholder="4th">
+          <input type="number" id="q2e_5" placeholder="5th">
+          <input type="number" id="q2e_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2e', ['q2e_1','q2e_2','q2e_3','q2e_4','q2e_5','q2e_6'], [57, 52, 47, 42, 37, 32])">Check 2e</button>
+        </div>
+        <div class="feedback" id="fb-q2e"></div>
+      </div>
+
+      <!-- 2f -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2f</span> Start at <b>17</b> and <b>subtract 6</b> each time (crosses zero!):</div>
+        <div class="input-line">
+          <input type="number" id="q2f_1" value="17">
+          <input type="number" id="q2f_2" placeholder="2nd">
+          <input type="number" id="q2f_3" placeholder="3rd">
+          <input type="number" id="q2f_4" placeholder="4th">
+          <input type="number" id="q2f_5" placeholder="5th">
+          <input type="number" id="q2f_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2f', ['q2f_1','q2f_2','q2f_3','q2f_4','q2f_5','q2f_6'], [17, 11, 5, -1, -7, -13])">Check 2f</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q2f')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q2f">17 → 11 → 5. Next: 5 − 6 = <b>−1</b>. Then −1 − 6 = <b>−7</b>, and −7 − 6 = <b>−13</b>.</div>
+        <div class="feedback" id="fb-q2f"></div>
+      </div>
+
+      <!-- 2g -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">2g</span> Start at <b>−18</b> and <b>increase by 7</b> each time (climbing up from negative!):</div>
+        <div class="number-line-tip">
+          🌡️ <b>Thermometer Trick:</b> Imagine the temperature is <b>−18°C</b> and gets warmer by <b>+7°C</b> each hour: −18 + 7 = <b>−11</b>!
+        </div>
+        <div class="input-line">
+          <input type="number" id="q2g_1" value="-18">
+          <input type="number" id="q2g_2" placeholder="2nd">
+          <input type="number" id="q2g_3" placeholder="3rd">
+          <input type="number" id="q2g_4" placeholder="4th">
+          <input type="number" id="q2g_5" placeholder="5th">
+          <input type="number" id="q2g_6" placeholder="6th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2g', ['q2g_1','q2g_2','q2g_3','q2g_4','q2g_5','q2g_6'], [-18, -11, -4, 3, 10, 17])">Check 2g</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q2g')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q2g">−18 → −11 → −4. From −4, adding 7 crosses zero: −4 + 4 = 0, plus 3 more = <b>3</b>! Then 10, 17.</div>
+        <div class="feedback" id="fb-q2g"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(1)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(3)">Next: Questions 3 & 4 →</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: QUESTIONS 3 & 4 -->
+  <div class="section" id="tab-3">
+    <div class="card">
+      <h2>🔍 Question 3: Three Sequences & One Secret Number</h2>
+      <p><b>3a:</b> Find the first <b>eight</b> numbers in each sequence below.</p>
+
+      <!-- 3a i -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">i</span> Start at <b>14</b> and <b>increase by 9</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q3i_1" value="14">
+          <input type="number" id="q3i_2" placeholder="2">
+          <input type="number" id="q3i_3" placeholder="3">
+          <input type="number" id="q3i_4" placeholder="4">
+          <input type="number" id="q3i_5" placeholder="5">
+          <input type="number" id="q3i_6" placeholder="6">
+          <input type="number" id="q3i_7" placeholder="7">
+          <input type="number" id="q3i_8" placeholder="8">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q3i', ['q3i_1','q3i_2','q3i_3','q3i_4','q3i_5','q3i_6','q3i_7','q3i_8'], [14, 23, 32, 41, 50, 59, 68, 77])">Check (i)</button>
+        </div>
+        <div class="feedback" id="fb-q3i"></div>
+      </div>
+
+      <!-- 3a ii -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">ii</span> Start at <b>56</b> and <b>decrease by 6</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q3ii_1" value="56">
+          <input type="number" id="q3ii_2" placeholder="2">
+          <input type="number" id="q3ii_3" placeholder="3">
+          <input type="number" id="q3ii_4" placeholder="4">
+          <input type="number" id="q3ii_5" placeholder="5">
+          <input type="number" id="q3ii_6" placeholder="6">
+          <input type="number" id="q3ii_7" placeholder="7">
+          <input type="number" id="q3ii_8" placeholder="8">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q3ii', ['q3ii_1','q3ii_2','q3ii_3','q3ii_4','q3ii_5','q3ii_6','q3ii_7','q3ii_8'], [56, 50, 44, 38, 32, 26, 20, 14])">Check (ii)</button>
+        </div>
+        <div class="feedback" id="fb-q3ii"></div>
+      </div>
+
+      <!-- 3a iii -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">iii</span> Start at <b>8</b> and <b>add 12</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q3iii_1" value="8">
+          <input type="number" id="q3iii_2" placeholder="2">
+          <input type="number" id="q3iii_3" placeholder="3">
+          <input type="number" id="q3iii_4" placeholder="4">
+          <input type="number" id="q3iii_5" placeholder="5">
+          <input type="number" id="q3iii_6" placeholder="6">
+          <input type="number" id="q3iii_7" placeholder="7">
+          <input type="number" id="q3iii_8" placeholder="8">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q3iii', ['q3iii_1','q3iii_2','q3iii_3','q3iii_4','q3iii_5','q3iii_6','q3iii_7','q3iii_8'], [8, 20, 32, 44, 56, 68, 80, 92])">Check (iii)</button>
+        </div>
+        <div class="feedback" id="fb-q3iii"></div>
+      </div>
+
+      <!-- 3b -->
+      <div class="task-row" style="background:#eff6ff; border-color:#93c5fd;">
+        <div class="task-prompt"><span class="badge-letter">3b</span> Look at your three lists above. Which number can be found in <b>all three sequences</b>?</div>
+        <div class="input-line">
+          <span>Common number:</span>
+          <input type="number" id="q3b_1" placeholder="?">
+          <button class="btn btn-check" onclick="checkInputs('q3b', ['q3b_1'], [32])">Check 3b</button>
+        </div>
+        <div class="feedback" id="fb-q3b"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🕵️ Question 4: Spot Russell's Mistake!</h2>
+      <p>Russell was asked to write the first 10 numbers of: <b>"start at 83 and subtract 7 each time"</b>.</p>
+      <p style="margin-top:6px;"><b>Step 1:</b> Click on the <b>incorrect number</b> in Russell's list below:</p>
+
+      <div class="russell-grid" id="russellGrid">
+        <button class="russell-btn" onclick="pickRussell(this, 83)">83</button>
+        <button class="russell-btn" onclick="pickRussell(this, 76)">76</button>
+        <button class="russell-btn" onclick="pickRussell(this, 69)">69</button>
+        <button class="russell-btn" onclick="pickRussell(this, 62)">62</button>
+        <button class="russell-btn" onclick="pickRussell(this, 55)">55</button>
+        <button class="russell-btn" onclick="pickRussell(this, 46)">46</button>
+        <button class="russell-btn" onclick="pickRussell(this, 41)">41</button>
+        <button class="russell-btn" onclick="pickRussell(this, 34)">34</button>
+        <button class="russell-btn" onclick="pickRussell(this, 27)">27</button>
+        <button class="russell-btn" onclick="pickRussell(this, 20)">20</button>
+      </div>
+      <div class="feedback" id="fb-r1"></div>
+
+      <div class="task-row" id="russellFixBox" style="display:none; margin-top:14px;">
+        <div class="task-prompt"><b>Step 2:</b> Great catch! 46 is wrong because 55 − 7 is not 46. What should the correct number be?</div>
+        <div class="input-line">
+          <span>55 − 7 =</span>
+          <input type="number" id="q4_fix" placeholder="?">
+          <button class="btn btn-check" onclick="checkInputs('q4', ['q4_fix'], [48])">Fix Russell's List</button>
+        </div>
+        <div class="feedback" id="fb-q4"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(2)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(4)">Next: Questions 5 & 6 →</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: QUESTIONS 5 & 6 -->
+  <div class="section" id="tab-4">
+    <div class="card">
+      <h2>✖️➗ Question 5: Multiply & Divide Sequences</h2>
+      <p>Find the first <b>four</b> numbers in each sequence.</p>
+
+      <!-- 5a -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">5a</span> Start at <b>4</b> and <b>multiply by 2</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q5a_1" value="4">
+          <input type="number" id="q5a_2" placeholder="2nd">
+          <input type="number" id="q5a_3" placeholder="3rd">
+          <input type="number" id="q5a_4" placeholder="4th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q5a', ['q5a_1','q5a_2','q5a_3','q5a_4'], [4, 8, 16, 32])">Check 5a</button>
+        </div>
+        <div class="feedback" id="fb-q5a"></div>
+      </div>
+
+      <!-- 5b -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">5b</span> Start at <b>10</b> and <b>multiply by 3</b> each time:</div>
+        <div class="input-line">
+          <input type="number" id="q5b_1" value="10">
+          <input type="number" id="q5b_2" placeholder="2nd">
+          <input type="number" id="q5b_3" placeholder="3rd">
+          <input type="number" id="q5b_4" placeholder="4th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q5b', ['q5b_1','q5b_2','q5b_3','q5b_4'], [10, 30, 90, 270])">Check 5b</button>
+        </div>
+        <div class="feedback" id="fb-q5b"></div>
+      </div>
+
+      <!-- 5c -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">5c</span> Start at <b>200</b> and <b>divide by 2</b> each time (take half!):</div>
+        <div class="input-line">
+          <input type="number" id="q5c_1" value="200">
+          <input type="number" id="q5c_2" placeholder="2nd">
+          <input type="number" id="q5c_3" placeholder="3rd">
+          <input type="number" id="q5c_4" placeholder="4th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q5c', ['q5c_1','q5c_2','q5c_3','q5c_4'], [200, 100, 50, 25])">Check 5c</button>
+        </div>
+        <div class="feedback" id="fb-q5c"></div>
+      </div>
+
+      <!-- 5d -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">5d</span> Start at <b>7000</b> and <b>divide by 10</b> each time (drop one zero!):</div>
+        <div class="input-line">
+          <input type="number" id="q5d_1" value="7000">
+          <input type="number" id="q5d_2" placeholder="2nd">
+          <input type="number" id="q5d_3" placeholder="3rd">
+          <input type="number" id="q5d_4" placeholder="4th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q5d', ['q5d_1','q5d_2','q5d_3','q5d_4'], [7000, 700, 70, 7])">Check 5d</button>
+        </div>
+        <div class="feedback" id="fb-q5d"></div>
+      </div>
+
+      <!-- 5e -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">5e</span> Start at <b>1</b> and <b>multiply by −2</b> each time (sign flips every step!):</div>
+        <div class="number-line-tip">
+          🔄 <b>Sign Flip Rule:</b> Positive × (−2) = <b>Negative</b>, and Negative × (−2) = <b>Positive</b>!
+        </div>
+        <div class="input-line">
+          <input type="number" id="q5e_1" value="1">
+          <input type="number" id="q5e_2" placeholder="2nd">
+          <input type="number" id="q5e_3" placeholder="3rd">
+          <input type="number" id="q5e_4" placeholder="4th">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q5e', ['q5e_1','q5e_2','q5e_3','q5e_4'], [1, -2, 4, -8])">Check 5e</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q5e')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q5e">1 × (−2) = <b>−2</b>. Then (−2) × (−2) = <b>+4</b>. Then 4 × (−2) = <b>−8</b>!</div>
+        <div class="feedback" id="fb-q5e"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💪 Question 6: Kiri's Arm Exercise (Word Problem)</h2>
+      <p>Kiri is recovering from an injury to her arm. The doctor says she must exercise for <b>3 minutes on Monday</b>, and the exercise time must be <b>doubled each day until Friday</b>.</p>
+
+      <!-- 6a -->
+      <div class="task-row" style="margin-top:14px;">
+        <div class="task-prompt"><span class="badge-letter">6a</span> List the exercise times (in minutes) for Kiri for the five days:</div>
+        <div class="input-line">
+          <div style="text-align:center;"><small>Mon</small><br><input type="number" id="q6a_1" value="3"></div>
+          <div style="text-align:center;"><small>Tue</small><br><input type="number" id="q6a_2" placeholder="?"></div>
+          <div style="text-align:center;"><small>Wed</small><br><input type="number" id="q6a_3" placeholder="?"></div>
+          <div style="text-align:center;"><small>Thu</small><br><input type="number" id="q6a_4" placeholder="?"></div>
+          <div style="text-align:center;"><small>Fri</small><br><input type="number" id="q6a_5" placeholder="?"></div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q6a', ['q6a_1','q6a_2','q6a_3','q6a_4','q6a_5'], [3, 6, 12, 24, 48])">Check 6a</button>
+        </div>
+        <div class="feedback" id="fb-q6a"></div>
+      </div>
+
+      <!-- 6b -->
+      <div class="task-row">
+        <div class="task-prompt"><span class="badge-letter">6b</span> Find the <b>total</b> exercise time for all five days (add Monday + Tuesday + Wednesday + Thursday + Friday):</div>
+        <div class="input-line">
+          <span>Total =</span>
+          <input type="number" id="q6b_1" placeholder="?">
+          <span>minutes</span>
+          <button class="btn btn-check" onclick="checkInputs('q6b', ['q6b_1'], [93])">Check 6b</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q6b')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q6b">Add them up: 3 + 6 + 12 + 24 + 48. Tip: 12 + 48 = 60, and 6 + 24 = 30, plus 3 = <b>93</b>!</div>
+        <div class="feedback" id="fb-q6b"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(3)">← Previous</button>
+      <div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const solvedTasks = new Set();
+  const totalTasks = 23;
+
+  function addStar(taskId) {
+    if (!solvedTasks.has(taskId)) {
+      solvedTasks.add(taskId);
+      const count = solvedTasks.size;
+      const pct = Math.round((count / totalTasks) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('scoreBadge').textContent = `Stars Earned: ${count} / ${totalTasks} ⭐`;
+    }
+  }
+
+  function showTab(index) {
+    document.querySelectorAll('.section').forEach((sec, i) => {
+      sec.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleBox(id) {
+    document.getElementById(id).classList.toggle('show');
+  }
+
+  function showFeedback(id, isOk, msg) {
+    const fb = document.getElementById('fb-' + id);
+    fb.textContent = msg;
+    fb.className = 'feedback show ' + (isOk ? 'ok' : 'err');
+  }
+
+  function checkChoice(taskId, btn, isCorrect) {
+    btn.parentElement.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+    if (isCorrect) {
+      btn.classList.add('correct');
+      showFeedback(taskId, true, '🎉 Correct! "Decrease by 3" means subtract 3 (−3). (+1 ⭐)');
+      addStar(taskId);
+    } else {
+      btn.classList.add('wrong');
+      showFeedback(taskId, false, '🤔 Not quite — "decrease" means going down (subtracting). Try again!');
+    }
+  }
+
+  function checkInputs(taskId, inputIds, expected) {
+    let allCorrect = true;
+    inputIds.forEach((id, idx) => {
+      const inp = document.getElementById(id);
+      const val = Number(inp.value);
+      if (inp.value !== '' && val === expected[idx]) {
+        inp.classList.remove('invalid');
+        inp.classList.add('valid');
+      } else {
+        inp.classList.remove('valid');
+        inp.classList.add('invalid');
+        allCorrect = false;
+      }
+    });
+
+    if (allCorrect) {
+      showFeedback(taskId, true, '🌟 Awesome! All answers are correct! (+1 ⭐)');
+      addStar(taskId);
+    } else {
+      showFeedback(taskId, false, '🧐 Check the red box(es) and try again — click Hint if you need help!');
+    }
+  }
+
+  function pickRussell(btn, num) {
+    document.querySelectorAll('.russell-btn').forEach(b => {
+      b.classList.remove('wrong-pick');
+    });
+    if (num === 46) {
+      btn.classList.add('found-bug');
+      showFeedback('r1', true, '🕵️ Bingo! 46 is the incorrect number! Now complete Step 2 below.');
+      document.getElementById('russellFixBox').style.display = 'block';
+    } else {
+      btn.classList.add('wrong-pick');
+      showFeedback('r1', false, `That number (${num}) actually follows the −7 rule! Keep checking from left to right.`);
+    }
+  }
+</script>
+</body>
+</html>
