@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D-тренажёр: Фигуры вращения (ЦЭ / ЦТ по математике)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #0f172a;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    padding: 12px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-btn {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  header h1 { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .badge {
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .workspace {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .canvas-wrap {
+    flex: 1 1 520px;
+    min-height: 360px;
+    position: relative;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 85%);
+    touch-action: none;
+    cursor: grab;
+  }
+  .canvas-wrap:active { cursor: grabbing; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .hint {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.8);
+    padding: 4px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .controls {
+    flex: 1 1 360px;
+    max-width: 460px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  @media (max-width: 880px) {
+    .controls { max-width: 100%; border-left: none; border-top: 1px solid var(--border); }
+    .canvas-wrap { height: 340px; flex: none; width: 100%; }
+  }
+  .section-title {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  button.fig-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  button.fig-btn:hover { border-color: var(--accent); }
+  button.fig-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .trap-box {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .trap-box strong { color: #fda4af; display: block; margin-bottom: 2px; }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .metric-label { font-size: 11px; color: var(--muted); }
+  .metric-val { font-size: 13.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .quiz-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .quiz-q { font-size: 13px; line-height: 1.45; margin-bottom: 8px; }
+  .quiz-row { display: flex; gap: 6px; }
+  .quiz-input {
+    flex: 1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  .quiz-btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .quiz-btn.next {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .quiz-fb {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  footer {
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    background: #0b1120;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <a class="back-btn" href="index.html">← Каталог</a>
+    <h1>Фигуры вращения в 3D: от плоского контура к телу</h1>
+  </div>
+  <span class="badge">ЦЭ / ЦТ • Стереометрия (Часть B)</span>
+</header>
+
+<div class="workspace">
+  <div class="canvas-wrap" id="canvasWrap">
+    <canvas id="scene"></canvas>
+    <div class="hint">Крутите 3D-модель пальцем или мышкой • Колёсико — масштаб</div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="section-title">1. Выберите тело вращения</div>
+      <div class="btn-grid">
+        <button class="fig-btn active" data-fig="rect">Прямоугольник → Цилиндр</button>
+        <button class="fig-btn" data-fig="rtri">Прямоуг. △ → Конус</button>
+        <button class="fig-btn" data-fig="trap">Прямоуг. трапеция</button>
+        <button class="fig-btn" data-fig="rhomb">Ромб вокруг диагонали</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">2. Угол развёртки вращения и размеры</div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Угол поворота контура (φ)</span>
+          <strong id="valPhi">300°</strong>
+        </div>
+        <input type="range" id="sliderPhi" min="0" max="360" step="10" value="300">
+      </div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span id="lblP1">Радиус R (меньшая сторона)</span>
+          <strong id="valP1">3</strong>
+        </div>
+        <input type="range" id="sliderP1" min="2" max="8" step="1" value="3">
+      </div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span id="lblP2">Высота H (ось вращения)</span>
+          <strong id="valP2">5</strong>
+        </div>
+        <input type="range" id="sliderP2" min="3" max="10" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="trap-box" id="trapBox"></div>
+
+    <div>
+      <div class="section-title">3. Формулы и расчёт (в долях π)</div>
+      <div class="metrics" id="metricsGrid"></div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="section-title">4. Мини-тренажёр части B (проверка)</div>
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-row">
+        <input type="number" class="quiz-input" id="quizAns" placeholder="Введите число...">
+        <button class="quiz-btn" id="btnCheck">Проверить</button>
+        <button class="quiz-btn next" id="btnNext">Далее</button>
+      </div>
+      <div class="quiz-fb" id="quizFb"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Telegram: <a href="https://t.me/math_ct_ce" target="_blank">@math_ct_ce</a> • Разборы задач ЦЭ/ЦТ и тренажёры | © Татьяна Олеговна Новицкая
+</footer>
+
+<script>
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('canvasWrap');
+
+let fig = 'rect';
+let phi = 300;
+let p1 = 3; // R or r_top
+let p2 = 5; // H or R_bot
+let yaw = -0.55, pitch = 0.38, zoom = 28;
+let dragging = false, lastX = 0, lastY = 0;
+
+const tasks = [
+  {
+    q: "Прямоугольник со сторонами 3 и 5 вращают вокруг БОЛЬШЕЙ стороны. Найдите V / π полученного цилиндра.",
+    ans: 45,
+    hint: "Ось вращения — большая сторона (H = 5), значит радиус R = 3. V = π·R²·H = π·9·5 = 45π."
+  },
+  {
+    q: "Прямоугольный треугольник с катетами 6 и 8 вращают вокруг МЕНЬШЕГО катета. Найдите S_бок / π полученного конуса.",
+    ans: 80,
+    hint: "Ось — меньший катет (H = 6), радиус R = 8, образующая l = √(6² + 8²) = 10. S_бок = π·R·l = π·8·10 = 80π."
+  },
+  {
+    q: "Прямоугольную трапецию с основаниями 2 и 5 и высотой 4 вращают вокруг МЕНЬШЕЙ боковой стороны (перпендикулярной основаниям). Найдите V / π усечённого конуса.",
+    ans: 52,
+    hint: "V = (1/3)·π·H·(R² + R·r + r²) = (1/3)·π·4·(25 + 10 + 4) = (4/3)·39π = 52π."
+  },
+  {
+    q: "Ромб со стороной 5 и меньшей диагональю 6 вращают вокруг БОЛЬШЕЙ диагонали. Найдите S_полн / π полученного тела.",
+    ans: 30,
+    hint: "Получаются два равных конуса с образующей l = 5 и радиусом R = 6/2 = 3. S = 2·π·R·l = 2·π·3·5 = 30π."
+  }
+];
+let curTask = 0;
+
+function renderTask() {
+  document.getElementById('quizQ').textContent = tasks[curTask].q;
+  document.getElementById('quizAns').value = '';
+  document.getElementById('quizFb').textContent = '';
+}
+
+document.getElementById('btnCheck').addEventListener('click', () => {
+  const val = Number(document.getElementById('quizAns').value);
+  const fb = document.getElementById('quizFb');
+  if (!document.getElementById('quizAns').value) {
+    fb.style.color = '#f59e0b';
+    fb.textContent = 'Введите числовой ответ.';
+    return;
+  }
+  if (val === tasks[curTask].ans) {
+    fb.style.color = '#10b981';
+    fb.textContent = '✅ Верно! ' + tasks[curTask].hint;
+  } else {
+    fb.style.color = '#fda4af';
+    fb.textContent = '❌ Неверно. Подсказка: ' + tasks[curTask].hint;
+  }
+});
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  curTask = (curTask + 1) % tasks.length;
+  renderTask();
+});
+
+function resize() {
+  const rect = wrap.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function project(x, y, z) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const rect = wrap.getBoundingClientRect();
+  const scale = zoom * (Math.min(rect.width, rect.height) / 360);
+  return {
+    x: rect.width / 2 + x1 * scale,
+    y: rect.height / 2 + 10 - y2 * scale
+  };
+}
+
+function getProfile() {
+  // Returns array of [r, y] points from bottom to top on axis r=0
+  if (fig === 'rect') {
+    const R = p1, H = p2;
+    return [[0, -H/2], [R, -H/2], [R, H/2], [0, H/2]];
+  }
+  if (fig === 'rtri') {
+    const R = p1, H = p2;
+    return [[0, -H/2], [R, -H/2], [0, H/2]];
+  }
+  if (fig === 'trap') {
+    const rTop = p1, RBot = p2, H = 4;
+    return [[0, -H/2], [RBot, -H/2], [rTop, H/2], [0, H/2]];
+  }
+  if (fig === 'rhomb') {
+    const R = p1, halfD = p2 / 2;
+    return [[0, -halfD], [R, 0], [0, halfD]];
+  }
+}
+
+function draw() {
+  const rect = wrap.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  const prof = getProfile();
+  const maxAngle = (phi * Math.PI) / 180;
+  const steps = Math.max(1, Math.round(phi / 10));
+
+  // Axis of rotation
+  const axBot = project(0, -6.2, 0);
+  const axTop = project(0, 6.2, 0);
+  ctx.save();
+  ctx.beginPath();
+  ctx.setLineDash([6, 5]);
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.moveTo(axBot.x, axBot.y);
+  ctx.lineTo(axTop.x, axTop.y);
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw swept surface quads
+  if (phi > 0) {
+    for (let s = 0; s < steps; s++) {
+      const a1 = (s / steps) * maxAngle;
+      const a2 = ((s + 1) / steps) * maxAngle;
+      for (let i = 0; i < prof.length - 1; i++) {
+        const [r1, y1] = prof[i];
+        const [r2, y2] = prof[i + 1];
+        if (r1 === 0 && r2 === 0) continue;
+        const q1 = project(r1 * Math.cos(a1), y1, r1 * Math.sin(a1));
+        const q2 = project(r2 * Math.cos(a1), y2, r2 * Math.sin(a1));
+        const q3 = project(r2 * Math.cos(a2), y2, r2 * Math.sin(a2));
+        const q4 = project(r1 * Math.cos(a2), y1, r1 * Math.sin(a2));
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(q1.x, q1.y);
+        ctx.lineTo(q2.x, q2.y);
+        ctx.lineTo(q3.x, q3.y);
+        ctx.lineTo(q4.x, q4.y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // End plane at maxAngle
+    ctx.save();
+    ctx.beginPath();
+    prof.forEach(([r, y], idx) => {
+      const pt = project(r * Math.cos(maxAngle), y, r * Math.sin(maxAngle));
+      if (idx === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+    ctx.fill();
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Initial generating plane (angle = 0) highlighted in rose/amber
+  ctx.save();
+  ctx.beginPath();
+  prof.forEach(([r, y], idx) => {
+    const pt = project(r, y, 0);
+    if (idx === 0) ctx.moveTo(pt.x, pt.y);
+    else ctx.lineTo(pt.x, pt.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(244, 63, 94, 0.28)';
+  ctx.fill();
+  ctx.strokeStyle = '#f43f5e';
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function updateUI() {
+  document.getElementById('valPhi').textContent = phi + '°';
+  document.getElementById('valP1').textContent = p1;
+  document.getElementById('valP2').textContent = p2;
+
+  const trapBox = document.getElementById('trapBox');
+  const grid = document.getElementById('metricsGrid');
+
+  if (fig === 'rect') {
+    document.getElementById('lblP1').textContent = 'Радиус R (перпендикулярно оси)';
+    document.getElementById('lblP2').textContent = 'Высота H (ось вращения)';
+    const R = p1, H = p2;
+    trapBox.innerHTML = '<strong>Антиловушка РИКЗ (Цилиндр):</strong>Сторона, <b>вокруг которой</b> вращают прямоугольник — это <b>высота H</b>, а вторая сторона — <b>радиус R</b>. При смене оси объём меняется в R/H раз!';
+    grid.innerHTML = `
+      <div class="metric-card"><div class="metric-label">V цилиндра (πR²H)</div><div class="metric-val">${R*R*H}π</div></div>
+      <div class="metric-card"><div class="metric-label">S бок. (2πRH)</div><div class="metric-val">${2*R*H}π</div></div>
+      <div class="metric-card"><div class="metric-label">S полн. (2πR(R+H))</div><div class="metric-val">${2*R*(R+H)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S осевого сеч. (2RH)</div><div class="metric-val">${2*R*H}</div></div>
+    `;
+  } else if (fig === 'rtri') {
+    document.getElementById('lblP1').textContent = 'Радиус R (второй катет)';
+    document.getElementById('lblP2').textContent = 'Высота H (катет-ось)';
+    const R = p1, H = p2, l = Math.hypot(R, H);
+    trapBox.innerHTML = '<strong>Антиловушка РИКЗ (Конус):</strong>Гипотенуза треугольника становится <b>образующей l</b>, а не высотой конуса! Высота H — это именно тот катет, вокруг которого идёт вращение.';
+    grid.innerHTML = `
+      <div class="metric-card"><div class="metric-label">Образующая l</div><div class="metric-val">${l.toFixed(2)}</div></div>
+      <div class="metric-card"><div class="metric-label">V конуса (⅓πR²H)</div><div class="metric-val">${((R*R*H)/3).toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S бок. (πRl)</div><div class="metric-val">${(R*l).toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S осевого сеч. (RH)</div><div class="metric-val">${R*H}</div></div>
+    `;
+  } else if (fig === 'trap') {
+    document.getElementById('lblP1').textContent = 'Верхнее основание r';
+    document.getElementById('lblP2').textContent = 'Нижнее основание R';
+    const r = Math.min(p1, p2), R = Math.max(p1, p2), H = 4;
+    const l = Math.hypot(R - r, H);
+    const vol = (H / 3) * (R*R + R*r + r*r);
+    trapBox.innerHTML = '<strong>Антиловушка РИКЗ (Усечённый конус):</strong>При вращении вокруг <b>меньшей</b> боковой стороны получается усечённый конус с высотой H = 4. А если вращать вокруг <b>большей</b> — цилиндр с вырезанным конусом!';
+    grid.innerHTML = `
+      <div class="metric-card"><div class="metric-label">Высота H / Обр. l</div><div class="metric-val">4 / ${l.toFixed(2)}</div></div>
+      <div class="metric-card"><div class="metric-label">V усеч. конуса</div><div class="metric-val">${vol.toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S бок. (π(R+r)l)</div><div class="metric-val">${((R+r)*l).toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S полн.</div><div class="metric-val">${((R+r)*l + R*R + r*r).toFixed(2)}π</div></div>
+    `;
+  } else if (fig === 'rhomb') {
+    document.getElementById('lblP1').textContent = 'Половина 1-й диагонали (R)';
+    document.getElementById('lblP2').textContent = 'Диагональ-ось (d₂ = 2H)';
+    const R = p1, d2 = p2, h = d2 / 2, l = Math.hypot(R, h);
+    trapBox.innerHTML = '<strong>Антиловушка РИКЗ (Два конуса):</strong>При вращении ромба вокруг диагонали образуются <b>два равных конуса</b> с общим основанием. В S_полн площадь общего круга πR² <b>не входит</b> — только 2·S_бок!';
+    grid.innerHTML = `
+      <div class="metric-card"><div class="metric-label">Сторона ромба l</div><div class="metric-val">${l.toFixed(2)}</div></div>
+      <div class="metric-card"><div class="metric-label">V тела (⅔πR²·h)</div><div class="metric-val">${((2/3)*R*R*h).toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">S поверхн. (2πRl)</div><div class="metric-val">${(2*R*l).toFixed(2)}π</div></div>
+      <div class="metric-card"><div class="metric-label">Радиус R (d₁/2)</div><div class="metric-val">${R}</div></div>
+    `;
+  }
+  draw();
+}
+
+document.querySelectorAll('.fig-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fig-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    fig = btn.dataset.fig;
+    updateUI();
+  });
+});
+
+document.getElementById('sliderPhi').addEventListener('input', e => { phi = +e.target.value; updateUI(); });
+document.getElementById('sliderP1').addEventListener('input', e => { p1 = +e.target.value; updateUI(); });
+document.getElementById('sliderP2').addEventListener('input', e => { p2 = +e.target.value; updateUI(); });
+
+wrap.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - lastY) * 0.01));
+  lastX = e.clientX;
+  lastY = e.clientY;
+  draw();
+});
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(15, Math.min(55, zoom - e.deltaY * 0.02));
+  draw();
+}, { passive: false });
+
+window.addEventListener('resize', resize);
+renderTask();
+updateUI();
+resize();
+</script>
+</body>
+</html>
