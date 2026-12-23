@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ЦЭ / ЦТ Стереометрия: Правильная четырёхугольная пирамида 3D</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    padding: 12px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  header span {
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .workspace {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+  .canvas-wrap {
+    flex: 1 1 520px;
+    min-height: 360px;
+    position: relative;
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 85%);
+    touch-action: none;
+    cursor: grab;
+  }
+  .canvas-wrap:active { cursor: grabbing; }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(15, 23, 42, 0.75);
+    padding: 4px 8px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .controls {
+    flex: 1 1 340px;
+    max-width: 440px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  @media (max-width: 860px) {
+    .controls { max-width: 100%; border-left: none; border-top: 1px solid var(--border); }
+    .canvas-wrap { height: 340px; flex: none; width: 100%; }
+  }
+  .section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  button.mode-btn {
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  button.mode-btn:hover { border-color: var(--accent); }
+  button.mode-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .trap-box {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.35);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .trap-box strong { color: #fda4af; display: block; margin-bottom: 3px; }
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .metric-card {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .metric-label { font-size: 11px; color: var(--muted); }
+  .metric-val { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Правильная 4-угольная пирамида SABCD</h1>
+  <span>Математика ЦЭ / ЦТ • Стереометрия</span>
+</header>
+
+<div class="workspace">
+  <div class="canvas-wrap" id="canvasWrap">
+    <canvas id="scene"></canvas>
+    <div class="hint">Вращайте мышкой или пальцем • Колёсико — масштаб</div>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="section-title">1. Выберите сечение / треугольник</div>
+      <div class="btn-group">
+        <button class="mode-btn active" data-mode="apotheme">Двугранный угол (△SOM)</button>
+        <button class="mode-btn" data-mode="edge">Наклон ребра (△SOA)</button>
+        <button class="mode-btn" data-mode="diag">Диаг. сечение (△SAC)</button>
+        <button class="mode-btn" data-mode="all">Все элементы сразу</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">2. Параметры пирамиды</div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Сторона основания (a = AB)</span>
+          <strong id="valA">6</strong>
+        </div>
+        <input type="range" id="sliderA" min="2" max="12" step="1" value="6">
+      </div>
+      <div class="slider-row">
+        <div class="slider-header">
+          <span>Высота пирамиды (h = SO)</span>
+          <strong id="valH">4</strong>
+        </div>
+        <input type="range" id="sliderH" min="2" max="12" step="1" value="4">
+      </div>
+    </div>
+
+    <div class="trap-box" id="theoryBox">
+      <strong>Антиловушка РИКЗ (Двугранный угол при основании):</strong>
+      Линейный угол двугранного угла при ребре BC — это <b>∠SMO</b> (где SM — апофема, OM = a/2), а <b>НЕ ∠SBO</b> (угол наклона бокового ребра)!
+    </div>
+
+    <div>
+      <div class="section-title">3. Расчётные значения</div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Апофема SM</div>
+          <div class="metric-val" id="mAp">5.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Боковое ребро SA</div>
+          <div class="metric-val" id="mEdge">5.83</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Двугр. угол ∠SMO</div>
+          <div class="metric-val" id="mAngM">53.1°</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Угол ребра ∠SAO</div>
+          <div class="metric-val" id="mAngA">43.3°</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">S бок. поверхности</div>
+          <div class="metric-val" id="mSlat">60.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Объём V</div>
+          <div class="metric-val" id="mVol">48.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('canvasWrap');
+
+let a = 6, h = 4;
+let mode = 'apotheme';
+let yaw = -0.58, pitch = 0.42, zoom = 28;
+let dragging = false, lastX = 0, lastY = 0;
+
+const theoryTexts = {
+  apotheme: '<strong>Двугранный угол при ребре основания (△SOM):</strong>Линейный угол двугранного угла при ребре BC — это <b>∠SMO</b>, где SM — апофема, а OM = a/2 (радиус вписанной в квадрат окружности).',
+  edge: '<strong>Угол наклона бокового ребра к основанию (△SOA):</strong>Проекция ребра SA на основание — половина диагонали квадрата <b>AO = (a√2)/2</b>. Угол между ребром и основанием — <b>∠SAO</b>.',
+  diag: '<strong>Диагональное сечение (△SAC):</strong>Равнобедренный треугольник со сторонами SA, SC и основанием AC = a√2. Высота SO делит его на два равных прямоугольных треугольника.',
+  all: '<strong>Сравните два ключевых треугольника:</strong>В <b>△SOM</b> катет OM = a/2 (для угла грани), а в <b>△SOA</b> катет OA = (a√2)/2 (для угла ребра). Не путайте их в задачах ЦТ!'
+};
+
+function resize() {
+  const rect = wrap.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function project(x, y, z) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = x * cy - z * sy;
+  const z1 = x * sy + z * cy;
+  const y2 = y * cp - z1 * sp;
+  const z2 = y * sp + z1 * cp;
+  const rect = wrap.getBoundingClientRect();
+  const scale = zoom * (Math.min(rect.width, rect.height) / 360);
+  return {
+    x: rect.width / 2 + x1 * scale,
+    y: rect.height / 2 + 25 - y2 * scale,
+    z: z2
+  };
+}
+
+function drawLine(p1, p2, color, width = 2, dash = []) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.moveTo(p1.x, p1.y);
+  ctx.lineTo(p2.x, p2.y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPoly(pts, fill, stroke = null) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawLabel(p, text, color = '#f8fafc', dx = 6, dy = -6) {
+  ctx.save();
+  ctx.font = 'bold 13px -apple-system, sans-serif';
+  ctx.fillStyle = color;
+  ctx.fillText(text, p.x + dx, p.y + dy);
+  ctx.restore();
+}
+
+function drawPoint(p, color = '#f8fafc', r = 3.5) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
+}
+
+function draw() {
+  const rect = wrap.getBoundingClientRect();
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  const half = a / 2;
+  const yBase = -h / 3;
+  const yTop = (2 * h) / 3;
+
+  const P = {
+    A: project(-half, yBase, half),
+    B: project(half, yBase, half),
+    C: project(half, yBase, -half),
+    D: project(-half, yBase, -half),
+    O: project(0, yBase, 0),
+    S: project(0, yTop, 0),
+    M: project(half, yBase, 0)
+  };
+
+  // Base fill
+  drawPoly([P.A, P.B, P.C, P.D], 'rgba(56, 189, 248, 0.08)');
+
+  // Highlighted triangles
+  if (mode === 'apotheme' || mode === 'all') {
+    drawPoly([P.S, P.O, P.M], 'rgba(244, 63, 94, 0.26)', '#f43f5e');
+    drawLine(P.O, P.M, '#f43f5e', 2.5);
+    drawLine(P.S, P.M, '#f43f5e', 2.8);
+  }
+  if (mode === 'edge' || mode === 'all') {
+    drawPoly([P.S, P.O, P.A], 'rgba(16, 185, 129, 0.25)', '#10b981');
+    drawLine(P.O, P.A, '#10b981', 2.5);
+    drawLine(P.S, P.A, '#10b981', 2.8);
+  }
+  if (mode === 'diag') {
+    drawPoly([P.S, P.A, P.C], 'rgba(245, 158, 11, 0.25)', '#f59e0b');
+    drawLine(P.A, P.C, '#f59e0b', 2.5);
+  }
+
+  // Edges of pyramid
+  const edges = [
+    [P.A, P.B], [P.B, P.C], [P.C, P.D], [P.D, P.A],
+    [P.S, P.A], [P.S, P.B], [P.S, P.C], [P.S, P.D]
+  ];
+  edges.forEach(([p1, p2]) => drawLine(p1, p2, 'rgba(226, 232, 240, 0.75)', 1.8));
+
+  // Height SO
+  drawLine(P.S, P.O, '#38bdf8', 2.5, [5, 4]);
+
+  // Points and labels
+  drawPoint(P.A); drawLabel(P.A, 'A', '#f8fafc', -16, 14);
+  drawPoint(P.B); drawLabel(P.B, 'B', '#f8fafc', 6, 14);
+  drawPoint(P.C); drawLabel(P.C, 'C', '#f8fafc', 6, -6);
+  drawPoint(P.D); drawLabel(P.D, 'D', '#f8fafc', -16, -6);
+  drawPoint(P.O, '#38bdf8'); drawLabel(P.O, 'O', '#38bdf8', -14, 14);
+  drawPoint(P.S, '#38bdf8'); drawLabel(P.S, 'S', '#38bdf8', 6, -8);
+
+  if (mode === 'apotheme' || mode === 'all') {
+    drawPoint(P.M, '#f43f5e');
+    drawLabel(P.M, 'M', '#fda4af', 8, 6);
+  }
+}
+
+function updateStats() {
+  const half = a / 2;
+  const ap = Math.hypot(h, half);
+  const ao = (a * Math.SQRT2) / 2;
+  const edge = Math.hypot(h, ao);
+  const angM = Math.atan2(h, half) * (180 / Math.PI);
+  const angA = Math.atan2(h, ao) * (180 / Math.PI);
+  const slat = 0.5 * (4 * a) * ap;
+  const vol = (1 / 3) * a * a * h;
+
+  document.getElementById('valA').textContent = a;
+  document.getElementById('valH').textContent = h;
+  document.getElementById('mAp').textContent = ap.toFixed(2);
+  document.getElementById('mEdge').textContent = edge.toFixed(2);
+  document.getElementById('mAngM').textContent = angM.toFixed(1) + '°';
+  document.getElementById('mAngA').textContent = angA.toFixed(1) + '°';
+  document.getElementById('mSlat').textContent = slat.toFixed(2);
+  document.getElementById('mVol').textContent = vol.toFixed(2);
+  document.getElementById('theoryBox').innerHTML = theoryTexts[mode];
+  draw();
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mode = btn.dataset.mode;
+    updateStats();
+  });
+});
+
+document.getElementById('sliderA').addEventListener('input', e => { a = +e.target.value; updateStats(); });
+document.getElementById('sliderH').addEventListener('input', e => { h = +e.target.value; updateStats(); });
+
+wrap.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  yaw += (e.clientX - lastX) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, pitch + (e.clientY - lastY) * 0.01));
+  lastX = e.clientX;
+  lastY = e.clientY;
+  draw();
+});
+wrap.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(14, Math.min(55, zoom - e.deltaY * 0.02));
+  draw();
+}, { passive: false });
+
+window.addEventListener('resize', resize);
+updateStats();
+resize();
+</script>
+</body>
+</html>
