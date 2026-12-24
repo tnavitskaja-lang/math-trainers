@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр ЦЭ/ЦТ: Арифметическая и геометрическая прогрессии</title>
+<style>
+  :root {
+    --navy: #0f2c59;
+    --navy-light: #1e3a8a;
+    --teal: #0d9488;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --card: #ffffff;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #ccfbf1 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px 12px 36px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, var(--teal) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px -5px rgba(15, 44, 89, 0.2);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-card h1 {
+    font-size: 1.48rem;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .header-sub {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    margin-bottom: 16px;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-pill {
+    background: var(--blue-bg);
+    color: var(--navy);
+    border: 1px solid var(--blue-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .score-pill {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border: 1px solid var(--teal-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-light), var(--teal));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .q-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .q-dot.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+  .q-dot.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .q-dot.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .task-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .tag-a {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .tag-b {
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .tag-trap {
+    background: #fee2e2;
+    color: #b91c1c;
+    margin-left: 6px;
+  }
+
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy-light);
+    background: #f8fafc;
+  }
+  .opt-btn.selected {
+    border-color: var(--navy-light);
+    background: var(--blue-bg);
+  }
+  .opt-btn.correct-ans {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .opt-btn.wrong-ans {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+  }
+
+  .input-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ans-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+  }
+  .ans-input:focus {
+    border-color: var(--navy-light);
+  }
+  .ans-input.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 700;
+  }
+  .ans-input.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--navy-light);
+  }
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-teal:hover {
+    background: #0f766e;
+  }
+  .btn-hint {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid #fcd34d;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .hint-box {
+    background: var(--amber-bg);
+    border-left: 4px solid #f59e0b;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    color: #78350f;
+  }
+
+  .solution-box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    border: 1.5px solid;
+  }
+  .solution-box.ok {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .solution-box.err {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+  .sol-status {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .solution-box.ok .sol-status { color: var(--green); }
+  .solution-box.err .sol-status { color: var(--red); }
+
+  .sol-steps {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .trap-note {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fffbeb;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #991b1b;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .result-box {
+    text-align: center;
+    padding: 12px 0;
+  }
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .footer-brand {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 18px;
+    padding: 10px;
+  }
+  .footer-brand a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hidden { display: none !important; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-card">
+    <div class="badge-row">
+      <span class="badge">ЦЭ / ЦТ • Математика</span>
+      <span class="badge">Часть А + Часть В</span>
+      <span class="badge">Пошаговые разборы</span>
+    </div>
+    <h1>Тренажёр: Арифметическая и геометрическая прогрессии</h1>
+    <div class="header-sub">12 экзаменационных задач с подсказками и разбором антиловушек РИКЗ</div>
+  </div>
+
+  <div id="quizCard" class="card">
+    <div class="top-bar">
+      <span class="step-pill" id="stepLabel">Задача 1 из 12</span>
+      <span class="score-pill" id="scoreLabel">Верно: 0 из 12</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="q-dots" id="dotsContainer"></div>
+
+    <div id="tagsContainer"></div>
+    <div class="q-text" id="questionText"></div>
+
+    <div id="optionsContainer" class="options-list hidden"></div>
+
+    <div id="inputContainer" class="input-box hidden">
+      <input type="text" id="textAnswer" class="ans-input" placeholder="Введите целое число (например: -12 или 24)" autocomplete="off">
+      <button class="btn btn-teal" id="checkTextBtn" onclick="checkTextAnswer()">Проверить</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <button class="btn btn-hint" id="hintBtn" onclick="toggleHint()">💡 Подсказка</button>
+    </div>
+
+    <div id="hintBox" class="hint-box hidden" style="margin-top: 12px;"></div>
+    <div id="solutionBox" class="solution-box hidden"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="prevBtn" onclick="goStep(-1)">← Предыдущая</button>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-primary" id="nextBtn" onclick="goStep(1)">Следующая →</button>
+        <button class="btn btn-teal hidden" id="finishBtn" onclick="showSummary()">Итоги тренажёра</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="summaryCard" class="card hidden">
+    <div class="result-box">
+      <div class="badge" style="background: var(--blue-bg); color: var(--navy); display: inline-block;">Тренировка завершена!</div>
+      <div class="score-big" id="finalScore">0 / 12</div>
+      <p id="finalComment" style="font-size: 1.05rem; color: var(--muted); max-width: 520px; margin: 0 auto 20px;"></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <button class="btn btn-primary" onclick="restartTrainer()">Пройти заново</button>
+        <button class="btn btn-secondary" onclick="backToTasks()">Вернуться к разборам задач</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-brand">
+    Telegram: <a href="https://t.me/math_ct_ce" target="_blank">@math_ct_ce</a> • Разборы задач ЦЭ/ЦТ и тренажёры &nbsp;|&nbsp; © Новицкая Татьяна Олеговна
+  </div>
+
+</div>
+
+<script>
+const TASKS = [
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: false,
+    q: "В арифметической прогрессии (a<sub>n</sub>) первый член a<sub>1</sub> = −8, разность d = 3,5. Найдите седьмой член этой прогрессии.",
+    options: ["13", "16,5", "−29", "14,5"],
+    correct: 0,
+    hint: "Используйте формулу n-го члена арифметической прогрессии: a<sub>n</sub> = a<sub>1</sub> + d·(n − 1) при n = 7.",
+    steps: "1) Запишем формулу 7-го члена: a<sub>7</sub> = a<sub>1</sub> + 6d.<br>2) Подставим значения: a<sub>7</sub> = −8 + 6 · 3,5 = −8 + 21 = <strong>13</strong>."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Числа x − 2; 2x; 6x + 3 являются последовательными членами геометрической прогрессии. Найдите сумму всех возможных значений x.",
+    options: ["4,5", "−4,5", "3", "6"],
+    correct: 0,
+    hint: "Примените характеристическое свойство геометрической прогрессии: b<sub>2</sub><sup>2</sup> = b<sub>1</sub> · b<sub>3</sub>, и вспомните теорему Виета.",
+    steps: "1) По свойству геометрической прогрессии: (2x)<sup>2</sup> = (x − 2)(6x + 3).<br>2) Раскроем скобки: 4x<sup>2</sup> = 6x<sup>2</sup> + 3x − 12x − 6 ⇒ 2x<sup>2</sup> − 9x − 6 = 0.<br>3) Дискриминант D = 81 + 48 = 129 &gt; 0 (уравнение имеет два различных корня, ни один не обнуляет члены прогрессии).<br>4) По теореме Виета сумма корней x<sub>1</sub> + x<sub>2</sub> = 9 / 2 = <strong>4,5</strong>.",
+    trapNote: "Ловушка РИКЗ: не пытайтесь угадывать только один корень и не отбрасывайте отрицательный x — в условии нет ограничения на знак членов прогрессии!"
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Найдите сумму членов арифметической прогрессии с 5-го по 16-й включительно, если a<sub>5</sub> = 7, а a<sub>16</sub> = 29.",
+    options: ["216", "198", "234", "180"],
+    correct: 0,
+    hint: "Будьте внимательны при подсчёте количества слагаемых с 5-го по 16-й номер включительно!",
+    steps: "1) Считаем точное количество слагаемых: n = 16 − 5 + 1 = 12.<br>2) Применяем формулу суммы: S<sub>5..16</sub> = ((a<sub>5</sub> + a<sub>16</sub>) / 2) · 12 = ((7 + 29) / 2) · 12 = 18 · 12 = <strong>216</strong>.",
+    trapNote: "Ловушка РИКЗ: самая частая ошибка — вычесть 16 − 5 = 11 вместо 16 − 5 + 1 = 12."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: false,
+    q: "В геометрической прогрессии (b<sub>n</sub>) известно, что b<sub>3</sub> = 12, а b<sub>6</sub> = 96. Найдите знаменатель q этой прогрессии.",
+    options: ["2", "−2", "4", "8"],
+    correct: 0,
+    hint: "Используйте формулу связи двух членов прогрессии: b<sub>6</sub> = b<sub>3</sub> · q<sup>6−3</sup>.",
+    steps: "1) Выразим b<sub>6</sub> через b<sub>3</sub>: b<sub>6</sub> = b<sub>3</sub> · q<sup>3</sup>.<br>2) Подставим числа: 96 = 12 · q<sup>3</sup> ⇒ q<sup>3</sup> = 96 / 12 = 8 ⇒ <strong>q = 2</strong>."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "В геометрической прогрессии (b<sub>n</sub>) известно, что b<sub>2</sub> = 4, b<sub>4</sub> = 36. Укажите все возможные значения третьего члена b<sub>3</sub>.",
+    options: ["12 и −12", "только 12", "только −12", "20"],
+    correct: 0,
+    hint: "По свойству b<sub>3</sub><sup>2</sup> = b<sub>2</sub> · b<sub>4</sub>. Подумайте, сказано ли в условии, что члены прогрессии положительны.",
+    steps: "1) По характеристическому свойству: b<sub>3</sub><sup>2</sup> = b<sub>2</sub> · b<sub>4</sub> = 4 · 36 = 144.<br>2) Извлекаем корень: b<sub>3</sub> = ±12 (при q = 3 получаем b<sub>3</sub> = 12, при q = −3 получаем b<sub>3</sub> = −12).<br>3) В условии нет запрета на отрицательные члены, поэтому подходят оба значения: <strong>12 и −12</strong>.",
+    trapNote: "Ловушка РИКЗ: если в задаче НЕ написано «прогрессия с положительными членами» или «возрастающая», квадратное уравнение даёт два знака (+ и −)."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: false,
+    q: "Найдите сумму бесконечно убывающей геометрической прогрессии: 18; −6; 2; ...",
+    options: ["13,5", "27", "12", "9"],
+    correct: 0,
+    hint: "Найдите знаменатель q = b<sub>2</sub> / b<sub>1</sub>, проверьте условие |q| < 1 и примените формулу S = b<sub>1</sub> / (1 − q).",
+    steps: "1) Найдём знаменатель: q = −6 / 18 = −1/3. Условие |q| = 1/3 &lt; 1 выполнено.<br>2) Вычислим сумму: S = b<sub>1</sub> / (1 − q) = 18 / (1 − (−1/3)) = 18 / (4/3) = (18 · 3) / 4 = 54 / 4 = <strong>13,5</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Найдите сумму всех положительных членов арифметической прогрессии: 24,5; 22,7; ...",
+    answers: ["179,2", "179.2"],
+    hint: "Найдите разность d, решите неравенство a<sub>n</sub> > 0, чтобы определить номер последнего положительного члена, и найдите S<sub>n</sub>.",
+    steps: "1) Определим разность: d = 22,7 − 24,5 = −1,8.<br>2) Найдём номера положительных членов: 24,5 − 1,8(n − 1) &gt; 0 ⇒ 26,3 − 1,8n &gt; 0 ⇒ n &lt; 263 / 18 ≈ 14,61.<br>3) Последний положительный член имеет номер n = 14: a<sub>14</sub> = 24,5 − 1,8 · 13 = 24,5 − 23,4 = 1,1.<br>4) Найдём сумму: S<sub>14</sub> = ((24,5 + 1,1) / 2) · 14 = 12,8 · 14 = <strong>179,2</strong>.",
+    trapNote: "Ловушка РИКЗ: из неравенства n < 14,61 наибольшее целое решение n = 14 (не округляйте в большую сторону до 15, так как a<sub>15</sub> = −0,7 < 0!)."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: false,
+    q: "В арифметической прогрессии (a<sub>n</sub>) известно, что a<sub>4</sub> + a<sub>11</sub> = 28. Найдите сумму первых четырнадцати членов этой прогрессии.",
+    answers: ["196"],
+    hint: "Обратите внимание на сумму индексов: 4 + 11 = 15 и 1 + 14 = 15! Используйте свойство a<sub>1</sub> + a<sub>14</sub> = a<sub>4</sub> + a<sub>11</sub>.",
+    steps: "1) В арифметической прогрессии, если k + m = p + t, то a<sub>k</sub> + a<sub>m</sub> = a<sub>p</sub> + a<sub>t</sub>.<br>2) Так как 1 + 14 = 4 + 11 = 15, получаем a<sub>1</sub> + a<sub>14</sub> = a<sub>4</sub> + a<sub>11</sub> = 28.<br>3) Подставим в формулу суммы: S<sub>14</sub> = ((a<sub>1</sub> + a<sub>14</sub>) / 2) · 14 = (28 / 2) · 14 = 14 · 14 = <strong>196</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Сумма первых n членов некоторой арифметической прогрессии вычисляется по формуле S<sub>n</sub> = 3n<sup>2</sup> − 5n. Найдите 10-й член этой прогрессии.",
+    answers: ["52"],
+    hint: "Используйте прямую связь между n-м членом и суммой: a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub> при n = 10.",
+    steps: "1) Найдём сумму первых 10 членов: S<sub>10</sub> = 3 · 10<sup>2</sup> − 5 · 10 = 300 − 50 = 250.<br>2) Найдём сумму первых 9 членов: S<sub>9</sub> = 3 · 9<sup>2</sup> − 5 · 9 = 243 − 45 = 198.<br>3) Вычислим 10-й член: a<sub>10</sub> = S<sub>10</sub> − S<sub>9</sub> = 250 − 198 = <strong>52</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Между числами 3 и 192 вставили пять чисел так, что они вместе с данными числами образовали геометрическую прогрессию с положительными членами. Найдите четвёртый член этой прогрессии.",
+    answers: ["24"],
+    hint: "Если вставили 5 чисел, то всего членов стало 5 + 2 = 7. Значит, b<sub>1</sub> = 3, а b<sub>7</sub> = 192.",
+    steps: "1) Всего в прогрессии 5 + 2 = 7 членов: b<sub>1</sub> = 3, b<sub>7</sub> = 192.<br>2) По формуле n-го члена: b<sub>7</sub> = b<sub>1</sub> · q<sup>6</sup> ⇒ 192 = 3 · q<sup>6</sup> ⇒ q<sup>6</sup> = 64.<br>3) Так как члены положительны, q &gt; 0 ⇒ q = 2.<br>4) Находим 4-й член: b<sub>4</sub> = b<sub>1</sub> · q<sup>3</sup> = 3 · 8 = <strong>24</strong>.",
+    trapNote: "Ловушка РИКЗ: не берите b<sub>5</sub> = 192! Между крайними числами 5 чисел, поэтому последнее число имеет номер 5 + 2 = 7."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: false,
+    q: "Найдите сумму всех двузначных натуральных чисел, которые при делении на 4 дают в остатке 3.",
+    answers: ["1188"],
+    hint: "Выпишите первое и последнее двузначные числа вида 4k + 3 (это 11 и 99), найдите их количество с шагом d = 4 и вычислите сумму.",
+    steps: "1) Двузначные числа вида 4k + 3 образуют арифметическую прогрессию с шагом d = 4.<br>2) Наименьшее двузначное число: a<sub>1</sub> = 11 (11 = 4·2 + 3). Наибольшее двузначное: a<sub>n</sub> = 99 (99 = 4·24 + 3).<br>3) Найдём количество таких чисел: 99 = 11 + 4(n − 1) ⇒ 4(n − 1) = 88 ⇒ n − 1 = 22 ⇒ n = 23.<br>4) Вычислим сумму: S<sub>23</sub> = ((11 + 99) / 2) · 23 = 55 · 23 = <strong>1265</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Сумма бесконечно убывающей геометрической прогрессии равна 16, а её второй член равен 4. Найдите первый член этой прогрессии.",
+    answers: ["8"],
+    hint: "Составьте систему из двух уравнений: b<sub>1</sub> / (1 − q) = 16 и b<sub>1</sub> · q = 4. Проверьте условие |q| < 1.",
+    steps: "1) Из формулы суммы выразим b<sub>1</sub>: b<sub>1</sub> = 16(1 − q).<br>2) Подставим во второе условие b<sub>1</sub> · q = 4: 16q(1 − q) = 4 ⇒ 4q(1 − q) = 1 ⇒ 4q<sup>2</sup> − 4q + 1 = 0.<br>3) Свернём по формуле квадрата разности: (2q − 1)<sup>2</sup> = 0 ⇒ q = 0,5 (условие |0,5| &lt; 1 выполнено).<br>4) Найдём первый член: b<sub>1</sub> = 4 / 0,5 = <strong>8</strong>."
+  }
+];
+
+// Fix task 11 answer dynamically to 1265
+TASKS[10].answers = ["1265"];
+
+const LETTERS = ["А", "Б", "В", "Г"];
+let currentStep = 0;
+let userState = TASKS.map(() => ({ answered: false, correct: false, userChoice: null, userText: "", hintOpen: false }));
+
+function renderDots() {
+  const cont = document.getElementById("dotsContainer");
+  cont.innerHTML = "";
+  TASKS.forEach((_, idx) => {
+    const st = userState[idx];
+    const btn = document.createElement("button");
+    btn.className = "q-dot" + (idx === currentStep ? " active" : "") + (st.answered ? (st.correct ? " ok" : " err") : "");
+    btn.textContent = idx + 1;
+    btn.onclick = () => { currentStep = idx; renderTask(); };
+    cont.appendChild(btn);
+  });
+}
+
+function updateTopBar() {
+  const total = TASKS.length;
+  const correctCount = userState.filter(s => s.correct).length;
+  const answeredCount = userState.filter(s => s.answered).length;
+  document.getElementById("stepLabel").textContent = `Задача ${currentStep + 1} из ${total}`;
+  document.getElementById("scoreLabel").textContent = `Верно: ${correctCount} из ${total}`;
+  document.getElementById("progressFill").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+}
+
+function renderTask() {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  renderDots();
+  updateTopBar();
+
+  const tagsEl = document.getElementById("tagsContainer");
+  tagsEl.innerHTML = `<span class="task-tag ${t.part === 'Часть А' ? 'tag-a' : 'tag-b'}">${t.part}</span>` +
+    (t.trap ? `<span class="task-tag tag-trap">⚠️ Антиловушка РИКЗ</span>` : "");
+
+  document.getElementById("questionText").innerHTML = t.q;
+
+  const optCont = document.getElementById("optionsContainer");
+  const inpCont = document.getElementById("inputContainer");
+  optCont.innerHTML = "";
+
+  if (t.type === "choice") {
+    optCont.classList.remove("hidden");
+    inpCont.classList.add("hidden");
+    t.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      if (st.answered) {
+        btn.disabled = true;
+        if (idx === t.correct) btn.classList.add("correct-ans");
+        else if (idx === st.userChoice) btn.classList.add("wrong-ans");
+      }
+      btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+      btn.onclick = () => selectOption(idx);
+      optCont.appendChild(btn);
+    });
+  } else {
+    optCont.classList.add("hidden");
+    inpCont.classList.remove("hidden");
+    const inp = document.getElementById("textAnswer");
+    const chk = document.getElementById("checkTextBtn");
+    inp.value = st.userText;
+    inp.className = "ans-input" + (st.answered ? (st.correct ? " ok" : " err") : "");
+    inp.disabled = st.answered;
+    chk.disabled = st.answered;
+  }
+
+  const hintBox = document.getElementById("hintBox");
+  if (st.hintOpen) {
+    hintBox.classList.remove("hidden");
+    hintBox.innerHTML = `<strong>Подсказка:</strong> ${t.hint}`;
+  } else {
+    hintBox.classList.add("hidden");
+  }
+
+  const solBox = document.getElementById("solutionBox");
+  if (st.answered) {
+    solBox.classList.remove("hidden");
+    solBox.className = "solution-box " + (st.correct ? "ok" : "err");
+    const rightStr = t.type === "choice" ? `${LETTERS[t.correct]}. ${t.options[t.correct]}` : t.answers[0];
+    solBox.innerHTML = `
+      <div class="sol-status">${st.correct ? "✔ Верно! Отличная работа." : `✘ Ошибка. Правильный ответ: ${rightStr}`}</div>
+      <div class="sol-steps"><strong>Пошаговое решение:</strong><br>${t.steps}</div>
+      ${t.trapNote ? `<div class="trap-note">${t.trapNote}</div>` : ""}
+    `;
+  } else {
+    solBox.classList.add("hidden");
+  }
+
+  document.getElementById("prevBtn").disabled = currentStep === 0;
+  const isLast = currentStep === TASKS.length - 1;
+  document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+  document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+}
+
+function selectOption(idx) {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  if (st.answered) return;
+  st.answered = true;
+  st.userChoice = idx;
+  st.correct = (idx === t.correct);
+  renderTask();
+}
+
+function checkTextAnswer() {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  if (st.answered) return;
+  const raw = document.getElementById("textAnswer").value.trim().replace(/\s+/g, "").replace(".", ",");
+  if (!raw) {
+    document.getElementById("textAnswer").focus();
+    return;
+  }
+  st.answered = true;
+  st.userText = document.getElementById("textAnswer").value.trim();
+  const normalizedAnswers = t.answers.map(a => a.replace(".", ","));
+  st.correct = normalizedAnswers.includes(raw);
+  renderTask();
+}
+
+document.getElementById("textAnswer").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkTextAnswer();
+});
+
+function toggleHint() {
+  userState[currentStep].hintOpen = !userState[currentStep].hintOpen;
+  renderTask();
+}
+
+function goStep(delta) {
+  const next = currentStep + delta;
+  if (next >= 0 && next < TASKS.length) {
+    currentStep = next;
+    renderTask();
+  }
+}
+
+function showSummary() {
+  const correctCount = userState.filter(s => s.correct).length;
+  const total = TASKS.length;
+  document.getElementById("quizCard").classList.add("hidden");
+  document.getElementById("summaryCard").classList.remove("hidden");
+  document.getElementById("finalScore").textContent = `${correctCount} / ${total}`;
+  let msg = "";
+  if (correctCount >= 10) msg = "Отличный результат! Вы уверенно владеете прогрессиями и не попадаетесь в ловушки РИКЗ.";
+  else if (correctCount >= 7) msg = "Хороший уровень! Просмотрите задачи с пометкой «Антиловушка РИКЗ», чтобы довести результат до максимума.";
+  else msg = "Рекомендуем повторить формулы по шпаргалке и ещё раз пройти задачи с пошаговыми подсказками.";
+  document.getElementById("finalComment").textContent = msg;
+}
+
+function backToTasks() {
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  renderTask();
+}
+
+function restartTrainer() {
+  userState = TASKS.map(() => ({ answered: false, correct: false, userChoice: null, userText: "", hintOpen: false }));
+  currentStep = 0;
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  renderTask();
+}
+
+renderTask();
+</script>
+</body>
+</html>
