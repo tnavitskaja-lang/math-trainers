@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр ЦЭ/ЦТ: Формулы приведения</title>
+<style>
+  :root {
+    --navy: #0f2c59;
+    --navy-light: #1e3a8a;
+    --teal: #0d9488;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #86efac;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --card: #ffffff;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #ccfbf1 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px 12px 36px;
+    line-height: 1.5;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, var(--teal) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px -5px rgba(15, 44, 89, 0.2);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-card h1 {
+    font-size: 1.48rem;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .header-sub {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    margin-bottom: 16px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-pill {
+    background: var(--blue-bg);
+    color: var(--navy);
+    border: 1px solid var(--blue-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .score-pill {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border: 1px solid var(--teal-border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy-light), var(--teal));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .q-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .q-dot.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+  .q-dot.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+  }
+  .q-dot.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .task-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .tag-a {
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .tag-b {
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .tag-trap {
+    background: #fee2e2;
+    color: #b91c1c;
+    margin-left: 6px;
+  }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--navy-light);
+    background: #f8fafc;
+  }
+  .opt-btn.correct-ans {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .opt-btn.wrong-ans {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.86rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+  }
+  .input-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ans-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+  }
+  .ans-input:focus {
+    border-color: var(--navy-light);
+  }
+  .ans-input.ok {
+    border-color: var(--green);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 700;
+  }
+  .ans-input.err {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.16s;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--navy-light);
+  }
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-teal:hover {
+    background: #0f766e;
+  }
+  .btn-hint {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid #fcd34d;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .hint-box {
+    background: var(--amber-bg);
+    border-left: 4px solid #f59e0b;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    color: #78350f;
+  }
+  .solution-box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    border: 1.5px solid;
+  }
+  .solution-box.ok {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+  }
+  .solution-box.err {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+  .sol-status {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .solution-box.ok .sol-status { color: var(--green); }
+  .solution-box.err .sol-status { color: var(--red); }
+  .sol-steps {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .trap-note {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fffbeb;
+    border-left: 3.5px solid #dc2626;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #991b1b;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .result-box {
+    text-align: center;
+    padding: 12px 0;
+  }
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .footer-brand {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 18px;
+    padding: 10px;
+  }
+  .footer-brand a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hidden { display: none !important; }
+  sup, sub { font-size: 0.72em; line-height: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-card">
+    <div class="badge-row">
+      <span class="badge">ЦЭ / ЦТ • Тригонометрия</span>
+      <span class="badge">Часть А + Часть В</span>
+      <span class="badge">Пошаговые разборы</span>
+    </div>
+    <h1>Тренажёр: Формулы приведения</h1>
+    <div class="header-sub">12 экзаменационных задач с правилом «лошадки», подсказками и разбором ловушек РИКЗ</div>
+  </div>
+
+  <div id="quizCard" class="card">
+    <div class="top-bar">
+      <span class="step-pill" id="stepLabel">Задача 1 из 12</span>
+      <span class="score-pill" id="scoreLabel">Верно: 0 из 12</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="q-dots" id="dotsContainer"></div>
+
+    <div id="tagsContainer"></div>
+    <div class="q-text" id="questionText"></div>
+
+    <div id="optionsContainer" class="options-list hidden"></div>
+
+    <div id="inputContainer" class="input-box hidden">
+      <input type="text" id="textAnswer" class="ans-input" placeholder="Введите число (например: -4 или 1,5)" autocomplete="off">
+      <button class="btn btn-teal" id="checkTextBtn" onclick="checkTextAnswer()">Проверить</button>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <button class="btn btn-hint" id="hintBtn" onclick="toggleHint()">💡 Подсказка</button>
+    </div>
+
+    <div id="hintBox" class="hint-box hidden" style="margin-top: 12px;"></div>
+    <div id="solutionBox" class="solution-box hidden"></div>
+
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="prevBtn" onclick="goStep(-1)">← Предыдущая</button>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-primary" id="nextBtn" onclick="goStep(1)">Следующая →</button>
+        <button class="btn btn-teal hidden" id="finishBtn" onclick="showSummary()">Итоги тренажёра</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="summaryCard" class="card hidden">
+    <div class="result-box">
+      <div class="badge" style="background: var(--blue-bg); color: var(--navy); display: inline-block;">Тренировка завершена!</div>
+      <div class="score-big" id="finalScore">0 / 12</div>
+      <p id="finalComment" style="font-size: 1.05rem; color: var(--muted); max-width: 520px; margin: 0 auto 20px;"></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <button class="btn btn-primary" onclick="restartTrainer()">Пройти заново</button>
+        <button class="btn btn-secondary" onclick="backToTasks()">Вернуться к разборам задач</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-brand">
+    Telegram: <a href="https://t.me/math_ct_ce" target="_blank">@math_ct_ce</a> • Разборы задач ЦЭ/ЦТ и тренажёры &nbsp;|&nbsp; © Новицкая Татьяна Олеговна
+  </div>
+
+</div>
+
+<script>
+const TASKS = [
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Упростите выражение: cos(π/2 + α).",
+    options: ["−sin α", "sin α", "−cos α", "cos α"],
+    correct: 0,
+    hint: "Угол π/2 + α лежит во II четверти. Определите знак ИСХОДНОЙ функции (косинуса) во II четверти и примените правило «лошадки» для π/2.",
+    steps: "1) Четверть: π/2 + α — это II четверть.<br>2) Знак исходной функции cos во II четверти: <strong>«−»</strong>.<br>3) В формуле есть π/2 (вертикальная ось) — киваем головой «ДА», меняем cos на sin.<br>4) Итог: <strong>−sin α</strong>.",
+    trapNote: "Ловушка РИКЗ: не ставьте «+» только потому, что синус во II четверти положителен — знак всегда определяется по ИСХОДНОЙ функции (cos)!"
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: false,
+    q: "Упростите выражение: tg(π − α) + ctg(3π/2 − α).",
+    options: ["0", "2·tg α", "−2·tg α", "tg α − ctg α"],
+    correct: 0,
+    hint: "Разберите каждое слагаемое отдельно: π − α (II четверть, функция не меняется) и 3π/2 − α (III четверть, функция меняется).",
+    steps: "1) tg(π − α): II четверть, знак исходного tg «−», π на горизонтальной оси (не меняем) ⇒ −tg α.<br>2) ctg(3π/2 − α): III четверть, знак исходного ctg «+», 3π/2 на вертикальной оси (меняем на tg) ⇒ +tg α.<br>3) Складываем: −tg α + tg α = <strong>0</strong>."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Упростите выражение: sin(α − π).",
+    options: ["−sin α", "sin α", "cos α", "−cos α"],
+    correct: 0,
+    hint: "Сначала вынесите минус за скобки аргумента: α − π = −(π − α), и вспомните нечётность функции sin(−x) = −sin x.",
+    steps: "1) Вынесем «−» в аргументе: sin(α − π) = sin(−(π − α)) = −sin(π − α).<br>2) Применим формулу для (π − α): угол во II четверти, знак sin «+», π не меняет функцию ⇒ sin(π − α) = sin α.<br>3) Учитываем вынесенный минус: <strong>−sin α</strong>.",
+    trapNote: "Ловушка РИКЗ: при нестандартной записи (α − π) или (α − 3π/2) всегда сначала приводите аргумент к виду ±(k·π/2 ± α)!"
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Упростите выражение: sin<sup>2</sup>(3π/2 + α) + sin<sup>2</sup>(π − α).",
+    options: ["1", "0", "cos 2α", "−1"],
+    correct: 0,
+    hint: "Вспомните, что при возведении в квадрат минус перед функцией исчезает, а затем примените основное тригонометрическое тождество.",
+    steps: "1) sin(3π/2 + α) = −cos α, значит sin<sup>2</sup>(3π/2 + α) = (−cos α)<sup>2</sup> = cos<sup>2</sup> α.<br>2) sin(π − α) = sin α, значит sin<sup>2</sup>(π − α) = sin<sup>2</sup> α.<br>3) По основному тождеству: cos<sup>2</sup> α + sin<sup>2</sup> α = <strong>1</strong>.",
+    trapNote: "Ловушка РИКЗ: чётная степень (квадрат, четвёртая степень) всегда делает знак слагаемого положительным!"
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: false,
+    q: "Вычислите значение выражения: 6·cos 120° + 4·sin 210°.",
+    options: ["−5", "1", "−1", "5"],
+    correct: 0,
+    hint: "Представьте 120° = 180° − 60° (или 90° + 30°), а 210° = 180° + 30°.",
+    steps: "1) cos 120° = cos(180° − 60°) = −cos 60° = −0,5.<br>2) sin 210° = sin(180° + 30°) = −sin 30° = −0,5.<br>3) Вычисляем: 6 · (−0,5) + 4 · (−0,5) = −3 − 2 = <strong>−5</strong>."
+  },
+  {
+    type: "choice",
+    part: "Часть А",
+    trap: true,
+    q: "Упростите выражение: cos(5π + α) − sin(7π/2 − α).",
+    options: ["0", "−2·cos α", "2·cos α", "−cos α + sin α"],
+    correct: 0,
+    hint: "Отбросьте полные обороты (кратные 2π): 5π = 4π + π, а 7π/2 = 2π + 3π/2.",
+    steps: "1) Упростим 5π: так как 4π = 2·2π — полный период, cos(5π + α) = cos(π + α) = −cos α.<br>2) Упростим 7π/2: отбрасываем период 2π, остаётся 3π/2. Вычисляем sin(3π/2 − α) = −cos α.<br>3) Подставляем: −cos α − (−cos α) = −cos α + cos α = <strong>0</strong>.",
+    trapNote: "Ловушка РИКЗ: чётное число π (2π, 4π, 6π) отбрасывается целиком, а от нечётного (3π, 5π, 7π) всегда остаётся π!"
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: false,
+    q: "Найдите значение выражения: (14 · sin 142°) / sin 38°.",
+    answers: ["14"],
+    hint: "Заметьте, что 142° + 38° = 180°, значит 142° = 180° − 38°.",
+    steps: "1) Заменим 142° на 180° − 38°: sin 142° = sin(180° − 38°) = sin 38°.<br>2) Подставим в дробь: (14 · sin 38°) / sin 38° = <strong>14</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Найдите значение выражения: (18 · cos 236°) / sin 34°.",
+    answers: ["-18", "−18"],
+    hint: "Свяжите углы 236° и 34° через вертикальную ось 270°: 236° = 270° − 34°.",
+    steps: "1) Заметим, что 270° − 34° = 236° (III четверть).<br>2) Применим формулу приведения: cos(270° − 34°) = −sin 34° (косинус в III четверти отрицателен, 270° меняет функцию).<br>3) Подставим: (18 · (−sin 34°)) / sin 34° = <strong>−18</strong>.",
+    trapNote: "Ловушка РИКЗ: многие видят 236° = 180° + 56° и не замечают связь с 34°. Всегда проверяйте сумму или разность углов с 90° и 270°!"
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: false,
+    q: "Вычислите: 8 · tg 48° · tg 138°.",
+    answers: ["-8", "−8"],
+    hint: "Представьте 138° как 90° + 48° и вспомните, чему равно произведение tg α · ctg α.",
+    steps: "1) Выразим tg 138°: tg(90° + 48°) = −ctg 48° (II четверть, 90° меняет tg на ctg).<br>2) Подставим в выражение: 8 · tg 48° · (−ctg 48°) = −8 · (tg 48° · ctg 48°) = −8 · 1 = <strong>−8</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Найдите значение выражения: 12 · sin(−420°) · cos 750°.",
+    answers: ["-9", "−9"],
+    hint: "Уберите полные обороты по 360°: −420° = −360° − 60°, а 750° = 2 · 360° + 30°.",
+    steps: "1) sin(−420°) = −sin 420° = −sin(360° + 60°) = −sin 60° = −√3 / 2.<br>2) cos 750° = cos(720° + 30°) = cos 30° = √3 / 2.<br>3) Перемножаем: 12 · (−√3 / 2) · (√3 / 2) = 12 · (−3 / 4) = <strong>−9</strong>."
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: true,
+    q: "Известно, что sin α = −0,6 и π &lt; α &lt; 3π/2. Найдите значение выражения 10 · cos(π/2 − α).",
+    answers: ["-6", "−6"],
+    hint: "Сначала упростите cos(π/2 − α) по формуле приведения (считая α острым), а затем подставьте данное значение sin α.",
+    steps: "1) Упростим выражение по формуле приведения: cos(π/2 − α) = sin α.<br>2) Обратите внимание: искать cos α вообще не нужно! Мы сразу подставляем sin α = −0,6.<br>3) Вычисляем: 10 · (−0,6) = <strong>−6</strong>.",
+    trapNote: "Ловушка РИКЗ: не тратьте время на поиск cos α через корень и четверть, если после формулы приведения сразу получился sin α!"
+  },
+  {
+    type: "input",
+    part: "Часть В",
+    trap: false,
+    q: "Найдите значение выражения: 5 · (sin<sup>2</sup> 19° + sin<sup>2</sup> 109°) − 9.",
+    answers: ["-4", "−4"],
+    hint: "Представьте 109° как 90° + 19° и примените формулу приведения.",
+    steps: "1) Преобразуем sin 109°: sin(90° + 19°) = cos 19°.<br>2) Тогда sin<sup>2</sup> 19° + sin<sup>2</sup> 109° = sin<sup>2</sup> 19° + cos<sup>2</sup> 19° = 1.<br>3) Подставляем: 5 · 1 − 9 = <strong>−4</strong>."
+  }
+];
+
+const LETTERS = ["А", "Б", "В", "Г"];
+let currentStep = 0;
+let userState = TASKS.map(() => ({ answered: false, correct: false, userChoice: null, userText: "", hintOpen: false }));
+
+function renderDots() {
+  const cont = document.getElementById("dotsContainer");
+  cont.innerHTML = "";
+  TASKS.forEach((_, idx) => {
+    const st = userState[idx];
+    const btn = document.createElement("button");
+    btn.className = "q-dot" + (idx === currentStep ? " active" : "") + (st.answered ? (st.correct ? " ok" : " err") : "");
+    btn.textContent = idx + 1;
+    btn.onclick = () => { currentStep = idx; renderTask(); };
+    cont.appendChild(btn);
+  });
+}
+
+function updateTopBar() {
+  const total = TASKS.length;
+  const correctCount = userState.filter(s => s.correct).length;
+  const answeredCount = userState.filter(s => s.answered).length;
+  document.getElementById("stepLabel").textContent = `Задача ${currentStep + 1} из ${total}`;
+  document.getElementById("scoreLabel").textContent = `Верно: ${correctCount} из ${total}`;
+  document.getElementById("progressFill").style.width = `${Math.round((answeredCount / total) * 100)}%`;
+}
+
+function renderTask() {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  renderDots();
+  updateTopBar();
+
+  const tagsEl = document.getElementById("tagsContainer");
+  tagsEl.innerHTML = `<span class="task-tag ${t.part === 'Часть А' ? 'tag-a' : 'tag-b'}">${t.part}</span>` +
+    (t.trap ? `<span class="task-tag tag-trap">⚠️ Антиловушка РИКЗ</span>` : "");
+
+  document.getElementById("questionText").innerHTML = t.q;
+
+  const optCont = document.getElementById("optionsContainer");
+  const inpCont = document.getElementById("inputContainer");
+  optCont.innerHTML = "";
+
+  if (t.type === "choice") {
+    optCont.classList.remove("hidden");
+    inpCont.classList.add("hidden");
+    t.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      if (st.answered) {
+        btn.disabled = true;
+        if (idx === t.correct) btn.classList.add("correct-ans");
+        else if (idx === st.userChoice) btn.classList.add("wrong-ans");
+      }
+      btn.innerHTML = `<span class="opt-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+      btn.onclick = () => selectOption(idx);
+      optCont.appendChild(btn);
+    });
+  } else {
+    optCont.classList.add("hidden");
+    inpCont.classList.remove("hidden");
+    const inp = document.getElementById("textAnswer");
+    const chk = document.getElementById("checkTextBtn");
+    inp.value = st.userText;
+    inp.className = "ans-input" + (st.answered ? (st.correct ? " ok" : " err") : "");
+    inp.disabled = st.answered;
+    chk.disabled = st.answered;
+  }
+
+  const hintBox = document.getElementById("hintBox");
+  if (st.hintOpen) {
+    hintBox.classList.remove("hidden");
+    hintBox.innerHTML = `<strong>Подсказка:</strong> ${t.hint}`;
+  } else {
+    hintBox.classList.add("hidden");
+  }
+
+  const solBox = document.getElementById("solutionBox");
+  if (st.answered) {
+    solBox.classList.remove("hidden");
+    solBox.className = "solution-box " + (st.correct ? "ok" : "err");
+    const rightStr = t.type === "choice" ? `${LETTERS[t.correct]}. ${t.options[t.correct]}` : t.answers[0];
+    solBox.innerHTML = `
+      <div class="sol-status">${st.correct ? "✔ Верно! Отличная работа." : `✘ Ошибка. Правильный ответ: ${rightStr}`}</div>
+      <div class="sol-steps"><strong>Пошаговое решение:</strong><br>${t.steps}</div>
+      ${t.trapNote ? `<div class="trap-note">${t.trapNote}</div>` : ""}
+    `;
+  } else {
+    solBox.classList.add("hidden");
+  }
+
+  document.getElementById("prevBtn").disabled = currentStep === 0;
+  const isLast = currentStep === TASKS.length - 1;
+  document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+  document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+}
+
+function selectOption(idx) {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  if (st.answered) return;
+  st.answered = true;
+  st.userChoice = idx;
+  st.correct = (idx === t.correct);
+  renderTask();
+}
+
+function checkTextAnswer() {
+  const t = TASKS[currentStep];
+  const st = userState[currentStep];
+  if (st.answered) return;
+  const raw = document.getElementById("textAnswer").value.trim().replace(/\s+/g, "").replace(".", ",").replace("−", "-");
+  if (!raw) {
+    document.getElementById("textAnswer").focus();
+    return;
+  }
+  st.answered = true;
+  st.userText = document.getElementById("textAnswer").value.trim();
+  const normalizedAnswers = t.answers.map(a => a.replace(".", ",").replace("−", "-"));
+  st.correct = normalizedAnswers.includes(raw);
+  renderTask();
+}
+
+document.getElementById("textAnswer").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkTextAnswer();
+});
+
+function toggleHint() {
+  userState[currentStep].hintOpen = !userState[currentStep].hintOpen;
+  renderTask();
+}
+
+function goStep(delta) {
+  const next = currentStep + delta;
+  if (next >= 0 && next < TASKS.length) {
+    currentStep = next;
+    renderTask();
+  }
+}
+
+function showSummary() {
+  const correctCount = userState.filter(s => s.correct).length;
+  const total = TASKS.length;
+  document.getElementById("quizCard").classList.add("hidden");
+  document.getElementById("summaryCard").classList.remove("hidden");
+  document.getElementById("finalScore").textContent = `${correctCount} / ${total}`;
+  let msg = "";
+  if (correctCount >= 10) msg = "Отличный результат! Вы уверенно применяете правило «лошадки» и не попадаетесь в ловушки РИКЗ.";
+  else if (correctCount >= 7) msg = "Хороший уровень! Просмотрите задачи с пометкой «Антиловушка РИКЗ», чтобы довести результат до максимума.";
+  else msg = "Рекомендуем повторить шпаргалку по формулам приведения и ещё раз пройти задачи с пошаговыми подсказками.";
+  document.getElementById("finalComment").textContent = msg;
+}
+
+function backToTasks() {
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  renderTask();
+}
+
+function restartTrainer() {
+  userState = TASKS.map(() => ({ answered: false, correct: false, userChoice: null, userText: "", hintOpen: false }));
+  currentStep = 0;
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("quizCard").classList.remove("hidden");
+  renderTask();
+}
+
+renderTask();
+</script>
+</body>
+</html>
