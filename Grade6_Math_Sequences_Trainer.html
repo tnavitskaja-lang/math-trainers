@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 6 Math: Sequences (MYP 1 — Chapter 14)</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --accent: #8b5cf6;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --error: #ef4444;
+    --error-bg: #fee2e2;
+    --hint-bg: #fef3c7;
+    --hint-border: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 24px 20px 28px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+
+  header p {
+    font-size: 1rem;
+    opacity: 0.92;
+  }
+
+  .progress-bar-wrap {
+    max-width: 820px;
+    margin: 18px auto 0;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    height: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: #34d399;
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 999px;
+  }
+
+  .score-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 3px 8px rgba(59, 130, 246, 0.3);
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+
+  .vocab-item {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .vocab-word {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+
+  .vocab-example {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .emoji-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 2rem;
+    margin: 14px 0;
+    background: #f8fafc;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+  }
+
+  .choice-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .choice-btn {
+    padding: 10px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .choice-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #065f46;
+  }
+
+  .choice-btn.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #991b1b;
+  }
+
+  .robot-box {
+    background: #f5f3ff;
+    border: 2px solid #ddd6fe;
+    border-radius: 14px;
+    padding: 16px;
+    margin: 14px 0;
+  }
+
+  .seq-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .num-pill {
+    background: white;
+    border: 2px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 8px 16px;
+    border-radius: 10px;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  .arrow-tag {
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #fcd34d;
+  }
+
+  .task-row {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .task-prompt {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+  }
+
+  .input-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  input[type="number"], input[type="text"], select {
+    padding: 9px 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    width: 84px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  select {
+    width: auto;
+    min-width: 150px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+  }
+
+  input.valid, select.valid {
+    border-color: var(--success);
+    background-color: var(--success-bg);
+    color: #065f46;
+  }
+
+  input.invalid, select.invalid {
+    border-color: var(--error);
+    background-color: var(--error-bg);
+    color: #991b1b;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-check {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-check:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-hint {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+
+  .btn-step {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #c4b5fd;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.ok {
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .feedback.err {
+    background: var(--error-bg);
+    color: #991b1b;
+  }
+
+  .hint-box {
+    margin-top: 10px;
+    background: var(--hint-bg);
+    border-left: 4px solid var(--hint-border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    display: none;
+  }
+
+  .hint-box.show {
+    display: block;
+  }
+
+  .matchstick-stage {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+
+  .match-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  table.pattern-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  table.pattern-table th, table.pattern-table td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  table.pattern-table th {
+    background: #eff6ff;
+    color: var(--primary-dark);
+  }
+
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .creator-box {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔍 Pattern Detectives: Sequences (Grade 6)</h1>
+  <p>MYP 1 • Chapter 14 Interactive Trainer (Step-by-Step)</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <div class="score-badge" id="scoreBadge">Stars Earned: 0 / 12 ⭐</div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab(0)">1. Warm-Up & Words</button>
+    <button class="tab-btn" onclick="showTab(1)">2. 14A: Build a Sequence</button>
+    <button class="tab-btn" onclick="showTab(2)">3. 14B: Find the Rule</button>
+    <button class="tab-btn" onclick="showTab(3)">4. 14C: Matchstick Patterns</button>
+    <button class="tab-btn" onclick="showTab(4)">5. Mini-Quiz & Game</button>
+  </div>
+
+  <!-- TAB 0: WARM-UP -->
+  <div class="section active" id="tab-0">
+    <div class="card">
+      <h2>📘 3 Key Words to Know</h2>
+      <p>Don't worry about hard math words! You only need these three:</p>
+      <div class="vocab-grid">
+        <div class="vocab-item">
+          <div class="vocab-word">1. Sequence</div>
+          <div>A list of numbers or shapes in a special order.</div>
+          <div class="vocab-example">Example: 2, 4, 6, 8</div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word">2. Term</div>
+          <div>One single number (or shape) in the list.</div>
+          <div class="vocab-example">In 2, 4, 6 → 1st term is <b>2</b>, 2nd term is <b>4</b>.</div>
+        </div>
+        <div class="vocab-item">
+          <div class="vocab-word">3. Rule</div>
+          <div>The secret instruction to get the next term.</div>
+          <div class="vocab-example">Rule: "Add 2 each time" (+2)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Warm-Up: Spot the Pattern!</h2>
+
+      <div class="task-row" id="task-w1">
+        <div class="task-prompt">Task 1: Look at the fruit sequence. Which fruit comes next?</div>
+        <div class="emoji-row">
+          <span>🍎</span> <span>🍌</span> <span>🍎</span> <span>🍌</span> <span>🍎</span> <span>❓</span>
+        </div>
+        <div class="choice-group">
+          <button class="choice-btn" onclick="checkChoice('w1', this, false)">🍎 Apple</button>
+          <button class="choice-btn" onclick="checkChoice('w1', this, true)">🍌 Banana</button>
+          <button class="choice-btn" onclick="checkChoice('w1', this, false)">🍇 Grapes</button>
+        </div>
+        <div class="feedback" id="fb-w1"></div>
+      </div>
+
+      <div class="task-row" id="task-w2">
+        <div class="task-prompt">Task 2: Look at the numbers: <b>2, 4, 6, 8, ❓</b> — What is the secret rule?</div>
+        <div class="choice-group">
+          <button class="choice-btn" onclick="checkChoice('w2', this, false)">Add 1 (+1)</button>
+          <button class="choice-btn" onclick="checkChoice('w2', this, true)">Add 2 (+2)</button>
+          <button class="choice-btn" onclick="checkChoice('w2', this, false)">Subtract 2 (−2)</button>
+        </div>
+        <div class="feedback" id="fb-w2"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <div></div>
+      <button class="btn btn-check" onclick="showTab(1)">Next: 14A Build a Sequence →</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: 14A GENERATING A SEQUENCE -->
+  <div class="section" id="tab-1">
+    <div class="card">
+      <h2>🤖 14A: Follow the Robot's Rule</h2>
+      <p>Imagine a robot that repeats the <b>exact same action</b> at every step.</p>
+      <div class="robot-box">
+        <b>Example:</b> Start at <b>3</b>. Rule: <b>Add 4 each time (+4)</b>.
+        <div class="seq-flow">
+          <span class="num-pill">3</span>
+          <span class="arrow-tag">+4 →</span>
+          <span class="num-pill">7</span>
+          <span class="arrow-tag">+4 →</span>
+          <span class="num-pill">11</span>
+          <span class="arrow-tag">+4 →</span>
+          <span class="num-pill">15</span>
+          <span class="arrow-tag">+4 →</span>
+          <span class="num-pill">19</span>
+        </div>
+      </div>
+
+      <!-- Task 14A-1 -->
+      <div class="task-row">
+        <div class="task-prompt">Practice 1: Start at <b>5</b>. Rule: <b>Add 3 (+3)</b>. Type the next 3 terms:</div>
+        <div class="input-line">
+          <span class="num-pill">5</span>
+          <span class="arrow-tag">+3</span>
+          <input type="number" id="a1_1" placeholder="?">
+          <span class="arrow-tag">+3</span>
+          <input type="number" id="a1_2" placeholder="?">
+          <span class="arrow-tag">+3</span>
+          <input type="number" id="a1_3" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('a1', ['a1_1','a1_2','a1_3'], [8, 11, 14])">Check Answer</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-a1')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-a1">Start with 5 + 3 = <b>8</b>. Then add 3 to 8!</div>
+        <div class="feedback" id="fb-a1"></div>
+      </div>
+
+      <!-- Task 14A-2 -->
+      <div class="task-row">
+        <div class="task-prompt">Practice 2: Start at <b>20</b>. Rule: <b>Subtract 2 (−2)</b>. Type the next 3 terms:</div>
+        <div class="input-line">
+          <span class="num-pill">20</span>
+          <span class="arrow-tag">−2</span>
+          <input type="number" id="a2_1" placeholder="?">
+          <span class="arrow-tag">−2</span>
+          <input type="number" id="a2_2" placeholder="?">
+          <span class="arrow-tag">−2</span>
+          <input type="number" id="a2_3" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('a2', ['a2_1','a2_2','a2_3'], [18, 16, 14])">Check Answer</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-a2')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-a2">Numbers are going down! 20 − 2 = <b>18</b>. Keep subtracting 2.</div>
+        <div class="feedback" id="fb-a2"></div>
+      </div>
+
+      <!-- Task 14A-3 -->
+      <div class="task-row">
+        <div class="task-prompt">Practice 3: Start at <b>2</b>. Rule: <b>Multiply by 2 (×2)</b>. Type the next 3 terms:</div>
+        <div class="input-line">
+          <span class="num-pill">2</span>
+          <span class="arrow-tag">×2</span>
+          <input type="number" id="a3_1" placeholder="?">
+          <span class="arrow-tag">×2</span>
+          <input type="number" id="a3_2" placeholder="?">
+          <span class="arrow-tag">×2</span>
+          <input type="number" id="a3_3" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('a3', ['a3_1','a3_2','a3_3'], [4, 8, 16])">Check Answer</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-a3')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-a3">Double each number! 2 × 2 = <b>4</b>, then 4 × 2 = <b>8</b>...</div>
+        <div class="feedback" id="fb-a3"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(0)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(2)">Next: 14B Find the Rule →</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: 14B FINDING A RULE -->
+  <div class="section" id="tab-2">
+    <div class="card">
+      <h2>🕵️ 14B: Detective Jumps (Finding a Rule)</h2>
+      <p>Use the <b>3-Step Detective Trick</b> to find any rule:</p>
+      <div class="robot-box">
+        <div><b>Step 1:</b> Are the numbers going <b>UP</b> (bigger → use <b>+</b> or <b>×</b>) or <b>DOWN</b> (smaller → use <b>−</b> or <b>÷</b>)?</div>
+        <div><b>Step 2:</b> Measure the first jump: <b>4 → 9</b> is <b>+5</b>.</div>
+        <div><b>Step 3:</b> Check if the jump works for the next numbers: <b>9 + 5 = 14</b> ✅, <b>14 + 5 = 19</b> ✅!</div>
+      </div>
+
+      <!-- Task 14B-1 -->
+      <div class="task-row">
+        <div class="task-prompt">Detective Case A: <b>10, 13, 16, 19, ...</b></div>
+        <div class="input-line" style="margin-bottom:10px;">
+          <span>Rule:</span>
+          <select id="b1_rule">
+            <option value="">-- Choose rule --</option>
+            <option value="+2">Add 2 (+2)</option>
+            <option value="+3">Add 3 (+3)</option>
+            <option value="-3">Subtract 3 (−3)</option>
+          </select>
+        </div>
+        <div class="input-line">
+          <span>Next two terms:</span>
+          <input type="number" id="b1_1" placeholder="?">
+          <input type="number" id="b1_2" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkRuleTask('b1', 'b1_rule', '+3', ['b1_1','b1_2'], [22, 25])">Check Case A</button>
+          <button class="btn btn-step" onclick="toggleBox('step-b1')">👣 Show Jump Steps</button>
+        </div>
+        <div class="hint-box" id="step-b1">From 10 to 13 is <b>+3</b>. Check: 13 + 3 = 16. So after 19, add 3 → <b>22</b>, then <b>25</b>.</div>
+        <div class="feedback" id="fb-b1"></div>
+      </div>
+
+      <!-- Task 14B-2 -->
+      <div class="task-row">
+        <div class="task-prompt">Detective Case B: <b>30, 25, 20, 15, ...</b></div>
+        <div class="input-line" style="margin-bottom:10px;">
+          <span>Rule:</span>
+          <select id="b2_rule">
+            <option value="">-- Choose rule --</option>
+            <option value="+5">Add 5 (+5)</option>
+            <option value="-5">Subtract 5 (−5)</option>
+            <option value="-10">Subtract 10 (−10)</option>
+          </select>
+        </div>
+        <div class="input-line">
+          <span>Next two terms:</span>
+          <input type="number" id="b2_1" placeholder="?">
+          <input type="number" id="b2_2" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkRuleTask('b2', 'b2_rule', '-5', ['b2_1','b2_2'], [10, 5])">Check Case B</button>
+          <button class="btn btn-step" onclick="toggleBox('step-b2')">👣 Show Jump Steps</button>
+        </div>
+        <div class="hint-box" id="step-b2">Numbers go DOWN! From 30 to 25 is <b>−5</b>. After 15: 15 − 5 = <b>10</b>, then 10 − 5 = <b>5</b>.</div>
+        <div class="feedback" id="fb-b2"></div>
+      </div>
+
+      <!-- Task 14B-3 -->
+      <div class="task-row">
+        <div class="task-prompt">Detective Case C (Tricky!): <b>3, 6, 12, 24, ...</b></div>
+        <div class="input-line" style="margin-bottom:10px;">
+          <span>Rule:</span>
+          <select id="b3_rule">
+            <option value="">-- Choose rule --</option>
+            <option value="+3">Add 3 (+3)</option>
+            <option value="x2">Multiply by 2 (×2)</option>
+            <option value="+6">Add 6 (+6)</option>
+          </select>
+        </div>
+        <div class="input-line">
+          <span>Next two terms:</span>
+          <input type="number" id="b3_1" placeholder="?">
+          <input type="number" id="b3_2" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkRuleTask('b3', 'b3_rule', 'x2', ['b3_1','b3_2'], [48, 96])">Check Case C</button>
+          <button class="btn btn-hint" onclick="toggleBox('step-b3')">💡 Watch Out!</button>
+        </div>
+        <div class="hint-box" id="step-b3">Be careful! 3 + 3 = 6, but 6 + 3 is NOT 12! Try multiplication: 3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24!</div>
+        <div class="feedback" id="fb-b3"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(1)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(3)">Next: 14C Matchstick Patterns →</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: 14C MATCHSTICK PATTERNS -->
+  <div class="section" id="tab-3">
+    <div class="card">
+      <h2>🔥 14C: Matchstick Patterns (Textbook Example)</h2>
+      <p>Click the buttons below to build more "cups" with matchsticks and watch how the number of matches grows!</p>
+
+      <div class="matchstick-stage">
+        <div id="diagramLabel" style="font-weight:700; font-size:1.15rem; color:#92400e; margin-bottom:10px;">
+          Diagram 1 → 3 matchsticks
+        </div>
+        <svg id="matchSvg" width="100%" height="120" viewBox="0 0 560 120" style="max-width:560px;"></svg>
+        <div class="match-controls">
+          <button class="btn btn-hint" onclick="changeCups(-1)">➖ Remove 1 Cup</button>
+          <button class="btn btn-check" onclick="changeCups(1)">➕ Add 1 Cup (+2 matches)</button>
+        </div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-prompt">Complete the table for the matchstick pattern:</div>
+        <table class="pattern-table">
+          <tr>
+            <th>Diagram number</th>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <th>Number of matches</th>
+            <td><b>3</b></td>
+            <td><b>5</b></td>
+            <td><b>7</b></td>
+            <td><input type="number" id="m_4" placeholder="?"></td>
+            <td><input type="number" id="m_5" placeholder="?"></td>
+          </tr>
+        </table>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('m1', ['m_4','m_5'], [9, 11])">Check Table</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-m1')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-m1">Each new cup adds <b>2</b> matchsticks! Diagram 3 has 7 matches, so Diagram 4 has 7 + 2 = <b>9</b>.</div>
+        <div class="feedback" id="fb-m1"></div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(2)">← Previous</button>
+      <button class="btn btn-check" onclick="showTab(4)">Next: Mini-Quiz & Game →</button>
+    </div>
+  </div>
+
+  <!-- TAB 4: MINI-QUIZ & CREATOR -->
+  <div class="section" id="tab-4">
+    <div class="card">
+      <h2>🏆 Exit Ticket: Final Mini-Quiz</h2>
+
+      <div class="task-row">
+        <div class="task-prompt">Question 1: True or False? In the sequence <b>12, 10, 8, 6</b>, the rule is "add 2".</div>
+        <div class="choice-group">
+          <button class="choice-btn" onclick="checkChoice('q1', this, false)">True</button>
+          <button class="choice-btn" onclick="checkChoice('q1', this, true)">False (it is subtract 2)</button>
+        </div>
+        <div class="feedback" id="fb-q1"></div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-prompt">Question 2: Find the missing number in the middle: <b>7, 14, ❓, 28, 35</b></div>
+        <div class="input-line">
+          <span>7, 14,</span>
+          <input type="number" id="q2_1" placeholder="?">
+          <span>, 28, 35</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q2', ['q2_1'], [21])">Check Missing Number</button>
+          <button class="btn btn-hint" onclick="toggleBox('hint-q2')">💡 Hint</button>
+        </div>
+        <div class="hint-box" id="hint-q2">Look at 7 → 14 (that is +7) and 28 → 35 (also +7). What is 14 + 7?</div>
+        <div class="feedback" id="fb-q2"></div>
+      </div>
+
+      <div class="task-row">
+        <div class="task-prompt">Question 3: In the sequence <b>5, 9, 13, 17</b>, what is the <b>3rd term</b>?</div>
+        <div class="input-line">
+          <span>3rd term =</span>
+          <input type="number" id="q3_1" placeholder="?">
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-check" onclick="checkInputs('q3', ['q3_1'], [13])">Check Term</button>
+        </div>
+        <div class="feedback" id="fb-q3"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎮 Swap Roles: Challenge Your Teacher!</h2>
+      <p>Pick a starting number and a secret rule below, and ask your teacher to guess the rule from your numbers!</p>
+      <div class="creator-box">
+        <div class="input-line" style="margin-bottom:12px;">
+          <span>Start at:</span>
+          <input type="number" id="genStart" value="4">
+          <span>Secret Rule:</span>
+          <select id="genOp">
+            <option value="+">Add (+)</option>
+            <option value="-">Subtract (−)</option>
+            <option value="*">Multiply (×)</option>
+          </select>
+          <input type="number" id="genStep" value="3">
+          <button class="btn btn-check" onclick="generateCustom()">Generate Sequence!</button>
+        </div>
+        <div id="customOutput" style="font-size:1.3rem; font-weight:700; color:#065f46; margin-top:8px;">
+          Your sequence: 4, 7, 10, 13, 16
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <button class="btn btn-hint" onclick="showTab(3)">← Previous</button>
+      <div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const solvedTasks = new Set();
+  const totalTasks = 12;
+
+  function addStar(taskId) {
+    if (!solvedTasks.has(taskId)) {
+      solvedTasks.add(taskId);
+      const count = solvedTasks.size;
+      const pct = Math.round((count / totalTasks) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('scoreBadge').textContent = `Stars Earned: ${count} / ${totalTasks} ⭐`;
+    }
+  }
+
+  function showTab(index) {
+    document.querySelectorAll('.section').forEach((sec, i) => {
+      sec.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleBox(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+
+  function showFeedback(id, isOk, msg) {
+    const fb = document.getElementById('fb-' + id);
+    fb.textContent = msg;
+    fb.className = 'feedback show ' + (isOk ? 'ok' : 'err');
+  }
+
+  function checkChoice(taskId, btn, isCorrect) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+    if (isCorrect) {
+      btn.classList.add('correct');
+      showFeedback(taskId, true, '🎉 Awesome job! You spotted the pattern! (+1 ⭐)');
+      addStar(taskId);
+    } else {
+      btn.classList.add('wrong');
+      showFeedback(taskId, false, '🤔 Not quite! Look closely at the pattern and try again.');
+    }
+  }
+
+  function checkInputs(taskId, inputIds, expected) {
+    let allCorrect = true;
+    inputIds.forEach((id, idx) => {
+      const inp = document.getElementById(id);
+      const val = Number(inp.value);
+      if (inp.value !== '' && val === expected[idx]) {
+        inp.classList.remove('invalid');
+        inp.classList.add('valid');
+      } else {
+        inp.classList.remove('valid');
+        inp.classList.add('invalid');
+        allCorrect = false;
+      }
+    });
+
+    if (allCorrect) {
+      showFeedback(taskId, true, '🌟 Spot on! Every number is right! (+1 ⭐)');
+      addStar(taskId);
+    } else {
+      showFeedback(taskId, false, '🧐 Check the red box(es) and try again — use the Hint button if you need a clue!');
+    }
+  }
+
+  function checkRuleTask(taskId, selectId, expectedRule, inputIds, expectedNums) {
+    const sel = document.getElementById(selectId);
+    let ok = true;
+    if (sel.value === expectedRule) {
+      sel.classList.remove('invalid');
+      sel.classList.add('valid');
+    } else {
+      sel.classList.remove('valid');
+      sel.classList.add('invalid');
+      ok = false;
+    }
+
+    inputIds.forEach((id, idx) => {
+      const inp = document.getElementById(id);
+      if (inp.value !== '' && Number(inp.value) === expectedNums[idx]) {
+        inp.classList.remove('invalid');
+        inp.classList.add('valid');
+      } else {
+        inp.classList.remove('valid');
+        inp.classList.add('invalid');
+        ok = false;
+      }
+    });
+
+    if (ok) {
+      showFeedback(taskId, true, '🕵️ Case solved! Great detective work! (+1 ⭐)');
+      addStar(taskId);
+    } else {
+      showFeedback(taskId, false, '🔍 Something in red needs another look. Check the rule and the jumps!');
+    }
+  }
+
+  // Matchstick SVG builder
+  let cupCount = 1;
+  function drawMatchsticks() {
+    const svg = document.getElementById('matchSvg');
+    const label = document.getElementById('diagramLabel');
+    const matches = 1 + 2 * cupCount;
+    label.textContent = `Diagram ${cupCount} → ${matches} matchsticks`;
+
+    let html = '';
+    const startX = 40;
+    const w = 75;
+    const h = 75;
+    const yTop = 22;
+    const yBot = yTop + h;
+
+    function stick(x1, y1, x2, y2, isNew) {
+      const color = isNew ? '#dc2626' : '#d97706';
+      return `
+        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="${x1}" cy="${y1}" r="5.5" fill="#991b1b"/>
+      `;
+    }
+
+    // First left vertical stick
+    html += stick(startX, yTop, startX, yBot, false);
+
+    for (let i = 0; i < cupCount; i++) {
+      const xL = startX + i * w;
+      const xR = xL + w;
+      const isLastAdded = (i === cupCount - 1 && cupCount > 1);
+      // bottom stick
+      html += stick(xL + 4, yBot, xR - 4, yBot, isLastAdded);
+      // right vertical stick
+      html += stick(xR, yTop, xR, yBot, isLastAdded);
+    }
+
+    svg.innerHTML = html;
+  }
+
+  function changeCups(delta) {
+    cupCount = Math.min(6, Math.max(1, cupCount + delta));
+    drawMatchsticks();
+  }
+
+  function generateCustom() {
+    const start = Number(document.getElementById('genStart').value) || 0;
+    const op = document.getElementById('genOp').value;
+    const step = Number(document.getElementById('genStep').value) || 1;
+    const arr = [start];
+    for (let i = 1; i < 5; i++) {
+      const prev = arr[i - 1];
+      if (op === '+') arr.push(prev + step);
+      else if (op === '-') arr.push(prev - step);
+      else arr.push(prev * step);
+    }
+    document.getElementById('customOutput').textContent = 'Your sequence: ' + arr.join(', ');
+  }
+
+  drawMatchsticks();
+</script>
+</body>
+</html>
